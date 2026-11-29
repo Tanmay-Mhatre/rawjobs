@@ -119,6 +119,14 @@ describe("JSON feed connectors", () => {
     expect(jobs[0]).toMatchObject({ id: "workable:acme:AB12", location: "Dubai, United Arab Emirates, Remote", workplace: "remote", department: "Product", description: "Hi" });
   });
 
+  it("workable: a listOnly caller (the job feed) asks without descriptions", async () => {
+    const { http, calls } = fakeHttp(() => json({ jobs: [{ title: "PM", shortcode: "AB12", locations: [{ city: "Dubai", country: "United Arab Emirates" }] }] }));
+    const r = company("workable", { slug: "acme" });
+    const raws = await connectors.workable!.fetch(r, { http, now, listOnly: true });
+    expect(calls).toEqual(["https://apply.workable.com/api/v1/widget/accounts/acme"]);
+    expect(connectors.workable!.normalize(raws[0]!, r)).toMatchObject({ title: "PM", location: "Dubai, United Arab Emirates", description: "" });
+  });
+
   it("recruitee: salary, workplace and description with requirements", async () => {
     const { jobs, calls } = await run("recruitee", { slug: "acme" }, () =>
       json({
