@@ -210,7 +210,7 @@ export const JobCard = memo(function JobCard({ group, entry, min, isNew, selecte
           </IconButton>
         </span>
         <SourceTag
-          title={job.estimated || job.status !== "open" ? `From ${atsLabel(job.ats)}` : `From ${atsLabel(job.ats)}, still listed: checked ${timeAgo(job.lastSeen)}`}
+          title={job.estimated || job.status !== "open" ? `From ${atsLabel(job.ats)}` : `On ${companyName(job.company)}'s own careers site (${atsLabel(job.ats)}), checked ${timeAgo(job.lastSeen)}`}
           source=""
           age={shortAge(postedOrSeen(job))}
           isNew={isNew}

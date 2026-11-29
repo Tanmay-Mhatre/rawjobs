@@ -36,6 +36,8 @@ export function JobHeader(p: {
   const age = timeAgo(postedOrSeen(job)).replace(/ ago$/, "");
   const workplace = workplaceBeside(places, WORKPLACE_LABEL[job.workplace]);
   const evergreen = evergreenReason(job);
+  /** Where RawJobs read it: the company's own board, not a job site that copied it. */
+  const where = `on ${companyName(job.company)}'s own careers site (${source})`;
   // Under the title, one line: where the job is, then how fresh it is (seniority and type are pills below).
   const metaLine: ReactNode[] = [
     <span key="places" className="text-ink">
@@ -71,10 +73,10 @@ export function JobHeader(p: {
           Date.now() - Date.parse(job.lastSeen) > RECHECK_DAYS * 86_400_000
           ? [
               <span key="checked" className="text-warning-text" title="RawJobs hasn't confirmed this job on the company's board lately, so it may have closed since.">
-                listed on {source}, last checked {timeAgo(job.lastSeen)}, may be outdated
+                {where}, last checked {timeAgo(job.lastSeen)}, may be outdated
               </span>,
             ]
-          : [`listed on ${source}, checked ${timeAgo(job.lastSeen)}`]),
+          : [`${where}, checked ${timeAgo(job.lastSeen)}`]),
     ...(evergreen === "pool"
       ? [
           <span key="pool" className="text-warning-text" title="A talent pool or open application: it collects applications rather than filling one role">
