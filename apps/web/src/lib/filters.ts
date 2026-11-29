@@ -519,11 +519,14 @@ export function profilePlaces(profile: Profile): { countries: string[]; location
  * The Radar's starting filters, from your profile: your countries (plus remote, if you take remote
  * roles). Jobs already had to pass your profile to get here; this makes it visible. Industries are not
  * a starting filter: we only know them for some companies, so it would hide most of the directory's jobs.
+ * Not in DEFAULT_FILTERS: that's what share links are written against, so old links keep their meaning.
  */
 export function profileFilters(profile: Profile): Filters {
   const places = profilePlaces(profile);
   return {
     ...DEFAULT_FILTERS,
+    // Talent pools, reposts and jobs that may be stale start hidden: the chip says so and one click brings them back.
+    hideEvergreen: true,
     countries: places.countries.length || places.remote ? [...places.countries, ...(places.remote ? [REMOTE] : [])] : [],
   };
 }
