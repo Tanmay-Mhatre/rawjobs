@@ -85,6 +85,28 @@ describe("HttpClient", () => {
     expect(http.stats.notModified).toBe(1);
   });
 
+  it("revalidates text only when asked (conditional), and reuses the saved body on 304", async () => {
+    const saved = new Map<string, { etag: string; body: string }>();
+    const cache = { get: (u: string) => saved.get(u), set: (u: string, etag: string, body: string) => void saved.set(u, { etag, body }) };
+    const sent: (string | undefined)[] = [];
+    const replies = [new Response("<a/>", { headers: { etag: '"p1"' } }), new Response("<page/>", { headers: { etag: '"x"' } }), new Response(null, { status: 304 })];
+    const http = new HttpClient({
+      hostDelayMs: 0,
+      cache,
+      fetchImpl: (async (_u: string, init?: RequestInit) => {
+        sent.push((init?.headers as Record<string, string> | undefined)?.["if-none-match"]);
+        return replies.shift()!;
+      }) as typeof fetch,
+    });
+    await expect(http.getText("https://a.example/feed.xml", { conditional: true })).resolves.toBe("<a/>");
+    // A plain getText neither sends nor keeps an ETag.
+    await expect(http.getText("https://a.example/page")).resolves.toBe("<page/>");
+    expect(saved.has("https://a.example/page")).toBe(false);
+    await expect(http.getText("https://a.example/feed.xml", { conditional: true })).resolves.toBe("<a/>");
+    expect(sent).toEqual([undefined, undefined, '"p1"']);
+    expect(http.stats.notModified).toBe(1);
+  });
+
   describe("a host that keeps failing", () => {
     /** No retries; `down` hosts answer 503 (or nothing, with `offline`), the rest 200. */
     function hosts(down: (url: string) => boolean, opts: { offline?: boolean } = {}) {

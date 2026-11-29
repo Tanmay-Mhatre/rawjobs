@@ -148,9 +148,12 @@ export function slowHosts(directory: { ats: string; slug: string }[]): Record<st
   }
   return out;
 }
-/** Feeds that are one request per board, so a 304 means nothing changed. */
+/** Feeds that are one request per board, so a 304 means nothing changed. Personio's: one host per board. */
 const ETAG_HOSTS = new Set(["boards-api.greenhouse.io", "api.lever.co", "api.eu.lever.co", "api.ashbyhq.com"]);
-const etagFor = (url: string) => ETAG_HOSTS.has(new URL(url).host);
+export const etagFor = (url: string) => {
+  const host = new URL(url).host;
+  return ETAG_HOSTS.has(host) || host.endsWith(".jobs.personio.com");
+};
 /** Entries not refreshed for this long are dropped. */
 const DROP_AFTER_DAYS = 7;
 /** A run-over-run change this large in the jobs of the same companies (or a fall this large in companies) is flagged. */
@@ -171,11 +174,15 @@ const DESCRIBES_PER_COMPANY = 25;
  * on every tenant after ~700 boards (run 44842336209: 725 read, then 4,877 × 429), Personio's CDN after ~1,000
  * (1,023 read, then 103 × 429), and both answer from a home connection. Read in turns, every board is still
  * read within about three days (Workday: ~7,400 boards at ~700 a run, 4 runs a day), inside the 7-day drop.
+ * Workable (from 28 Nov 2026 12:13) answers the runner 429 ("temporarily throttled", retry-after: 0) after the
+ * same 120 boards every run, the first 120 in directory order, so without turns the other ~4,050 were never read;
+ * a home connection is answered. Its feed read now leaves out descriptions (listOnly), ~7 times less to send.
  */
 const BUDGETED: Record<string, { breakAfter: number; describes: number }> = {
   avature: { breakAfter: 3, describes: 5 },
   workday: { breakAfter: 25, describes: DESCRIBES_PER_COMPANY },
   personio: { breakAfter: 10, describes: DESCRIBES_PER_COMPANY },
+  workable: { breakAfter: 10, describes: DESCRIBES_PER_COMPANY },
 };
 const breakAfter = (ats: string) => BUDGETED[ats]?.breakAfter ?? BREAK_ATS_AFTER;
 /**
@@ -199,9 +206,15 @@ const FAIL_EXAMPLES = 3;
  * maxHours old is read whatever its turn (a missed or failed run). Turns by age alone put every board on the
  * same run (all read 18:13, 6-7 Nov: 192 min, then ~5 min the other three). Once a day stays well inside the
  * app's 3-day feed age (FEED_MAX_AGE_DAYS) and the 7-day drop. Engage sends no ETag (Cache-Control: private),
- * so a 304 can't do this for it.
+ * so a 304 can't do this for it. Workable sends none either; Personio does (ETAG_HOSTS), and a 304 counts as
+ * a quiet read. Both refuse the runner after a budget of reads (BUDGETED): resting their quiet boards leaves
+ * that budget to the boards that change.
  */
-const RESTED: Record<string, { every: number; maxHours: number }> = { engage: { every: 4, maxHours: 26 } };
+const RESTED: Record<string, { every: number; maxHours: number }> = {
+  engage: { every: 4, maxHours: 26 },
+  workable: { every: 4, maxHours: 26 },
+  personio: { every: 4, maxHours: 26 },
+};
 export const QUIET_AFTER = 2;
 /** The feed runs every 6 hours (jobs-daily.yml): a run's turn is its 6-hour window. */
 const RUN_HOURS = 6;
@@ -398,7 +411,8 @@ async function crawl(out: string, group: string, generated: string, directoryFil
           const ref = refOfEntry(e);
           let partial = false;
           try {
-            const raws = await connector.fetch(ref, { http, now, ids, partial: () => (partial = true) });
+            // The feed keeps list fields only (FeedRow), never descriptions.
+            const raws = await connector.fetch(ref, { http, now, ids, partial: () => (partial = true), listOnly: true });
             const before = new Map((previous[key]?.jobs ?? []).map((r) => [r[0], r]));
             let describes = 0;
             const rows: FeedRow[] = [];
@@ -446,6 +460,8 @@ async function crawl(out: string, group: string, generated: string, directoryFil
           } catch (err) {
             if (err instanceof NotModifiedError && previous[key]) {
               companies[key] = { ...previous[key]!, fetched_at: generated };
+              // The same jobs as last time, like an identical read.
+              if (RESTED[ats]) quiet[key] = (quiet[key] ?? 0) + 1;
               s.notModified++;
               streak = 0;
             } else {

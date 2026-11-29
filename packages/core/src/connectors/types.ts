@@ -17,6 +17,11 @@ export type Ctx = {
   firstPage?: (fingerprint: string, total: number) => boolean;
   /** Ids a board's API needs that the directory didn't give (JOIN's company number), kept between runs. */
   ids?: BoardIds;
+  /**
+   * The caller keeps only each job's list fields (title, place, date), not its description (the job
+   * feed). A connector whose API has a lighter request without descriptions may use it.
+   */
+  listOnly?: boolean;
 };
 
 /** Ids by jobCompanyKey(), learned from a board once (its careers page) so later runs skip that request. */
