@@ -144,7 +144,9 @@ many different people reported the same move.
 Alerts are sent through Telegram's API (`api.telegram.org`) with your own bot. Once it's set up,
 scheduled scans and every scan you start from the dashboard send one message when they finish.
 Scan messages give counts only (new jobs, strong fits, jobs available to apply), not job titles or
-companies. The daily summary, only if you turn it on in Settings → Notifications, names the jobs
+companies, unless you turn on "Include the top 3 jobs, with links" (Settings → Notifications → What
+to send): then they also name the top 3 jobs and their companies, each linked to the job on the
+company's own site. The daily summary, only if you turn it on in Settings → Notifications, names the jobs
 and companies due today in your Pipeline, never people, emails, phone numbers or notes.
 
 ### Installing and updating (installed copies only)
