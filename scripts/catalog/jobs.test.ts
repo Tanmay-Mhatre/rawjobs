@@ -1,7 +1,7 @@
 import { type FeedRow, HostSkippedError, HttpError } from "@rawjobs/core";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { atsOfGroup, describeReasons, GROUPS, failReason, feedCoverage, QUIET_AFTER, readOrder, rests, sameJobs, sameSwing, slowHosts } from "./jobs";
+import { atsOfGroup, describeReasons, etagFor, GROUPS, failReason, feedCoverage, QUIET_AFTER, readOrder, rests, sameJobs, sameSwing, slowHosts } from "./jobs";
 
 describe("failReason", () => {
   it("groups HTTP errors by status", () => {
@@ -90,6 +90,15 @@ describe("slowHosts", () => {
   });
 });
 
+describe("etagFor", () => {
+  it("revalidates the one-request feeds, Personio's per-board hosts included", () => {
+    expect(etagFor("https://boards-api.greenhouse.io/v1/boards/acme/jobs")).toBe(true);
+    expect(etagFor("https://acme.jobs.personio.com/xml")).toBe(true);
+    expect(etagFor("https://apply.workable.com/api/v1/widget/accounts/acme")).toBe(false);
+    expect(etagFor("https://jobs.personio.com.example/xml")).toBe(false);
+  });
+});
+
 describe("readOrder", () => {
   const last: Record<string, string> = { a: "2026-11-04T13:16:00Z", b: "2026-10-29T18:14:00Z", c: "2026-11-04T00:14:00Z" };
   const boards = ["a", "b", "c", "new"];
@@ -98,6 +107,7 @@ describe("readOrder", () => {
     expect(readOrder("avature", boards, (e) => last[e])).toEqual(["new", "b", "c", "a"]);
     expect(readOrder("workday", boards, (e) => last[e])).toEqual(["new", "b", "c", "a"]);
     expect(readOrder("personio", boards, (e) => last[e])).toEqual(["new", "b", "c", "a"]);
+    expect(readOrder("workable", boards, (e) => last[e])).toEqual(["new", "b", "c", "a"]);
   });
 
   it("keeps the directory order for other systems", () => {
@@ -139,6 +149,15 @@ describe("rests", () => {
     for (const t of runs) {
       expect(rests("engage", boards[0]!, QUIET_AFTER - 1, readAt, t)).toBe(false);
       expect(rests("engage", boards[0]!, QUIET_AFTER, undefined, t)).toBe(false);
+    }
+  });
+
+  it("rests quiet Workable and Personio boards the same way", () => {
+    for (const ats of ["workable", "personio"]) {
+      for (const n of [1, 2, 3]) {
+        const key = `${ats}:board-${n}`;
+        expect(runs.filter((t) => !rests(ats, key, QUIET_AFTER, readAt, t)).length).toBe(1);
+      }
     }
   });
 

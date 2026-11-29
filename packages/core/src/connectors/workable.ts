@@ -4,7 +4,10 @@ import { htmlToText, inferWorkplace } from "../text";
 import { detectAs, isoDate, joinParts } from "./parse";
 import { jobId, type Connector } from "./types";
 
-/** apply.workable.com's public widget feed: every published job with its description, one request. */
+/**
+ * apply.workable.com's public widget feed: every published job, one request. With details=true each job
+ * carries its description too, which makes the answer ~7 times larger; listOnly callers leave it out.
+ */
 export type WorkableJob = {
   title: string;
   shortcode: string;
@@ -25,8 +28,9 @@ export const workable: Connector<WorkableJob> = {
   ats: "workable",
   detect: detectAs("workable"),
 
-  async fetch(ref, { http }) {
-    const data = await http.getJson<{ jobs?: WorkableJob[] }>(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(ref.slug)}?details=true`);
+  async fetch(ref, { http, listOnly }) {
+    const url = `https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(ref.slug)}${listOnly ? "" : "?details=true"}`;
+    const data = await http.getJson<{ jobs?: WorkableJob[] }>(url);
     if (!Array.isArray(data.jobs)) throw new Error("unexpected Workable response: no jobs array");
     return data.jobs;
   },
