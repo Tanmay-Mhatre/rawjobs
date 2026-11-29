@@ -561,6 +561,7 @@ console.log(JSON.stringify({ type: "done", scope: args[args.indexOf("--scope") +
       ["POST", "/api/alerts/telegram/token", ["alerts", "telegram", "token"], '{"token":"x"}'],
       ["POST", "/api/alerts/telegram/forget", ["alerts", "telegram", "forget"]],
       ["POST", "/api/alerts/desktop/test", ["alerts", "desktop", "test"]],
+      ["POST", "/api/capture", ["capture", "--data", dataDir], '{"url":"https://jobs.lever.co/acme/1"}'],
       ["GET", "/api/schedule", ["schedule", "status", "--data", dataDir]],
       ["POST", "/api/schedule", ["schedule", "install", "--stdin", "--data", dataDir], '{"times":["08:00"]}'],
       ["DELETE", "/api/schedule", ["schedule", "remove", "--data", dataDir]],
