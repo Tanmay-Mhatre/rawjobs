@@ -31,6 +31,10 @@ queue_rules:
     merge_method: merge
     update_method: merge
     batch_size: 1
+    # How long the queue waits for CI before it gives up on a pull request. Mergify's automatic
+    # timeout is worked out from recent runs and came out near 7 minutes, under a11y's ~12, so
+    # pull requests kept timing out. 45 minutes covers every job and still catches a hung run.
+    checks_timeout: 45 minutes
 
 pull_request_rules:
   - name: Queue pull requests labelled `queue`
