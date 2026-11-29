@@ -154,6 +154,7 @@ function readHead(path: string, bytes: number): string {
  *   GET  /api/scan/plan       what each scan type covers: companies, about how long, a stopped scan to resume
  *   GET  /api/alerts/telegram Telegram alerts: set up? on? (the token is never sent back, only masked)
  *   POST /api/alerts/telegram/{token|connect|test|on|off|forget}   set up and manage Telegram alerts
+ *   POST /api/alerts/desktop/test   show a test notification on this computer (on/off is alerts.desktop in the config)
  *   GET/POST/DELETE /api/schedule   scheduled scans on this computer: status, install ({ times, scope }), remove
  *   POST /api/schedule/run    run the scheduled scan now
  *   GET/POST/DELETE /api/daily-summary   "Today in your Pipeline" on Telegram each morning: status (with the last
@@ -775,6 +776,7 @@ Stopped after ${Math.round(timeoutMs / 1000)} s without finishing.`.trim(),
     if (url === "/api/alerts/telegram" && req.method === "GET") return await respondRead(res, "GET /api/alerts/telegram", () => readers.memo("telegram", 30_000, () => telegramStatus(home)));
     const alert = url.match(/^\/api\/alerts\/telegram\/(token|connect|test|on|off|forget)$/);
     if (alert && req.method === "POST") return await respondJson(res, "POST /api/alerts/telegram/:action", ["alerts", "telegram", alert[1]!], await readBody(req));
+    if (url === "/api/alerts/desktop/test" && req.method === "POST") return await respondJson(res, "POST /api/alerts/desktop/test", ["alerts", "desktop", "test"]);
     // Reading the scheduled tasks runs PowerShell on Windows: kept for 5 minutes.
     if (url === "/api/doctor" && req.method === "POST") {
       // A redacted diagnostics file in logs/, shown in the file manager. Nothing is uploaded.

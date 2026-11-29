@@ -54,6 +54,7 @@ export * from "./employers";
 export * from "./scope";
 export * from "./stages";
 export * from "./notify";
+export * from "./desktop-notify";
 export * from "./capture";
 export * from "./followups";
 export * from "./today";
