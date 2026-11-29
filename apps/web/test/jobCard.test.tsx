@@ -47,7 +47,7 @@ describe("feed row (design/components/Feed)", () => {
     expect(container.querySelector(".rj-row__meta")!.textContent).toBe("Acme Exchange·Dubai·Hybrid");
     // How old it is, with where it came from in the tooltip; the new dot has a name.
     expect(container.querySelector(".rj-source")!.textContent).toBe("2d");
-    expect(container.querySelector(".rj-source")!.getAttribute("title")).toMatch(/^From Greenhouse/);
+    expect(container.querySelector(".rj-source")!.getAttribute("title")).toMatch(/^On Acme Exchange's own careers site \(Greenhouse\), checked /);
     expect(screen.getByRole("img", { name: "New this scan" })).toBeTruthy();
     expect(screen.getByRole("img", { name: "My company" }).getAttribute("class")).toContain("rj-star");
   });

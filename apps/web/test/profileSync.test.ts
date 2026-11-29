@@ -21,7 +21,7 @@ describe("profile defaults for the Radar", () => {
   });
 
   it("starts the filters on your countries and remote, not your industries (most companies have none)", () => {
-    expect(profileFilters(profile)).toMatchObject({ countries: ["United Arab Emirates", "United Kingdom", "Remote"], locations: [], industries: [] });
+    expect(profileFilters(profile)).toMatchObject({ countries: ["United Arab Emirates", "United Kingdom", "Remote"], locations: [], industries: [], hideEvergreen: true });
   });
 });
 
