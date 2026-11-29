@@ -406,7 +406,7 @@ export function Pipeline({ user, jobsById, onOpen, onApply, minScore, onPatch, o
           <Plus className="size-4" /> Track a job
         </Button>
       </div>
-      <PipelineInsights user={user} plan={weeklyPlan ?? {}} onPlan={onWeeklyPlan} />
+      <PipelineInsights user={user} plan={weeklyPlan ?? {}} onPlan={onWeeklyPlan} minScore={minScore} />
       <NextSteps user={user} tasks={tasks} now={now} onOpen={open} onPatch={onPatch} onLog={setLogging} onCompare={offers.length >= 2 ? () => setComparing(true) : undefined} />
       <p id="pipeline-move-help" className="sr-only">
         Press [ or ] to move this job to the previous or next stage.
