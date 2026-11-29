@@ -1,0 +1,35 @@
+# Invented candidate. No real person.
+id: data-analyst-berlin
+summary: Data / BI analyst, product and marketing analytics, Berlin or remote Germany, 4 years
+about: |
+  Data analyst with 4 years after a BA in business administration: 2 years as a BI analyst at a
+  Berlin food-delivery scale-up (Looker dashboards, weekly business reviews, dbt models with the
+  data team), then 2 years as a product analyst at a subscription e-commerce company (funnel and
+  cohort analysis, A/B test readouts, Tableau, stakeholder reporting). Strong SQL, Python (pandas,
+  notebooks), Tableau and Looker; reads dbt but doesn't own pipelines or infrastructure.
+  Level: mid, ready for Senior Data / Product Analyst. Not a manager.
+  Location: Berlin. Italian citizen (EU), no work permit needed in Germany. Will take hybrid in
+  Berlin or remote anywhere in Germany. Won't relocate.
+  Languages: English fluent, German B1 (can follow meetings, can't work in German). Roles that need
+  German at C1 or fluent are out.
+  Salary floor: EUR 62k base.
+  Dealbreakers: pure data-engineering roles (pipelines, Spark, Airflow, infrastructure); on-site
+  outside Germany; roles needing fluent German.
+profile:
+  name: Data analyst
+  titles:
+    include: [data analyst, product analyst, bi analyst, business intelligence analyst, analytics]
+    exclude: [intern, working student, data engineer]
+  seniority_boost: [senior]
+  locations:
+    include: [berlin, germany]
+    remote_ok: [germany, remote]
+    remote_exclude: [us, united states, uk]
+  industries: [ecommerce, marketplace, saas, consumer]
+  keywords: { sql: 5, tableau: 4, looker: 4, python: 3, dashboards: 3, a/b testing: 3, dbt: 2, cohort: 2 }
+  min_score: 70
+  experience_years: 4
+  # From `about`: floor, work authorisation, dealbreakers.
+  salary_floor: { amount: 62000, currency: EUR, period: year }
+  work_authorization: [eu]
+  avoid: [data engineer, data engineering, fluent german, german c1]

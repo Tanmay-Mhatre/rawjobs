@@ -1,0 +1,34 @@
+# Invented candidate. No real person.
+id: growth-marketer
+summary: Senior growth / performance marketer, B2C subscription apps, remote US, 7 years
+about: |
+  Growth marketer with 7 years, all in-house at consumer apps: 3 years at a meditation subscription
+  app (paid social on Meta and TikTok, app store optimisation, SEO for the content hub), then 4 years
+  at a language-learning subscription app, the last 2 as Senior Growth Marketing Manager owning
+  paid acquisition (about USD 8M a year), lifecycle email and push, and the experimentation
+  programme (paywall and onboarding tests with product). Comfortable with Amplitude, Braze, SQL basics
+  and incrementality testing.
+  Level: Senior, ready for Lead / Head of Growth at a smaller company. Has managed one marketer and
+  freelancers, not a team of managers.
+  Location: Denver. US citizen, no sponsorship needed. Remote anywhere in the US only.
+  Salary floor: USD 130k base.
+  Dealbreakers: agency roles (client-side only); brand-only or brand-awareness roles with no
+  performance work; on-site or hybrid roles.
+profile:
+  name: Growth marketer
+  titles:
+    include: [growth marketing, performance marketing, growth marketer, lifecycle marketing, user acquisition, head of growth]
+    exclude: [intern, coordinator, brand marketing]
+  seniority_boost: [senior, lead]
+  locations:
+    include: [remote]
+    remote_ok: [us, united states, remote]
+    remote_exclude: [emea, europe, uk]
+  industries: [consumer, subscription, mobile apps, edtech, health]
+  keywords: { paid social: 5, experimentation: 4, lifecycle: 4, seo: 3, subscription: 3, retention: 3, cac: 2, braze: 2 }
+  min_score: 70
+  experience_years: 7
+  # From `about`: floor, work authorisation, dealbreakers.
+  salary_floor: { amount: 130000, currency: USD, period: year }
+  work_authorization: [united states]
+  avoid: [agency, brand marketing, brand awareness]

@@ -1,0 +1,682 @@
+[
+  {
+    "id": "v4a-01",
+    "title": "Technical Product Owner, Payments API",
+    "company": "Harbourline Bank",
+    "industries": [
+      "banking",
+      "fintech"
+    ],
+    "location": "London, United Kingdom",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 92000,
+      "max": 108000,
+      "currency": "GBP",
+      "period": "year"
+    },
+    "postedAt": "2026-11-18",
+    "description": "Harbourline Bank is a UK challenger bank serving 1.2 million personal and business customers. We are modernising how money moves through the bank, one API at a time.\n\nThe role\nYou will be the Technical Product Owner for our Payments API: the platform that business customers and partners use to send Faster Payments, BACS and card payouts. You will own the backlog for two engineering squads, set the quarterly goals with the Head of Payments and represent the API to partners and to our Compliance team.\n\nWhat you'll do\n- Own the roadmap and backlog for the Payments API, from discovery through release\n- Write API specifications with engineers and partner developers\n- Work with Compliance and Financial Crime on KYC, onboarding and payment limit rules\n- Track adoption, error rates and partner satisfaction, and act on what you find\n\nWhat we need\n- 6+ years in product roles, at least 3 on payments, cards or banking products\n- Hands-on experience owning B2B APIs\n- Comfortable working with regulated teams (FCA, PSD2)\n\nNice to have\n- Open banking or account-to-account payments\n- Scrum or SAFe certification\n\nHybrid: three days a week in our London Bridge office. 28 days holiday, pension matched to 8%, bonus.\n\nHarbourline Bank is committed to equality, diversity and inclusion. We welcome applications from everyone regardless of age, disability, gender, race, religion or sexual orientation.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-02",
+    "title": "Platform Product Manager, Merchant Infrastructure",
+    "company": "Kestrelpay",
+    "industries": [
+      "payments",
+      "fintech"
+    ],
+    "location": "Remote (EMEA)",
+    "workplace": "remote",
+    "salary": {
+      "min": 105000,
+      "max": 125000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "description": "Kestrelpay powers checkout for 9,000 online merchants in 30 countries. We're a remote-first team of 300 building payments that just work.\n\nAbout the role\nOur merchant infrastructure is the layer every product team builds on: merchant accounts, onboarding and KYC checks, ledgers and payouts. As Platform Product Manager you'll treat our internal teams and our largest merchants as your customers and make that layer faster, safer and easier to build on.\n\nWhat you'll do\n- Own the platform roadmap for merchant accounts, onboarding and payouts\n- Turn the needs of six internal product teams into a coherent platform strategy\n- Define APIs and service contracts with engineering leads\n- Measure developer experience and platform reliability, and improve them\n\nRequirements\n- 5+ years of product management, including platform, API or infrastructure products\n- Payments or fintech experience\n- Able to go deep on technical design with senior engineers\n\nNice to have\n- Experience with ledgers or reconciliation\n- Previous work in a remote-first company\n\nFully remote within EMEA (UTC-1 to UTC+3). We hire through local entities or an employer of record; we can't sponsor visas.\n\nKestrelpay is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-03",
+    "title": "Applied Scientist, Search & NLP",
+    "company": "Mossgate Health",
+    "industries": [
+      "healthtech",
+      "ai"
+    ],
+    "location": "New York, NY",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 160000,
+      "max": 190000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-17",
+    "description": "Mossgate Health helps 4 million patients find the right care, faster. Our clinical search connects symptoms, providers and coverage in plain language.\n\nThe role\nAs an Applied Scientist on the Search team you'll build the models behind clinical search: query understanding, retrieval and ranking over provider and care data. You'll take models from notebook to production with our ML platform engineers.\n\nWhat you'll do\n- Build and fine-tune language models for query understanding and retrieval\n- Design offline evaluation sets and run online experiments\n- Partner with ML engineers to ship and monitor models in production\n- Write clearly about what worked and what didn't\n\nWhat we're looking for\n- MS or PhD in a quantitative field, or equivalent experience\n- 3+ years building NLP or retrieval models in industry\n- Strong Python and PyTorch; SQL\n- Experience designing and analysing A/B tests\n\nNice to have\n- Healthcare data experience\n- LLM fine-tuning or retrieval-augmented generation\n\nHybrid, three days a week in our Flatiron office. We sponsor H-1B visas and transfers for this role.\n\nBase salary range for New York: $160,000 to $190,000, plus equity and benefits.\n\nMossgate Health is an equal opportunity employer. We consider all qualified applicants without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability or veteran status.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-04",
+    "title": "Machine Learning Scientist, Experimentation",
+    "company": "Wrenbury Apps",
+    "industries": [
+      "consumer",
+      "subscription"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "salary": {
+      "min": 150000,
+      "max": 172000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-21",
+    "description": "Wrenbury Apps makes habit and fitness apps used by 12 million people. We're a profitable, remote team of 180.\n\nAbout the role\nWe're looking for a Machine Learning Scientist to own our experimentation science: how we design tests, how we measure long-term effects and how we personalise paywalls and onboarding.\n\nWhat you'll do\n- Improve our experimentation platform's statistics (variance reduction, sequential testing)\n- Build causal models for long-term retention and lifetime value\n- Prototype personalisation models with the growth team\n- Teach product teams to read results well\n\nRequirements\n- 3+ years in data science or ML, with a focus on experimentation or causal inference\n- Python and SQL; experience with PyTorch or similar\n- Graduate degree in statistics, economics, CS or similar, or equivalent experience\n\nNice to have\n- Consumer subscription experience\n- Bandits or uplift modelling\n\nRemote anywhere in the US. H-1B sponsorship and transfers supported.\n\nWrenbury Apps is proud to be an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-05",
+    "title": "Senior Service Designer",
+    "company": "Saltmarsh Software",
+    "industries": [
+      "saas"
+    ],
+    "location": "Remote (Europe)",
+    "workplace": "remote",
+    "salary": {
+      "min": 62000,
+      "max": 74000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-12",
+    "description": "Saltmarsh Software builds workforce planning software for 2,000 B2B customers across Europe.\n\nThe role\nOur customers' journey spans sales, onboarding, the product itself and support. As Senior Service Designer you'll map that whole service, find where it breaks and design the fixes together with product designers, product managers and our support team.\n\nWhat you'll do\n- Run research with customers and internal teams: interviews, journey mapping, service blueprints\n- Design end-to-end flows across product and non-product touchpoints\n- Prototype in Figma and test with customers\n- Contribute patterns to our design system where the service meets the product\n\nWhat we're looking for\n- 5+ years in service design, product design or UX, ideally in B2B SaaS\n- Strong user research skills\n- Figma fluency; comfortable facilitating workshops\n\nNice to have\n- Accessibility knowledge\n- Experience with data-heavy enterprise tools\n\nRemote within Europe, with a team week in Lisbon twice a year.\n\nSaltmarsh Software is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-06",
+    "title": "Analytics Engineer",
+    "company": "Orchardly",
+    "industries": [
+      "ecommerce",
+      "marketplace"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 64000,
+      "max": 76000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Orchardly is Berlin's marketplace for fresh produce from regional farms. 400,000 households order from us every month.\n\nAbout the role\nOur analytics engineers sit between data engineering and the business: they turn raw events into clean, trusted models that analysts and product managers use every day. You'll own the marketplace and customer models and the Looker layer on top.\n\nWhat you'll do\n- Build and maintain dbt models for orders, customers and supply\n- Own our Looker explores and the core dashboards for the leadership team\n- Work with analysts on A/B test and cohort analysis\n- Define metrics with product and finance and keep them consistent\n\nWhat we're looking for\n- 3+ years as a data analyst, BI analyst or analytics engineer\n- Excellent SQL; working Python\n- Experience with dbt and a BI tool (Looker, Tableau or similar)\n\nNice to have\n- Marketplace or e-commerce experience\n- Basic knowledge of Airflow\n\nHybrid, two days a week in our Kreuzberg office. Our working language is English. EUR 64,000 to 76,000 plus a public transport ticket and 28 days holiday.\n\nOrchardly welcomes applicants of every background.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-07",
+    "title": "Senior Growth Product Manager, Subscriptions",
+    "company": "Lanternfield",
+    "industries": [
+      "consumer",
+      "subscription",
+      "edtech"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "salary": {
+      "min": 155000,
+      "max": 180000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-22",
+    "description": "Lanternfield makes reading apps for kids and their parents, with 900,000 paying subscribers.\n\nThe role\nYou'll lead growth product work on the subscription funnel: onboarding, the paywall, trials, pricing tests and win-back. You'll work with a squad of five engineers, a designer and our growth marketing team.\n\nWhat you'll do\n- Own the subscription funnel roadmap and its targets (trial start, conversion, retention)\n- Run a steady programme of experiments on onboarding, paywall and pricing\n- Partner with lifecycle marketing on email and push journeys\n- Dig into data yourself with SQL and Amplitude\n\nRequirements\n- 5+ years in product management or growth, including 2+ on a consumer subscription product\n- Strong experimentation track record\n- Comfortable with SQL\n\nNice to have\n- Pricing and packaging experience\n- Experience with Braze or similar tools\n\nRemote in the US. Base salary $155,000 to $180,000 plus equity.\n\nLanternfield is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-08",
+    "title": "Lifecycle Marketing Lead",
+    "company": "Tidewell",
+    "industries": [
+      "consumer",
+      "subscription",
+      "health"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "salary": {
+      "min": 135000,
+      "max": 155000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-16",
+    "description": "Tidewell is a sleep and wellbeing app with 3 million monthly users and a growing subscription business.\n\nAbout the role\nAs Lifecycle Marketing Lead you'll own every message we send after install: onboarding, trial conversion, retention and win-back across email, push and in-app. You'll run experiments, build segments and work with product on the moments that matter.\n\nWhat you'll do\n- Own lifecycle strategy and the journey roadmap in Braze\n- Run A/B tests on content, timing and offers, and report incrementality\n- Partner with paid acquisition and product to improve retention by cohort\n- Manage one lifecycle marketer and a freelance copywriter\n\nRequirements\n- 6+ years in growth, lifecycle or CRM marketing at a consumer app\n- Hands-on with Braze, Iterable or similar\n- Strong analytical skills; SQL is a plus\n\nNice to have\n- Subscription app experience\n- Paid social or SEO background\n\nRemote, US only. $135,000 to $155,000 base plus equity.\n\nTidewell is an equal opportunity employer and values diversity.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-09",
+    "title": "Customer Outcomes Manager",
+    "company": "Pebblestack",
+    "industries": [
+      "saas"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 58000,
+      "max": 70000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-14",
+    "description": "Pebblestack is a B2B SaaS platform for procurement teams, used by 1,100 companies in Europe.\n\nThe role\nCustomer Outcomes Managers own a book of about 40 mid-market accounts after onboarding. You make sure customers reach the results they bought us for, renew and grow.\n\nWhat you'll do\n- Run onboarding handover, quarterly business reviews and success plans\n- Watch product usage and health scores and act before accounts churn\n- Own renewals and spot expansion opportunities with Account Executives\n- Bring customer feedback to product\n\nWhat we're looking for\n- 3+ years in customer success or account management at a SaaS company\n- Experience owning renewals\n- Fluent English; Dutch is a plus\n\nHybrid, two days a week in our Amsterdam Oost office. We can support visa applications as a recognised sponsor.\n\nPebblestack is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4a-10",
+    "title": "Senior Product Marketing Manager, Payments",
+    "company": "Kestrelpay",
+    "industries": [
+      "payments",
+      "fintech"
+    ],
+    "location": "London, United Kingdom",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 95000,
+      "max": 110000,
+      "currency": "GBP",
+      "period": "year"
+    },
+    "postedAt": "2026-11-15",
+    "description": "Kestrelpay powers checkout for 9,000 online merchants in 30 countries.\n\nAbout the role\nAs Senior Product Marketing Manager for Payments you'll own positioning, messaging and launches for card acceptance, payouts and our payments API. You'll be the voice of the market to product managers and the voice of the product to sales.\n\nWhat you'll do\n- Write positioning and messaging for payments products\n- Plan and run product launches with sales, marketing and product\n- Build sales enablement: decks, battlecards, case studies\n- Run competitive and market research\n\nRequirements\n- 5+ years in product marketing at a B2B fintech or SaaS company\n- Excellent writing and storytelling\n- Experience launching products to merchants or developers\n\nHybrid in London, two days a week.\n\nKestrelpay is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4a-11",
+    "title": "Project Manager (Product Delivery)",
+    "company": "Harbourline Bank",
+    "industries": [
+      "banking",
+      "fintech"
+    ],
+    "location": "London, United Kingdom",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 70000,
+      "max": 82000,
+      "currency": "GBP",
+      "period": "year"
+    },
+    "postedAt": "2026-11-11",
+    "description": "Harbourline Bank is a UK challenger bank serving 1.2 million personal and business customers.\n\nThe role\nWe're hiring a Project Manager to run delivery of our new card controls and payments products. You'll plan and track the work, manage RAID logs and budgets and keep stakeholders informed. Product decisions sit with the product owners; you make sure what they decide gets delivered.\n\nWhat you'll do\n- Build and maintain project plans, timelines and budgets\n- Run steering committees and status reporting\n- Manage risks, issues and dependencies across squads and vendors\n\nRequirements\n- 4+ years of project management in financial services\n- PRINCE2 or PMP certification\n- Experience with Jira and MS Project\n\nHybrid, three days in London Bridge.\n\nHarbourline Bank is committed to equality, diversity and inclusion.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4a-12",
+    "title": "Data Engineer, Streaming Pipelines",
+    "company": "Orchardly",
+    "industries": [
+      "ecommerce",
+      "marketplace"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 70000,
+      "max": 85000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Orchardly is Berlin's marketplace for fresh produce from regional farms.\n\nAbout the role\nYou'll build and run the pipelines that move every order, delivery and app event into our warehouse. This is an infrastructure role: you won't build dashboards, but every dashboard depends on you.\n\nWhat you'll do\n- Build streaming pipelines with Kafka and Flink\n- Run batch jobs with Spark and Airflow on Kubernetes\n- Own data quality checks, SLAs and on-call for the data platform\n- Work with analytics engineers on the raw layer that dbt builds on\n\nWhat we're looking for\n- 4+ years as a data engineer or backend engineer\n- Strong Python or Scala; SQL\n- Kafka, Spark and Airflow in production\n- Terraform and cloud infrastructure (GCP or AWS)\n\nHybrid, two days a week in Kreuzberg. English is our working language; we sponsor visas.\n\nOrchardly welcomes applicants of every background.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4a-13",
+    "title": "Senior UX Writer",
+    "company": "Quillon AI",
+    "industries": [
+      "ai",
+      "saas"
+    ],
+    "location": "Remote (Europe)",
+    "workplace": "remote",
+    "salary": {
+      "min": 60000,
+      "max": 72000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-13",
+    "description": "Quillon AI builds AI assistants for customer support teams at 600 SaaS companies.\n\nThe role\nAs Senior UX Writer you'll own the words in our product: onboarding, settings, error states and the voice of the assistant itself. You'll work inside design squads, in Figma, alongside product designers and researchers.\n\nWhat you'll do\n- Write and edit interface copy across the product\n- Own our content style guide and voice and tone\n- Test copy with users and in experiments\n- Partner with design systems on content patterns\n\nRequirements\n- 5+ years writing for software products (UX writing, content design)\n- A portfolio of shipped product copy\n- Comfortable in Figma\n\nRemote within Europe.\n\nQuillon AI is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4a-14",
+    "title": "Customer Support Team Lead",
+    "company": "Pebblestack",
+    "industries": [
+      "saas"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "onsite",
+    "salary": {
+      "min": 48000,
+      "max": 56000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-10",
+    "description": "Pebblestack is a B2B SaaS platform for procurement teams, used by 1,100 companies in Europe.\n\nThe role\nYou'll lead a team of eight support agents handling tickets, chat and phone. You own queue health, response times and CSAT, and you coach the team every day.\n\nWhat you'll do\n- Manage daily ticket queues, staffing and escalations\n- Coach agents through QA reviews and one-to-ones\n- Report on SLAs and CSAT and improve them\n- Write and maintain help centre articles\n\nRequirements\n- 3+ years in customer support, 1+ leading a team\n- Experience with Zendesk or Intercom\n- Fluent English and Dutch\n\nOn-site in our Amsterdam Oost office.\n\nPebblestack is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4a-15",
+    "title": "Senior Product Manager, Payments",
+    "company": "Ledgerline",
+    "industries": [
+      "payments",
+      "fintech"
+    ],
+    "location": "London, United Kingdom",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-24",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4a-16",
+    "title": "Senior Product Designer",
+    "company": "Quorra Analytics",
+    "industries": [
+      "saas"
+    ],
+    "location": "Remote (Europe)",
+    "workplace": "remote",
+    "postedAt": "2026-11-24",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4a-17",
+    "title": "Data Scientist, Experimentation",
+    "company": "Plumtree",
+    "location": "New York, NY",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-24",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4a-18",
+    "title": "Senior ML Engineer, Ranking",
+    "company": "Fernway",
+    "location": "New York, NY",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-24",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4a-19",
+    "title": "AI Agent Product Lead",
+    "company": "Quillon AI",
+    "industries": [
+      "ai",
+      "saas"
+    ],
+    "location": "Remote (EMEA)",
+    "workplace": "remote",
+    "postedAt": "2026-11-25",
+    "tags": [
+      "title-only",
+      "new-title"
+    ]
+  },
+  {
+    "id": "v4a-20",
+    "title": "Prompt Designer",
+    "company": "Glimmerloop",
+    "industries": [
+      "ai"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "postedAt": "2026-11-25",
+    "tags": [
+      "title-only",
+      "new-title"
+    ]
+  },
+  {
+    "id": "v4a-21",
+    "title": "Senior Customer Success Manager",
+    "company": "Saltmarsh Software",
+    "industries": [
+      "saas"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-23",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4a-22",
+    "title": "Senior Growth Marketing Manager",
+    "company": "Wrenbury Apps",
+    "industries": [
+      "consumer",
+      "subscription"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "postedAt": "2026-11-23",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4a-23",
+    "title": "Senior Data Analyst",
+    "company": "Datenhafen Logistik",
+    "industries": [
+      "logistics"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 62000,
+      "max": 72000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-18",
+    "description": "Datenhafen Logistik runs 14 warehouses across Germany for online retailers. We're growing our analytics team.\n\nYour role\nAs Senior Data Analyst you'll own reporting and analysis for our warehouse operations and customer accounts. You'll build dashboards in Tableau, answer questions from operations leaders and present findings to our customers.\n\nYour tasks\n- Build and maintain Tableau dashboards for operations and customers\n- Write SQL against our Snowflake warehouse; automate reports with Python\n- Run deep dives on throughput, costs and service levels\n- Present results to German-speaking customers and site managers\n\nYour profile\n- 4+ years as a data or BI analyst\n- Strong SQL and Tableau; Python is a plus\n- German at C1 level or native: our customers, site managers and all internal documentation are German\n- Fluent English\n\nHybrid, three days a week in our Berlin-Mitte office. 30 days holiday, company pension, Deutschlandticket.\n\nWe value diversity and welcome all applications.",
+    "tags": [
+      "blocker:language"
+    ]
+  },
+  {
+    "id": "v4a-24",
+    "title": "Senior Product Manager, Secure Payments",
+    "company": "Ironcrest Systems",
+    "industries": [
+      "payments",
+      "govtech"
+    ],
+    "location": "London, United Kingdom",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 98000,
+      "max": 115000,
+      "currency": "GBP",
+      "period": "year"
+    },
+    "postedAt": "2026-11-12",
+    "description": "Ironcrest Systems builds payment and identity platforms for UK government departments.\n\nThe role\nYou'll own the roadmap for our secure payments platform, which handles benefit payments and card disbursements for public bodies. You'll work with engineering, security and our government clients.\n\nWhat you'll do\n- Own strategy and roadmap for secure payments and card disbursement\n- Run discovery with government users and suppliers\n- Work with security architects on controls and audit requirements\n\nRequirements\n- 6+ years in product management, including payments or cards\n- Experience with regulated or public sector clients\n- You must hold active UK Developed Vetting (DV) clearance at the start date. We cannot sponsor clearance for this role.\n\nHybrid: three days a week at client sites in London.\n\nIroncrest Systems is an equal opportunity employer.",
+    "tags": [
+      "blocker:clearance"
+    ]
+  },
+  {
+    "id": "v4a-25",
+    "title": "Senior Data Scientist, NLP",
+    "company": "Quillon AI",
+    "industries": [
+      "ai",
+      "saas"
+    ],
+    "location": "New York, NY",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 170000,
+      "max": 200000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "description": "Quillon AI builds AI assistants for customer support teams at 600 SaaS companies.\n\nThe role\nYou'll research and ship NLP models for intent detection, summarisation and answer retrieval, and help set our modelling direction.\n\nWhat you'll do\n- Train and evaluate language models on support conversations\n- Publish internal research and present at reading groups\n- Ship models with our ML engineering team\n\nRequirements\n- A PhD in computer science, statistics or a related field is required. We do not consider equivalent experience for this role.\n- 3+ years of NLP work in industry or research\n- Python, PyTorch, SQL\n\nNice to have\n- Publications at ACL, EMNLP or NeurIPS\n\nHybrid in our SoHo office. We sponsor H-1B visas.\n\nBase salary $170,000 to $200,000 plus equity.\n\nQuillon AI is an equal opportunity employer.",
+    "tags": [
+      "blocker:degree"
+    ]
+  },
+  {
+    "id": "v4a-26",
+    "title": "Enterprise Customer Success Manager, Benelux & DACH",
+    "company": "Bramblepath",
+    "industries": [
+      "saas"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 65000,
+      "max": 78000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-17",
+    "description": "Bramblepath makes fleet maintenance software for 500 enterprise customers.\n\nThe role\nYou'll own a portfolio of 15 enterprise accounts in the Benelux and DACH regions, from onboarding through renewal.\n\nWhat you'll do\n- Lead onboarding and adoption for enterprise customers\n- Run on-site business reviews and workshops at customer depots\n- Own renewals and expansion with the account team\n\nRequirements\n- 4+ years in customer success at a B2B SaaS company\n- Experience with enterprise accounts\n- Willingness to travel 50-60% of the time, mostly to customer sites in the Netherlands, Belgium and Germany\n- Driving licence\n\nBased in Amsterdam when not travelling.\n\nBramblepath is an equal opportunity employer.",
+    "tags": [
+      "blocker:travel"
+    ]
+  },
+  {
+    "id": "v4a-27",
+    "title": "Customer Success Manager",
+    "company": "Velvetkey",
+    "industries": [
+      "saas",
+      "hospitality"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "onsite",
+    "salary": {
+      "min": 52000,
+      "max": 60000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-15",
+    "description": "Velvetkey runs the booking and check-in platform for 3,000 hotels worldwide.\n\nThe role\nOur hotel customers operate around the clock, so our customer success team does too. You'll own a portfolio of hotel groups and be their first point of contact for adoption, escalations and renewals.\n\nWhat you'll do\n- Onboard new hotel groups and train their staff\n- Handle escalations and coordinate with support and engineering\n- Run quarterly reviews and renewals\n\nRequirements\n- 2+ years in customer success or account management\n- Fluent English\n- Availability for a rotating shift pattern that includes night shifts (22:00-06:00 CET) and two weekends a month\n\nOn-site in our Amsterdam office for all shifts.\n\nVelvetkey is an equal opportunity employer.",
+    "tags": [
+      "blocker:shift"
+    ]
+  },
+  {
+    "id": "v4a-28",
+    "title": "Senior Backend Engineer",
+    "company": "Fjordmint",
+    "industries": [
+      "fintech"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 75000,
+      "max": 90000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-21",
+    "description": "Fjordmint builds accounting software for 70,000 small businesses in Germany and Austria.\n\nThe role\nYou'll join our core ledger team and build the services behind invoicing, bank sync and tax reporting.\n\nWhat you'll do\n- Design and build services in C# on .NET 8\n- Work with SQL Server and Azure Service Bus\n- Own services in production, including on-call\n\nRequirements\n- 5+ years of backend development, at least 4 in C# and .NET. We don't consider other stacks for this role.\n- Experience with Azure\n- English required; German is a plus\n\nHybrid in Berlin-Friedrichshain. We offer visa sponsorship and relocation support.\n\nFjordmint is an equal opportunity employer.",
+    "tags": [
+      "blocker:stack"
+    ]
+  },
+  {
+    "id": "v4a-29",
+    "title": "Senior Backend Engineer (Go)",
+    "company": "Nettlebrook Versicherung",
+    "industries": [
+      "insurance"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 78000,
+      "max": 92000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Nettlebrook Versicherung is a digital insurer with 600,000 customers in Germany.\n\nThe role\nYou'll build the Go services behind claims and policy management, working closely with our claims experts.\n\nWhat you'll do\n- Build and run Go microservices on Kubernetes\n- Design APIs with PostgreSQL and Kafka\n- Work daily with claims and legal teams to turn rules into code\n\nRequirements\n- 5+ years of backend development, 3+ with Go\n- Kubernetes, PostgreSQL, Kafka\n- Fluent German (C1 or above): requirements, team meetings and documentation are in German\n- Right to work in the EU; we cannot sponsor visas\n\nHybrid in Berlin-Kreuzberg. 30 days holiday, company pension.\n\nWir freuen uns auf Bewerbungen von allen Menschen.",
+    "tags": [
+      "blocker:language"
+    ]
+  },
+  {
+    "id": "v4a-30",
+    "title": "Senior Data Analyst, Marketing",
+    "company": "Brightfern",
+    "industries": [
+      "ecommerce",
+      "consumer"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 63000,
+      "max": 74000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-16",
+    "description": "Brightfern sells sustainable home goods online in 12 European countries.\n\nThe role\nYou'll be the analyst for our marketing team: attribution, campaign performance, customer cohorts and the dashboards the team uses every day.\n\nWhat you'll do\n- Build and maintain Looker dashboards for marketing\n- Analyse campaign performance, cohorts and customer lifetime value\n- Design and read A/B tests with the CRM team\n\nRequirements\n- A Master's degree in statistics, economics, mathematics or computer science. This is a firm requirement; we cannot consider candidates without one.\n- 3+ years as a data analyst\n- SQL and Python; Looker or Tableau\n\nHybrid in Berlin-Prenzlauer Berg. English-speaking team.\n\nBrightfern is an equal opportunity employer.",
+    "tags": [
+      "blocker:degree"
+    ]
+  },
+  {
+    "id": "v4a-31",
+    "title": "Growth Marketing Lead, Insurance",
+    "company": "Copperwick Insurance",
+    "industries": [
+      "insurance",
+      "consumer"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "salary": {
+      "min": 140000,
+      "max": 160000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-18",
+    "description": "Copperwick Insurance sells renters and pet insurance online, direct to consumers in 40 US states.\n\nThe role\nYou'll lead growth marketing: paid social, search, SEO and lifecycle, with a team of two and a budget of $6M a year. Because you'll write and approve quote and policy messaging, regulators require this role to be licensed.\n\nWhat you'll do\n- Own acquisition across paid social, search and SEO\n- Run experiments on landing pages, quote flow and lifecycle email\n- Approve consumer-facing insurance copy\n\nRequirements\n- 6+ years in growth or performance marketing at a consumer company\n- An active state Property & Casualty insurance producer licence (required at hire)\n- Strong analytical skills\n\nRemote in the US.\n\nCopperwick Insurance is an equal opportunity employer.",
+    "tags": [
+      "blocker:licence"
+    ]
+  },
+  {
+    "id": "v4a-32",
+    "title": "Senior Product Analyst",
+    "company": "Orchardly",
+    "industries": [
+      "ecommerce",
+      "marketplace"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 64000,
+      "max": 75000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-22",
+    "description": "Orchardly is Berlin's marketplace for fresh produce from regional farms. 400,000 households order from us every month.\n\nAbout the role\nYou'll be the analyst for our customer app squads: checkout, subscriptions and search. You'll help product managers decide what to build and tell them honestly whether it worked.\n\nWhat you'll do\n- Analyse funnels, cohorts and retention in SQL and Python\n- Design and read A/B tests with product managers\n- Build Looker dashboards for each squad's goals\n- Present findings to product and leadership\n\nWhat we're looking for\n- 3+ years as a product, data or BI analyst\n- Excellent SQL; Python for analysis\n- Looker, Tableau or a similar BI tool\n- Experience with A/B testing\n\nNice to have\n- Subscription or e-commerce experience\n\nHybrid, two days a week in Kreuzberg, or remote within Germany. English is our working language.\n\nOrchardly welcomes applicants of every background.",
+    "tags": []
+  },
+  {
+    "id": "v4a-33",
+    "title": "Senior Performance Marketing Manager, Paid Social",
+    "company": "Glimmerloop",
+    "industries": [
+      "consumer",
+      "subscription",
+      "mobile apps"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "salary": {
+      "min": 140000,
+      "max": 165000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "description": "Glimmerloop makes a photo-editing subscription app with 2 million paying subscribers.\n\nThe role\nYou'll own paid social acquisition: Meta, TikTok and Snap, about $10M a year. You'll work with our creative studio, data science and product on onboarding and paywall tests.\n\nWhat you'll do\n- Plan, launch and optimise paid social campaigns\n- Run incrementality and creative tests\n- Forecast CAC and payback with finance\n- Partner with lifecycle on trial-to-paid conversion\n\nRequirements\n- 5+ years of in-house performance marketing at a consumer app\n- Deep Meta and TikTok Ads experience\n- Experience with mobile measurement (SKAN, MMPs)\n\nNice to have\n- SEO or app store optimisation\n\nRemote, US only. Base $140,000 to $165,000 plus equity.\n\nGlimmerloop is an equal opportunity employer.",
+    "tags": []
+  },
+  {
+    "id": "v4a-34",
+    "title": "Senior Backend Engineer (Go)",
+    "company": "Kestrelpay",
+    "industries": [
+      "payments",
+      "fintech"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-21",
+    "description": "Kestrelpay powers checkout for 9,000 online merchants in 30 countries.\n\nAbout the role\nYou'll join the payouts team in our Berlin hub, building the Go services that pay merchants on time, in 30 currencies.\n\nWhat you'll do\n- Design, build and run Go services on Kubernetes\n- Work with PostgreSQL, Kafka and gRPC\n- Take part in on-call (one week in six, business hours plus pager)\n\nWhat we're looking for\n- 5+ years of backend development in Go or Java\n- Distributed systems experience\n- English is our working language; no German needed\n\nHybrid in Berlin-Mitte. We sponsor visas (EU Blue Card) and help with relocation.\n\nKestrelpay is an equal opportunity employer.",
+    "tags": []
+  },
+  {
+    "id": "v4a-35",
+    "title": "Lead Customer Success Manager",
+    "company": "Quorra Analytics",
+    "industries": [
+      "saas"
+    ],
+    "location": "Remote (EMEA)",
+    "workplace": "remote",
+    "postedAt": "2026-11-23",
+    "description": "Quorra Analytics builds self-serve analytics for 4,000 SaaS companies.\n\nThe role\nYou'll lead a pod of four Customer Success Managers covering our mid-market and enterprise customers in Europe, while keeping a small book of strategic accounts yourself.\n\nWhat you'll do\n- Coach and manage four CSMs\n- Own net revenue retention for your pod\n- Build playbooks for onboarding, QBRs and renewals\n- Partner with sales and product\n\nRequirements\n- 6+ years in customer success at a B2B SaaS company, 2+ leading a team\n- Experience owning renewals and expansion targets\n- Fluent English\n\nRemote within EMEA, with quarterly team meetups in Amsterdam.\n\nQuorra Analytics is an equal opportunity employer.",
+    "tags": []
+  }
+]
