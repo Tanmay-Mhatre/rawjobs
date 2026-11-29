@@ -5,6 +5,7 @@ import type { ScanScope } from "./protocol";
 import { findConfigPath, loadConfig } from "./config";
 import { rawjobsHome } from "./paths";
 import { readJsonOrSetAside, writeFileAtomic } from "./atomic";
+import { safeUrl } from "./text";
 
 /**
  * Telegram alerts: one short message per scan with how many new matches. The bot is the user's own (made with
@@ -261,11 +262,32 @@ export function alertJobs(config: Pick<Config, "alerts" | "profile">, jobs: read
  * One message for a scan: how many new jobs and strong fits (with only_new off, `jobs` are every
  * strong fit, new or not). Undefined when there's nothing to say (no message beats an empty one).
  */
-export function digest(jobs: readonly Job[], opts: { minScore: number; onlyNew?: boolean; scope: AlertScope }): string | undefined {
+export function digest(jobs: readonly Job[], opts: { minScore: number; onlyNew?: boolean; scope: AlertScope; top?: number }): string | undefined {
   if (!jobs.length) return undefined;
   const scope = SCOPE_NAME[opts.scope];
-  if (opts.onlyNew === false) return message(`💼 <b>Strong fits · ${scope}</b>`, plural(jobs.length, "strong fit", "strong fits"), seeThem(jobs.length));
-  return message(`💼 <b>New jobs · ${scope}</b>`, newJobsLine(jobs, opts.minScore)!, seeThem(jobs.length));
+  const top = opts.top ? `\n\n${topJobs(jobs, opts.top)}` : "";
+  const action = opts.top ? `Tap a job to open it on the company's site, or open RawJobs on your computer to see ${jobs.length === 1 ? "it" : "them all"}.` : seeThem(jobs.length);
+  if (opts.onlyNew === false) return message(`💼 <b>Strong fits · ${scope}</b>`, `${plural(jobs.length, "strong fit", "strong fits")}${top}`, action);
+  return message(`💼 <b>New jobs · ${scope}</b>`, `${newJobsLine(jobs, opts.minScore)!}${top}`, action);
+}
+
+/** Text for Telegram's HTML, attribute values included. */
+const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * The best `n` jobs, one per line, each linked to its page on the company's own site:
+ * "• <a href=…>Head of Product</a> · Acme". Only with alerts.include_jobs, which you turn on.
+ */
+function topJobs(jobs: readonly Job[], n: number): string {
+  return [...jobs]
+    .sort((a, b) => b.score - a.score)
+    .slice(0, n)
+    .map((j) => {
+      const url = safeUrl(j.url);
+      const title = escapeHtml(j.title);
+      return `• ${url ? `<a href="${escapeHtml(url)}">${title}</a>` : title} · ${escapeHtml(j.company)}`;
+    })
+    .join("\n");
 }
 
 /** How far back "available to apply" looks: the Radar's New tag uses the same 48 hours when it has no last visit. */

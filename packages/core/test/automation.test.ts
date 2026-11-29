@@ -51,6 +51,17 @@ describe("digest", () => {
     );
   });
 
+  it("with include_jobs (top: 3): the best 3 jobs, escaped and linked to the company's page", () => {
+    const jobs = [job("PM", 60), job("Head of Product", 85), job("<b>", 90), job("Lead", 70, { url: "javascript:alert(1)" })];
+    expect(digest(jobs, { minScore: 70, scope: "mine", top: 3 })).toBe(
+      "💼 <b>New jobs · Your scan</b>\n\n<b>4</b> new jobs · <b>3</b> strong fits\n\n" +
+        '• <a href="https://example.com/%3Cb%3E">&lt;b&gt;</a> · Co &lt;&amp;&gt;\n' +
+        '• <a href="https://example.com/Head%20of%20Product">Head of Product</a> · Co &lt;&amp;&gt;\n' +
+        "• Lead · Co &lt;&amp;&gt;\n\n" +
+        "👉 <i>Tap a job to open it on the company's site, or open RawJobs on your computer to see them all.</i>",
+    );
+  });
+
   it("uses the singular for one, and never a 0", () => {
     expect(digest([job("Head of Product", 85)], { minScore: 70, scope: "mine" })).toBe(
       "💼 <b>New jobs · Your scan</b>\n\n<b>1</b> new job · <b>1</b> strong fit\n\n👉 <i>Open RawJobs on your computer to see it.</i>",
