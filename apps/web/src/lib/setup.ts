@@ -231,7 +231,7 @@ export function emptyDraft(): Draft {
     avoid: [],
     companies: [],
     minScore: 70,
-    alerts: { telegram: false, email: false, only_new: true },
+    alerts: { telegram: false, email: false, desktop: false, only_new: true },
     directory: { auto_update: true, share_additions: true },
     scans: { background: true, industry_boost: true },
     muted: [],
@@ -299,6 +299,7 @@ export function draftFromConfig(input: unknown): Draft {
     alerts: {
       telegram: alerts.telegram === true,
       email: alerts.email === true,
+      desktop: alerts.desktop === true,
       only_new: alerts.only_new !== false,
     },
     directory: { auto_update: directory.auto_update !== false, share_additions: directory.share_additions !== false },
