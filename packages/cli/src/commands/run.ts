@@ -21,6 +21,11 @@ import {
   availableJobs,
   finishedMessage,
   scheduledFailedMessage,
+  notifyDesktop,
+  desktopDigest,
+  desktopFailed,
+  dashboardUrl,
+  rawjobsHome,
   sendTelegram,
   sendTelegramQueued,
   runCommitted,
@@ -412,6 +417,9 @@ export async function cmdRun(args: string[]): Promise<number> {
       }
 
       const notified = values.notify && !values["dry-run"] ? await notifyScan(config, dataDir, !!first.alertQueued) : undefined;
+      // A scheduled scan runs while nobody watches: a notification on this computer too, when it's on (setup turns it on).
+      const desktop = values.scheduled && values.notify && !values["dry-run"] && config.alerts.desktop;
+      const desktopJobs = desktop ? alertJobs(config, result.jobs, merged.newIds) : [];
       if (notified)
         console.error(`Telegram: ${notified === "sent" ? "sent the new jobs" : notified === "nothing-new" ? "nothing new to send" : notified === "off" ? "not set up (Settings → Alerts)" : notified}`);
       // Jobs you applied to that are due a follow-up ride along with the scan's alerts.
@@ -445,6 +453,11 @@ export async function cmdRun(args: string[]): Promise<number> {
           `\nBackground check: ${bg.checks.length.toLocaleString()} more companies, ${found} new match${found === 1 ? "" : "es"}${bg.stopped ? " (stopped; the next one carries on where it stopped)" : ""}.`,
         );
         if (values.notify && found) await notifyScan(newOnly(config), dataDir, !!bg.alertQueued);
+        if (desktop && found) desktopJobs.push(...alertJobs(newOnly(config), bg.result.jobs, bg.merged.newIds));
+      }
+      if (desktop) {
+        const note = desktopDigest(desktopJobs, { minScore: config.profile.min_score, onlyNew: config.alerts.only_new });
+        if (note) console.error(`Notification on this computer: ${notifyDesktop({ ...note, url: dashboardUrl(rawjobsHome()) })}`);
       }
       const stopReason = session.stopped.reason();
       log({ ok: true, matches: matches.length, newMatches, notified, stopped: stopped || bgStopped, ...(stopReason ? { stopReason } : {}) });
@@ -454,6 +467,7 @@ export async function cmdRun(args: string[]): Promise<number> {
     log({ ok: false, error: (err as Error).message });
     // Nobody may be looking at the computer: say so on Telegram, when alerts are on.
     if (values.scheduled && values.notify && alertsOn(config)) await sendTelegram(scheduledFailedMessage(), telegramSecrets()).catch(() => {});
+    if (values.scheduled && values.notify && config.alerts.desktop) notifyDesktop({ ...desktopFailed(), url: dashboardUrl(rawjobsHome()) });
     throw err;
   }
 

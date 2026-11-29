@@ -40,6 +40,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   { id: "schedule", page: "scans", title: "Scheduled scans", words: "automatic daily time times timer cron run now watch mode weekly once a week new job hired" },
   { id: "check-all", page: "scans", title: "Check every company now", words: "all companies whole directory full scan every company" },
   { id: "directory", page: "scans", title: "Company directory", words: "catalog background update startup list" },
+  { id: "desktop", page: "notifications", title: "On this computer", words: "desktop notification toast popup banner windows mac linux notify test" },
   { id: "alerts", page: "notifications", title: "Telegram alerts", words: "phone push mobile bot message notify notification test connect disconnect" },
   { id: "daily", page: "notifications", title: "Daily summary", words: "today tasks morning digest reminder pipeline follow-ups interviews thank-you offer deadline time" },
   { id: "send", page: "notifications", title: "What to send", words: "only new strong matches every time update ready version message" },

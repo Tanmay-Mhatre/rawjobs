@@ -447,6 +447,8 @@ export const ConfigSchema = z
       .object({
         telegram: z.boolean().default(false),
         email: z.boolean().default(false),
+        /** A notification on this computer when a scheduled scan finds new jobs (desktop-notify.ts). Setup turns it on. */
+        desktop: z.boolean().default(false),
         only_new: z.boolean().default(true),
       })
       .prefault({}),
