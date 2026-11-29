@@ -6,8 +6,11 @@ import { Button } from "../components/primitives";
 import { Card, cx } from "../components/ui";
 import { copyDetails } from "../lib/copyDetails";
 import { canRunLocally } from "../lib/data";
+import { saveSchedule, scheduleStatus } from "../lib/automation";
+import { toast } from "../components/Toast";
 import { causeOf, draftToConfig, officePlaces, saveBlockers, saveConfig, STEP, STEP_COUNT, stepBlocker, STEPS, type Draft, type SaveCause, type SetupProgress } from "../lib/setup";
 import { buildSuggestions } from "../lib/suggest";
+import { KeepPosted, type KeepPostedChoice } from "./KeepPosted";
 import { ResumeStep } from "./ResumeStep";
 import { HeadingLevel, IndustriesStep, industryLabel, LocationsStep, placeLabel, RolesStep, THRESHOLDS, ThresholdPicker } from "./steps";
 
@@ -282,17 +285,42 @@ export function Review({
   // biome-ignore lint/correctness/useExhaustiveDependencies: any change to the draft clears the last error
   useEffect(() => setError(null), [draft]);
 
+  /** "Keep me posted": a morning scan and notifications on this computer, ticked unless you untick them. */
+  const [keep, setKeep] = useState<KeepPostedChoice>({ daily: true, desktop: true });
+  /** A schedule is already installed (setup run again): it's left as it is. */
+  const [hasSchedule, setHasSchedule] = useState(false);
+  useEffect(() => {
+    if (!canRunLocally) return;
+    let live = true;
+    void scheduleStatus().then((s) => live && setHasSchedule(!!("installed" in s && s.installed)));
+    return () => {
+      live = false;
+    };
+  }, []);
+
   const saveAndScan = async () => {
     setSaving(true);
     setError(null);
     try {
-      const res = await saveConfig(draftToConfig(draft));
+      const res = await saveConfig(draftToConfig({ ...draft, alerts: { ...draft.alerts, desktop: keep.desktop } }));
       if (!res.ok) {
         setError({ cause: causeOf(res), text: res.errors });
         setSaving(false);
         return;
       }
       await onSaved();
+      // The morning scan never holds setup up: a failure says so once, on the way to the Radar.
+      if (keep.daily && !hasSchedule) {
+        const s = await saveSchedule(["08:00"], "mine");
+        if (!("installed" in s) || !s.installed)
+          toast({
+            message: "Couldn't set up the morning scan. Your setup is saved. Try again in Settings › Scans.",
+            actionLabel: "Open Settings",
+            onAction: () => {
+              location.hash = "#settings/scans";
+            },
+          });
+      }
       // The scan runs in the background: the Radar shows its progress and fills in as jobs are found.
       void startScan();
       onFinish();
@@ -437,6 +465,8 @@ export function Review({
           your computer; don't commit it.
         </p>
       )}
+
+      {canRunLocally && <KeepPosted value={keep} onChange={setKeep} hasSchedule={hasSchedule} />}
 
       {footer(
         canRunLocally ? (

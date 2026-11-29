@@ -6,6 +6,13 @@ import { emptyDraft, type Draft, type SaveResult } from "../src/lib/setup";
 const saveConfig = vi.fn(async (_config: unknown): Promise<SaveResult> => ({ ok: true, path: "rawjobs.config.local.yaml" }));
 vi.mock("../src/lib/setup", async (orig) => ({ ...(await orig<typeof import("../src/lib/setup")>()), saveConfig: (c: unknown) => saveConfig(c) }));
 vi.mock("../src/lib/data", async (orig) => ({ ...(await orig<typeof import("../src/lib/data")>()), canRunLocally: true }));
+const saveSchedule = vi.fn(async (_times: string[], _scope: string): Promise<{ installed: boolean } | { ok: false; error: string }> => ({ installed: true }));
+const scheduleStatus = vi.fn(async () => ({ installed: false }));
+vi.mock("../src/lib/automation", async (orig) => ({
+  ...(await orig<typeof import("../src/lib/automation")>()),
+  saveSchedule: (t: string[], s: string) => saveSchedule(t, s),
+  scheduleStatus: () => scheduleStatus(),
+}));
 
 const { Review } = await import("../src/setup/Wizard");
 
@@ -14,7 +21,11 @@ const renderReview = () =>
   render(<Review draft={draft} update={vi.fn()} goStep={vi.fn()} startScan={vi.fn(async () => {})} onSaved={vi.fn(async () => {})} onFinish={vi.fn()} hasResume={false} footer={(p) => p} />);
 const save = () => fireEvent.click(screen.getByRole("button", { name: /Save and scan|Start scanning|Save/ }));
 
-beforeEach(() => saveConfig.mockReset());
+beforeEach(() => {
+  saveConfig.mockReset();
+  saveSchedule.mockClear();
+  scheduleStatus.mockClear();
+});
 afterEach(cleanup);
 
 describe("Wizard save errors", () => {
@@ -45,5 +56,37 @@ describe("Wizard save errors", () => {
     expect(await screen.findByText("Couldn't save your setup. Check the steps above, then try again.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
     expect(screen.getByText("titles: required")).toBeTruthy();
+  });
+});
+
+describe("Keep me posted", () => {
+  it("both ticked: saves notifications on this computer and installs the 08:00 scan of your companies", async () => {
+    saveConfig.mockResolvedValue({ ok: true, path: "x" });
+    renderReview();
+    expect((screen.getByLabelText(/Check for new jobs every morning at 08:00/) as HTMLInputElement).checked).toBe(true);
+    save();
+    await vi.waitFor(() => expect(saveSchedule).toHaveBeenCalledWith(["08:00"], "mine"));
+    expect((saveConfig.mock.calls[0]![0] as { alerts: { desktop: boolean } }).alerts.desktop).toBe(true);
+  });
+
+  it("unticked: no schedule and no notifications", async () => {
+    saveConfig.mockResolvedValue({ ok: true, path: "x" });
+    renderReview();
+    fireEvent.click(screen.getByLabelText(/Check for new jobs every morning at 08:00/));
+    fireEvent.click(screen.getByLabelText(/Show a notification on this computer/));
+    save();
+    await vi.waitFor(() => expect(saveConfig).toHaveBeenCalled());
+    expect(saveSchedule).not.toHaveBeenCalled();
+    expect((saveConfig.mock.calls[0]![0] as { alerts: { desktop: boolean } }).alerts.desktop).toBe(false);
+  });
+
+  it("a schedule you already have is left alone: the morning scan isn't offered", async () => {
+    scheduleStatus.mockResolvedValueOnce({ installed: true });
+    saveConfig.mockResolvedValue({ ok: true, path: "x" });
+    renderReview();
+    await vi.waitFor(() => expect(screen.queryByLabelText(/Check for new jobs every morning/)).toBeNull());
+    save();
+    await vi.waitFor(() => expect(saveConfig).toHaveBeenCalled());
+    expect(saveSchedule).not.toHaveBeenCalled();
   });
 });
