@@ -151,7 +151,31 @@ async function directoryNumbers() {
   }
 }
 
+/**
+ * Open jobs per role family and country (the job feed's `counts` file, scripts/catalog/role-counts.ts)
+ * for the "How many jobs are waiting?" picker; null hides the picker. ROLE_COUNTS_FILE: a local copy.
+ */
+async function roleCounts() {
+  try {
+    let c;
+    if (process.env.ROLE_COUNTS_FILE) c = JSON.parse(read(process.env.ROLE_COUNTS_FILE));
+    else {
+      const base = `https://github.com/${DATA_REPO}/releases/download/jobs`;
+      const m = await getJson(`${base}/jobs-v3-manifest.json`);
+      if (!m.counts?.file || !/^jobs-counts-\d+\.json$/.test(m.counts.file)) return null;
+      c = await getJson(`${base}/${m.counts.file}`);
+    }
+    return c?.schema === 1 && Array.isArray(c.families) && c.counts && typeof c.generated_at === "string" ? c : null;
+  } catch (err) {
+    console.warn(`Role counts: ${err.message}. The picker is left out.`);
+    return null;
+  }
+}
+
 const n = await directoryNumbers();
+const counts = await roleCounts();
+/** Inert JSON for the picker's script; "<" escaped so it can't close the tag. */
+const ROLE_COUNTS = `<script type="application/json" id="role-counts">${JSON.stringify(counts).replace(/</g, "\\u003c")}</script>`;
 const int = (x) => x.toLocaleString("en-US");
 const day = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 /** 21,485 -> "21,000+"; 1,338,418 -> "1.3M+": numbers in prose round down, so they stay true for a while. */
@@ -281,6 +305,7 @@ const page = (name) => {
     .replace("<!--__WALL__-->", () => wallMarkup)
     .replace("<!--__ANALYTICS__-->", () => analytics)
     .replace("<!--__JSONLD__-->", () => JSONLD)
+    .replace("<!--__ROLE_COUNTS__-->", () => ROLE_COUNTS)
     .replaceAll("__SHARED_CSS__", () => SHARED_CSS)
     .replaceAll("<!--__STARS__-->", () => STARS)
     .replaceAll("<!--__OPEN_LINE__-->", () => OPEN_LINE)
