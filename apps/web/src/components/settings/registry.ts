@@ -48,6 +48,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   { id: "density", page: "appearance", title: "Job list", words: "density compact comfortable spacing rows" },
   { id: "shortcuts", page: "keyboard", title: "Keyboard shortcuts", words: "hotkeys keys keybindings shortcut" },
   { id: "tracking", page: "data", title: "Your tracking data", words: "backup export import move device transfer json notes statuses saved views" },
+  { id: "csv-import", page: "data", title: "Bring your jobs from another tracker", words: "csv spreadsheet excel sheets huntr teal simplify import switch move tracker" },
   {
     id: "network",
     page: "data",
