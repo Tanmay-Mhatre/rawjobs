@@ -1,5 +1,5 @@
 import type { WeeklyPlan } from "./prefs";
-import { type Activity, type Entry, type Status, dayAfter, stageSince, today, type UserState } from "./userState";
+import { type Activity, type Entry, OUTREACH_STAGES, type Status, dayAfter, stageSince, today, type UserState } from "./userState";
 
 const DAY = 864e5;
 /** Steps that mean the company answered: an interview, an offer, or a rejection (closed as Rejected). */
@@ -158,3 +158,49 @@ export function pipelineStats(state: UserState, plan: WeeklyPlan = {}, now = new
 
 /** "40%", or "–" with nothing to divide. */
 export const pct = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "–");
+
+/** How far back "What's working" looks: 30 days is too few applications to split in two. */
+export const WORKING_DAYS = 180;
+/** One side of a comparison: of `applied` applications, `heard` heard back. */
+export type WorkingSide = { label: string; heard: number; applied: number };
+export type WorkingRow = { key: "score" | "referral" | "source"; sides: [WorkingSide, WorkingSide] };
+
+/** You asked someone for a referral: a message sent at least, or a referral logged as sent. */
+const referred = (e: Entry) =>
+  Object.values(e.outreach ?? {}).some((o) => OUTREACH_STAGES.indexOf(o.stage) >= OUTREACH_STAGES.indexOf("messaged")) ||
+  (e.activities ?? []).some((a) => a.channel === "referral" && a.dir === "sent");
+
+/**
+ * What's working, from your own applications in the last WORKING_DAYS: how often you heard back from
+ * strong fits against the rest, with a referral against without, and from jobs RawJobs found against
+ * jobs you added. A row only when both sides have FUNNEL_MIN applications: fewer is noise.
+ * Jobs you added have no score, so they're left out of the score row.
+ */
+export function whatsWorking(state: UserState, minScore: number | undefined, now = new Date()): WorkingRow[] {
+  const side = (label: string): WorkingSide => ({ label, heard: 0, applied: 0 });
+  const rows: WorkingRow[] = [
+    { key: "score", sides: [side("Strong fits"), side("Others")] },
+    { key: "referral", sides: [side("With a referral"), side("Without")] },
+    { key: "source", sides: [side("Found by RawJobs"), side("Added by you")] },
+  ];
+  const count = (row: WorkingRow, first: boolean, heard: boolean) => {
+    const s = row.sides[first ? 0 : 1];
+    s.applied++;
+    if (heard) s.heard++;
+  };
+  for (const [id, e] of Object.entries(state)) {
+    const at = appliedAt(e);
+    if (!at || now.getTime() - Date.parse(at) > WORKING_DAYS * DAY) continue;
+    const heard = heardBack(e);
+    const manual = id.startsWith("manual:");
+    if (minScore !== undefined && !manual) count(rows[0]!, e.snapshot.score >= minScore, heard);
+    count(rows[1]!, referred(e), heard);
+    count(rows[2]!, !manual, heard);
+  }
+  return rows.filter((r) => r.sides.every((s) => s.applied >= FUNNEL_MIN));
+}
+
+/** "Strong fits 4/9 heard back vs others 1/12; …": counts only, for pasting where you choose. */
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+export const workingSummary = (rows: readonly WorkingRow[]) =>
+  `RawJobs, my last 6 months: ${rows.map((r) => `${lower(r.sides[0].label)} ${r.sides[0].heard}/${r.sides[0].applied} heard back vs ${lower(r.sides[1].label)} ${r.sides[1].heard}/${r.sides[1].applied}`).join("; ")}.`;
