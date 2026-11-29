@@ -16,6 +16,9 @@ everything the app sends over the network, and to whom.
 
 Scoring and filtering happen on your computer. Nothing above is uploaded by the app.
 
+Notifications on this computer (Settings → Notifications → On this computer) are shown by your
+operating system and say only how many new jobs a scheduled scan found. Nothing is sent anywhere.
+
 ### Your LinkedIn connections (only if you import them)
 You download your own data export from LinkedIn and choose the file in RawJobs. Your browser opens
 the ZIP and reads only Connections.csv, Positions.csv and Education.csv. It never opens your
