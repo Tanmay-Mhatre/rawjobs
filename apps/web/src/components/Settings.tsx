@@ -417,7 +417,16 @@ export function Settings({
                 title="Scheduled scans"
                 hint={`Scan automatically every day at the times you pick. Each one runs the scan above${draft.scans.background ? ", then the background check" : ""}. Saved right away.`}
               >
-                <ScheduledScans />
+                <div className="space-y-4">
+                  <ScheduledScans />
+                  <SettingCheck
+                    checked={draft.scans.watch}
+                    onChange={(v) => void saveSwitch("watch", v)}
+                    label="Watch mode: scan once a week"
+                    hint="For when you've found a job but want to hear about great roles at your companies. Scheduled scans run once a week instead of every day; Run now still runs at once."
+                    state={switchSave.watch}
+                  />
+                </div>
               </Section>
             )}
             {canScan && (
@@ -622,12 +631,12 @@ export function Settings({
 
 type FieldSave = { kind: "idle" | "saving" | "saved" } | { kind: "error"; retry: () => void };
 /** The switches outside Profile and Matching that are kept in the config file. */
-type InstantSwitch = "auto_update" | "share_additions" | "only_new" | "background" | "industry_boost";
+type InstantSwitch = "auto_update" | "share_additions" | "only_new" | "background" | "industry_boost" | "watch";
 
 /** The part of the setup one switch changes, on top of `base`. */
 function switchPatch(base: Draft, key: InstantSwitch, on: boolean): Partial<Draft> {
   if (key === "only_new") return { alerts: { ...base.alerts, only_new: on } };
-  if (key === "background" || key === "industry_boost") return { scans: { ...base.scans, [key]: on } };
+  if (key === "background" || key === "industry_boost" || key === "watch") return { scans: { ...base.scans, [key]: on } };
   return { directory: { ...base.directory, [key]: on } };
 }
 

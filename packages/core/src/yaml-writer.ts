@@ -95,5 +95,13 @@ export function configToYaml(config: Config): string {
     "  # Share companies you add by link (hiring system, slug and name only) so everyone's directory grows.",
     `  share_additions: ${config.directory.share_additions}`,
     "",
+    "scans:",
+    "  # After Scan now, check every other company quietly in the background.",
+    `  background: ${config.scans.background}`,
+    "  # Jobs at companies in your industries rank a little higher.",
+    `  industry_boost: ${config.scans.industry_boost}`,
+    "  # Watch mode: scheduled scans run once a week instead of every day.",
+    `  watch: ${config.scans.watch}`,
+    "",
   ].join("\n");
 }

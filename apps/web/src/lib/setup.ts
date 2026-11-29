@@ -233,7 +233,7 @@ export function emptyDraft(): Draft {
     minScore: 70,
     alerts: { telegram: false, email: false, only_new: true },
     directory: { auto_update: true, share_additions: true },
-    scans: { background: true, industry_boost: true },
+    scans: { background: true, industry_boost: true, watch: false },
     muted: [],
     replaced: [],
     furthestStep: 0,
@@ -302,7 +302,7 @@ export function draftFromConfig(input: unknown): Draft {
       only_new: alerts.only_new !== false,
     },
     directory: { auto_update: directory.auto_update !== false, share_additions: directory.share_additions !== false },
-    scans: { background: scans.background !== false, industry_boost: scans.industry_boost !== false },
+    scans: { background: scans.background !== false, industry_boost: scans.industry_boost !== false, watch: scans.watch === true },
     muted: strings(c.companies_muted).map((k) => k.toLowerCase()),
     replaced: strings(c.companies_replaced).map((k) => k.toLowerCase()),
     furthestStep: STEPS.length,
@@ -385,7 +385,7 @@ export function draftToConfig(d: Draft): Config {
     companies_replaced: d.replaced ?? [],
     alerts: d.alerts,
     directory: d.directory,
-    scans: d.scans ?? { background: true, industry_boost: true },
+    scans: d.scans ?? { background: true, industry_boost: true, watch: false },
   };
 }
 

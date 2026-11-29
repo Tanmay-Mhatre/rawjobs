@@ -9,7 +9,7 @@ import { telegramSecrets } from "./notify";
 import { makeRedactor } from "./redact";
 import { APP_VERSION, BUNDLED } from "./runtime";
 import { scanLockHolder } from "./scan";
-import { overdueScheduledRun, readScheduledRuns, readScheduleSettings, SCHEDULER_FORMAT, SCHEDULER_NAMES } from "./schedule";
+import { overdueScheduledRun, readScheduledRuns, readScheduleSettings, SCHEDULER_FORMAT, SCHEDULER_NAMES, WATCH_SKIPPED } from "./schedule";
 import { zipFiles } from "./zip";
 import { writeFileAtomic } from "./atomic";
 
@@ -94,7 +94,8 @@ export function runDoctor(o: DoctorOptions): DoctorReport {
       `Scheduled scans at ${settings.times.join(", ")} (${settings.scope})`,
       format === SCHEDULER_FORMAT ? undefined : "Written by an older version: RawJobs writes them again at its next start.",
     );
-    const last = runs.filter((r) => r.finishedAt).slice(0, 5);
+    // Watch mode's skipped days aren't runs that failed.
+    const last = runs.filter((r) => r.finishedAt && r.error !== WATCH_SKIPPED).slice(0, 5);
     const failed = last.filter((r) => !r.ok);
     add("runs", failed.length >= 3 ? "warn" : "ok", `Last ${last.length} scheduled runs: ${last.length - failed.length} finished, ${failed.length} didn't`, failed[0]?.error?.slice(0, 200));
     if (process.platform === "win32") {

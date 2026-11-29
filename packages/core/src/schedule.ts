@@ -470,6 +470,21 @@ export function scheduledRunKind(times: readonly string[], runs: readonly Schedu
   return { catchUp: false };
 }
 
+/** A scheduled run watch mode skipped, as its run list shows it (ok: false, like a run skipped for another scan). */
+export const WATCH_SKIPPED = "Skipped: watch mode scans once a week.";
+/** Watch mode scans about once a week: a scheduled scan runs when the last one that finished is this old. */
+export const WATCH_EVERY_MS = 6.5 * 86_400_000;
+
+/**
+ * Watch mode (scans.watch, for after you've landed a job): the daily schedule stays as it is, but only
+ * one scan a week runs. A computer that was off just runs the next day. Why it's skipped, or undefined to run.
+ */
+export function watchSkip(runs: readonly ScheduledRun[], now = new Date()): string | undefined {
+  const last = runs.filter((r) => r.ok && r.finishedAt).sort((a, b) => Date.parse(b.finishedAt!) - Date.parse(a.finishedAt!))[0];
+  if (!last || now.getTime() - Date.parse(last.finishedAt!) >= WATCH_EVERY_MS) return undefined;
+  return `Watch mode: scans once a week, and the last one finished ${new Date(last.finishedAt!).toLocaleDateString()}, so this one is skipped.`;
+}
+
 /**
  * What the installed scheduler entries look like. Raise it when the command or the task settings
  * change, so installed schedules are written again once (refreshSchedules).

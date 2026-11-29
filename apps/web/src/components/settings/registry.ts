@@ -37,7 +37,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   { id: "rules", page: "matching", title: "Not interested rules", words: "hide hidden not for me filter mute dismiss" },
   { id: "companies", page: "companies", title: "My companies", words: "favourite favorite starred dream target employers hidden muted" },
   { id: "scope", page: "scans", title: "What to scan", words: "scope all companies my companies only industries rank boost background check scan now how long" },
-  { id: "schedule", page: "scans", title: "Scheduled scans", words: "automatic daily time times timer cron run now" },
+  { id: "schedule", page: "scans", title: "Scheduled scans", words: "automatic daily time times timer cron run now watch mode weekly once a week new job hired" },
   { id: "check-all", page: "scans", title: "Check every company now", words: "all companies whole directory full scan every company" },
   { id: "directory", page: "scans", title: "Company directory", words: "catalog background update startup list" },
   { id: "alerts", page: "notifications", title: "Telegram alerts", words: "phone push mobile bot message notify notification test connect disconnect" },
