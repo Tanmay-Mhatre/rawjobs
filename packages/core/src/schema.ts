@@ -466,6 +466,8 @@ export const ConfigSchema = z
       .object({
         background: z.boolean().default(true),
         industry_boost: z.boolean().default(true),
+        /** Watch mode, for after you've landed a job: scheduled scans run once a week instead of every day (watchSkip). */
+        watch: z.boolean().default(false),
       })
       .prefault({}),
   })
