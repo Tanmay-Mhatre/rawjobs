@@ -1,0 +1,32 @@
+# Invented candidate. No real person.
+id: customer-success-manager
+summary: Customer success manager, B2B SaaS renewals and expansion, Amsterdam / EU remote, 5 years
+about: |
+  Customer success with 5 years: 2 as onboarding specialist then 3 as Customer Success Manager at
+  a Dutch HR and scheduling SaaS, owning a book of about 60 mid-market accounts (EUR 2.5M ARR).
+  Runs onboarding plans, QBRs, health scores and renewals in Gainsight and HubSpot; 94% gross
+  retention and 112% net retention last year, with upsells handed to or co-closed with sales.
+  Level: mid / senior CSM, ready for Senior CSM. Has mentored new CSMs but not managed a team.
+  Location: Amsterdam. Dutch citizen. English and Dutch fluent. Hybrid in Amsterdam or remote
+  within the EU. Occasional travel to customers is fine.
+  Salary floor: EUR 60k.
+  Dealbreakers: pure support / helpdesk roles, quota-carrying new-business sales (AE) roles,
+  night shifts.
+profile:
+  name: Customer success manager
+  titles:
+    include: [customer success manager, customer success, account manager, client success manager, technical account manager]
+    exclude: [support specialist, helpdesk, service desk, sdr, bdr, account executive, intern]
+  seniority_boost: [senior]
+  locations:
+    include: [amsterdam, netherlands]
+    remote_ok: [europe, eu, emea, remote]
+    remote_exclude: [us, united states, apac]
+  industries: [saas, hrtech]
+  keywords: { customer success: 5, renewals: 4, expansion: 4, onboarding: 3, net retention: 3, qbr: 2, gainsight: 2, b2b: 2 }
+  min_score: 70
+  experience_years: 5
+  # From `about`: floor, work authorisation, dealbreakers.
+  salary_floor: { amount: 60000, currency: EUR, period: year }
+  work_authorization: [eu]
+  avoid: [helpdesk, ticket queue, night shift, new business quota]

@@ -61,6 +61,16 @@ for (const l of BANDS) console.log(`${`label ${l}`.padEnd(14)}${BANDS.map((s) =>
 const agree = BANDS.reduce((s, b) => s + report.overall.confusion[b][b], 0);
 console.log(`${agree} of ${report.overall.pairs} pairs in the same band (${((100 * agree) / report.overall.pairs).toFixed(1)}%)`);
 
+// The two misses that hurt most, and where they happen (see Misses in lib.ts).
+const was = (m: { missed: number; falseStrong: number } | undefined, key: "missed" | "falseStrong", now: number) =>
+  m === undefined ? "" : now === m[key] ? " (=)" : ` (${now > m[key] ? "+" : ""}${now - m[key]})`;
+console.log("\nMisses: fitting jobs (label 3-4) that score 0, and wrong jobs (label 0-1) that score as strong");
+console.log(`${"".padEnd(20)}${"pairs".padEnd(8)}${"hidden".padEnd(14)}false strong`);
+const missRow = (name: string, m: { pairs: number; missed: number; falseStrong: number }, b?: { missed: number; falseStrong: number }) =>
+  console.log(`${name.padEnd(20)}${String(m.pairs).padEnd(8)}${`${m.missed}${was(b, "missed", m.missed)}`.padEnd(14)}${m.falseStrong}${was(b, "falseStrong", m.falseStrong)}`);
+missRow("all", report.misses, base?.misses);
+for (const [tag, m] of Object.entries(report.misses.byTag)) missRow(tag, m, base?.misses?.byTag[tag as keyof typeof report.misses.byTag]);
+
 console.log("\nWorst disagreements (score / 25 against the label)");
 for (const w of report.worst)
   console.log(
