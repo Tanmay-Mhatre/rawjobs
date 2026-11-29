@@ -86,6 +86,8 @@ export function configToYaml(config: Config): string {
     "alerts:",
     `  telegram: ${config.alerts.telegram}`,
     `  email: ${config.alerts.email}`,
+    "  # A notification on this computer when a scheduled scan finds new jobs.",
+    `  desktop: ${config.alerts.desktop}`,
     `  only_new: ${config.alerts.only_new}`,
     "",
     "# The shared company directory (used for suggestions and Browse).",

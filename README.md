@@ -69,7 +69,7 @@ Prefer the terminal? Copy `rawjobs.config.example.yaml` to `rawjobs.config.local
   - **Matching**: the strong-match threshold, **Hide jobs older than**, and your **Not interested** rules.
   - **Companies**: the companies you'd love to work at.
   - **Scans**: what Scan now covers, scheduled scans, checking every company now, and the company directory download.
-  - **Notifications**: Telegram alerts, the daily summary, and which messages to send.
+  - **Notifications**: notifications on this computer after scheduled scans, Telegram alerts, the daily summary, and which messages to send.
   - **Appearance**: light, dark or system theme, an increased-contrast option, and job list density.
   - **Keyboard**: every shortcut.
   - **Data & privacy**: export / import your tracking data, import jobs from another tracker (CSV from Huntr, Teal, Simplify or a spreadsheet), LinkedIn connections, sharing, tips you've closed, start setup over.
