@@ -551,6 +551,7 @@ export function App() {
                       onAdd={(j, status) => user.update({ id: `manual:${Date.now().toString(36)}`, ...j, location: "", score: 0 }, { status })}
                       onSetup={notSetUp ? toSetup : undefined}
                       goRadar={() => go({ tab: "radar" })}
+                      watching={saved.scans.watch}
                     />
                   )}
                   {tab === "companies" && (

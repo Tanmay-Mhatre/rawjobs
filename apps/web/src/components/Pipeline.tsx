@@ -32,6 +32,7 @@ import { CHANNEL_ICON, Composer } from "./pipeline/Composer";
 import { taskPrefill } from "./pipeline/detail";
 import { type RemovedItem, RemovedDrawer } from "./pipeline/RemovedDrawer";
 import { PipelineInsights } from "./PipelineInsights";
+import { WatchPrompt } from "./pipeline/WatchPrompt";
 import { Button, buttonClass, Chip, ChipGroup, Kbd, Menu } from "./primitives";
 import { useHourlyNow } from "./radar/hooks";
 import { toast } from "./Toast";
@@ -58,6 +59,8 @@ type Props = {
   /** Radar not set up yet: the empty state points to setup instead of the Radar. */
   onSetup?: () => void;
   goRadar: () => void;
+  /** Watch mode is on (scans.watch): the after-offer prompt doesn't ask. */
+  watching?: boolean;
   /** Tests pin the clock; the app moves it on every hour. */
   now?: Date;
 };
@@ -144,7 +147,7 @@ export function closedHint(items: Item[]): string {
   return [...counts].map(([label, n]) => `${n} ${label}`).join(", ");
 }
 
-export function Pipeline({ user, jobsById, onOpen, onApply, minScore, onPatch, onRestore, onAdd, weeklyPlan, onWeeklyPlan, onSetup, goRadar, now: fixedNow }: Props) {
+export function Pipeline({ user, jobsById, onOpen, onApply, minScore, onPatch, onRestore, onAdd, weeklyPlan, onWeeklyPlan, onSetup, goRadar, watching, now: fixedNow }: Props) {
   const hourly = useHourlyNow();
   const nowMs = fixedNow?.getTime() ?? hourly;
   const now = useMemo(() => new Date(nowMs), [nowMs]);
@@ -406,6 +409,7 @@ export function Pipeline({ user, jobsById, onOpen, onApply, minScore, onPatch, o
           <Plus className="size-4" /> Track a job
         </Button>
       </div>
+      <WatchPrompt user={user} watching={watching} />
       <PipelineInsights user={user} plan={weeklyPlan ?? {}} onPlan={onWeeklyPlan} minScore={minScore} />
       <NextSteps user={user} tasks={tasks} now={now} onOpen={open} onPatch={onPatch} onLog={setLogging} onCompare={offers.length >= 2 ? () => setComparing(true) : undefined} />
       <p id="pipeline-move-help" className="sr-only">

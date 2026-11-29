@@ -11,6 +11,8 @@ import { cx } from "./ui";
 const NOTIFIED: Record<string, string> = { sent: "sent to Telegram", "nothing-new": "nothing new to send", off: "Telegram not set up" };
 
 const SKIPPED = "Another scan was already running.";
+/** Kept in step with WATCH_SKIPPED in packages/core/src/schedule.ts (the dashboard doesn't import it). */
+const WATCH_SKIPPED = "Skipped: watch mode scans once a week.";
 
 /** A stopped run's note by why it stopped: the next scan carries on either way. */
 const STOPPED: Record<string, string> = {
@@ -33,13 +35,14 @@ const REASONS: [RegExp, string][] = [
 ];
 
 /** A run that didn't finish (not one still going, nor one skipped because another scan was running). */
-export const failedRun = (r: ScheduledRun) => !r.ok && !r.running && r.error !== SKIPPED;
+export const failedRun = (r: ScheduledRun) => !r.ok && !r.running && r.error !== SKIPPED && r.error !== WATCH_SKIPPED;
 
 /** One history row's text. Exported for tests. */
 export function runLine(r: ScheduledRun): string {
   if (r.running) return "Running now. Its progress is on the scan button.";
   if (!r.ok) {
     if (r.error === SKIPPED) return "Skipped. Another scan was already running.";
+    if (r.error === WATCH_SKIPPED) return "Skipped. Watch mode scans once a week.";
     const reason = REASONS.find(([pattern]) => pattern.test(r.error ?? ""))?.[1];
     return reason ? `Didn't finish. ${reason}` : "Didn't finish. It runs again at the next scheduled time.";
   }

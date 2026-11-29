@@ -38,6 +38,8 @@ import {
   readScheduledRuns,
   readScheduleSettings,
   scheduledRunKind,
+  watchSkip,
+  WATCH_SKIPPED,
   takeRunRequest,
   type MergeResult,
   type RunResult,
@@ -286,9 +288,19 @@ export async function cmdRun(args: string[]): Promise<number> {
   // A scheduled scan: a catch-up for a time the computer missed, or skipped when one just ran.
   let catchUp = false;
   if (values.scheduled) {
-    const kind = scheduledRunKind(readScheduleSettings(dataDir)?.times ?? [], readScheduledRuns(dataDir), takeRunRequest(dataDir));
+    const request = takeRunRequest(dataDir);
+    const runs = readScheduledRuns(dataDir);
+    const kind = scheduledRunKind(readScheduleSettings(dataDir)?.times ?? [], runs, request);
     if (kind.skip) {
       console.error(kind.skip);
+      return 0;
+    }
+    // Watch mode: once a week, unless you asked for this one (Run now). Logged, so the missed-scan
+    // catch-up doesn't count the day as missed and start it again.
+    const watching = config.scans.watch && request !== "run-now" ? watchSkip(runs) : undefined;
+    if (watching) {
+      console.error(watching);
+      recordScheduledRun(dataDir, { startedAt, finishedAt: new Date().toISOString(), scope, ok: false, error: WATCH_SKIPPED });
       return 0;
     }
     catchUp = kind.catchUp;
