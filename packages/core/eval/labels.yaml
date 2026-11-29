@@ -12,6 +12,10 @@
 #   1. Dealbreakers -> 0. Anything the candidate lists as a dealbreaker, including a specialisation
 #      (frontend, marketing-only design, credit risk, AP/AR, insurance sales, operations, agency, junior),
 #      a location or relocation they rule out, and "no sponsorship" for someone who needs it.
+#      Eligibility gates too, when `about` says they lack it: a required clearance, a licence the work legally
+#      needs, or a required language level. Not mentioned in `about` = an unmet must-have (real gap), not a gate.
+#      A missing degree is an unmet must-have. Travel or shifts they don't rule out: a real gap (cap 2) when it
+#      is the core of the job (50%+ travel, fixed nights), else no gap.
 #   2. Different job -> 0. The day-to-day work is another profession and the candidate's core skills aren't
 #      what it uses, whatever the title words or industry share (an IT business analyst for an FP&A analyst).
 #   3. Salary, base and same period, against the stated floor, using the top of the range:
@@ -98,6 +102,76 @@ fintech-pm:
   ae-05: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-06: { label: 0, why: "Partnerships sales in Dubai: a different job, and outside the UK.", by: reconciled }
   ae-07: { label: 0, why: "Different job (B2B sales).", by: draft }
+  v4a-01: { label: 4, why: "Product owner for a payments API at a UK bank: same work, must-haves met, top of range above floor, London hybrid.", by: reconciled }
+  v4a-02: { label: 4, why: "Rule 5: 5+ years with senior-scope platform ownership and senior pay is her level; merchant onboarding, KYC and payouts are her domain, remote EMEA, EUR 125k top clears GBP 95k.", by: user }
+  v4a-03: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-04: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-05: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-06: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-07: { label: 0, why: "Remote US only: outside the UK/EMEA locations the candidate accepts.", by: reconciled }
+  v4a-08: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-09: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-10: { label: 0, why: "Product marketing role: a stated dealbreaker.", by: reconciled }
+  v4a-11: { label: 0, why: "Project management role: a stated dealbreaker.", by: reconciled }
+  v4a-12: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-13: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-14: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-15: { label: 3, why: "Title-only Senior PM, Payments in London: right role and level, must-haves unknown, caps at 3.", by: reconciled }
+  v4a-16: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-17: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-18: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-19: { label: 2, why: "Title-only lead role in AI agents: level fits but the title shows a new domain, a real gap.", by: reconciled }
+  v4a-20: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-21: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-22: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-23: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-24: { label: 2, why: "Unmet must-have (real gap): active UK DV clearance is required and her about doesn't mention it; otherwise a strong payments PM fit.", by: reconciled }
+  v4a-25: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-26: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-27: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-28: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-29: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-30: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-31: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-32: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-33: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-34: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4a-35: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-01: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-02: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-03: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-04: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-05: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-06: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-07: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-08: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-09: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-10: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-11: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-12: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-13: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-14: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-15: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-16: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-17: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-18: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-19: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-20: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-21: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-22: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-23: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-24: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-25: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-26: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-27: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-28: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-29: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-30: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-31: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-32: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-33: { label: 3, why: "Lead PM for card issuing, her stated next step; leading other PMs is only partly shown, a minor gap.", by: user }
+  v4b-34: { label: 0, why: "Different job: not product management.", by: reconciled }
+  v4b-35: { label: 0, why: "Different job: not product management.", by: reconciled }
 
 platform-eng:
   ml-01: { label: 0, why: "Different job (data science / ML).", by: draft }
@@ -149,6 +223,76 @@ platform-eng:
   ae-05: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-06: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-07: { label: 0, why: "Different job (B2B sales).", by: draft }
+  v4a-01: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-02: { label: 0, why: "Different job: product management, not engineering.", by: reconciled }
+  v4a-03: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-06: { label: 0, why: "Different job: analytics engineering (dbt, Looker), not platform work.", by: reconciled }
+  v4a-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-08: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-09: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-10: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-11: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-12: { label: 2, why: "Adjacent data-engineering function accepts backend, but Kafka/Spark/Airflow in production are only partly covered (rule 7 exception, cap 2).", by: reconciled }
+  v4a-13: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-14: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-15: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-16: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-17: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-18: { label: 0, why: "Different job: ML engineering, and New York.", by: reconciled }
+  v4a-19: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-20: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-21: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-22: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-23: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-24: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-25: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-26: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-27: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-28: { label: 1, why: "Same job but locked to 4+ years of C#/.NET with no other stacks considered (wrong specialisation, cap 1).", by: reconciled }
+  v4a-29: { label: 1, why: "Two real gaps: fluent German and production Kafka are both required and his about mentions neither.", by: user }
+  v4a-30: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-31: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-32: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-33: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-34: { label: 4, why: "Rule 5/7: senior Go backend in Berlin, 5+ years Go or Java met, distributed systems implied by running Go services on Kubernetes at scale; no salary stated, no gap.", by: reconciled }
+  v4a-35: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-01: { label: 4, why: "SRE doing exactly the platform work (EKS, Go, Postgres ops, Terraform) in Berlin, above floor, logistics domain.", by: reconciled }
+  v4b-02: { label: 2, why: "Top of range EUR 84k is 1.2% under the 85k floor (cap 2); also one level below.", by: reconciled }
+  v4b-03: { label: 3, why: "Infra role matching Kubernetes/Terraform/Argo CD/Go; Linux networking and storage only partly evidenced, salary and level unknown.", by: reconciled }
+  v4b-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-08: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-09: { label: 0, why: "Different job: pre-sales engineering.", by: reconciled }
+  v4b-10: { label: 0, why: "Different job: technical support, and far below the salary floor.", by: reconciled }
+  v4b-11: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-12: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-13: { label: 0, why: "Dealbreaker: frontend role.", by: reconciled }
+  v4b-14: { label: 3, why: "Title-only posting caps at 3; the title fits.", by: reconciled }
+  v4b-15: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-16: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-17: { label: 3, why: "Title-only posting caps at 3; salary meets the floor and the title fits.", by: reconciled }
+  v4b-18: { label: 2, why: "Title-only, and the title shows an LLM-ops specialisation gap.", by: reconciled }
+  v4b-19: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-20: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-21: { label: 2, why: "Title-only Java role: the candidate calls Java-only shops a stretch.", by: reconciled }
+  v4b-22: { label: 1, why: "Two real gaps: German C1 and Kafka are both required and his about mentions neither.", by: user }
+  v4b-23: { label: 0, why: "Dealbreaker: on-site in London (outside the EU) and British citizenship required.", by: reconciled }
+  v4b-24: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-25: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-26: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-27: { label: 0, why: "Dealbreaker: about 80% React/Next.js frontend work.", by: reconciled }
+  v4b-28: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-29: { label: 1, why: "Rule 7: production Kafka is an unmet must-have (real gap) and fixed night shifts are the core of the job beyond his fair rotation (rule 1, real gap): two real gaps.", by: reconciled }
+  v4b-30: { label: 1, why: "Requires 5+ years of Java (a Java shop is a stretch for this candidate) and Kafka design experience the candidate lacks.", by: reconciled }
+  v4b-31: { label: 3, why: "Must-haves met, salary above floor, EU citizen; hybrid three days in Amsterdam means a move he does not rule out but is outside his Berlin/EU-remote preference (minor, cap 3).", by: reconciled }
+  v4b-32: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-33: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-34: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-35: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
 
 ml-ds:
   ml-01: { label: 4, why: "Senior DS on clinical NLP, NYC hybrid, sponsors H-1B, USD 165-190k; 4+ years with 2 in NLP is exactly her record.", by: reconciled }
@@ -200,6 +344,76 @@ ml-ds:
   ae-05: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-06: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-07: { label: 0, why: "Different job (B2B sales).", by: draft }
+  v4a-01: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-02: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-03: { label: 4, why: "NLP/retrieval applied scientist in NYC with H-1B sponsorship and pay above floor; 2 of 3 NLP years meets two-thirds rule.", by: reconciled }
+  v4a-04: { label: 4, why: "Experimentation/causal ML scientist, remote US, sponsors H-1B, top of range above floor; core match.", by: reconciled }
+  v4a-05: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-06: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-07: { label: 0, why: "Different job (not data science/ML): another profession.", by: reconciled }
+  v4a-08: { label: 0, why: "Different job (not data science/ML): another profession.", by: reconciled }
+  v4a-09: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-10: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-11: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-12: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-13: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-14: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-15: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-16: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-17: { label: 3, why: "Title-only data scientist experimentation in NYC: title-only and unstated sponsorship cap at 3.", by: reconciled }
+  v4a-18: { label: 2, why: "Title-only Senior ML Engineer: engineering-heavy ranking role she does only in part (adjacent function), capped below 3.", by: reconciled }
+  v4a-19: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-20: { label: 1, why: "Title-only prompt designer: adjacent LLM work but mostly another profession, far from her DS core.", by: reconciled }
+  v4a-21: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-22: { label: 0, why: "Different job (not data science/ML): another profession.", by: reconciled }
+  v4a-23: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-24: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-25: { label: 2, why: "Strong NLP fit with sponsorship, but a required PhD (no equivalent) is an unmet must-have: real gap.", by: reconciled }
+  v4a-26: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-27: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-28: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-29: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-30: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-31: { label: 0, why: "Different job (not data science/ML): another profession.", by: reconciled }
+  v4a-32: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-33: { label: 0, why: "Different job (not data science/ML): another profession.", by: reconciled }
+  v4a-34: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4a-35: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-01: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-02: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-03: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-04: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-05: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-06: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-07: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-08: { label: 0, why: "Different job (not data science/ML): another profession.", by: reconciled }
+  v4b-09: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-10: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-11: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-12: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-13: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-14: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-15: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-16: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-17: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-18: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-19: { label: 0, why: "Different job (not data science/ML): another profession.", by: reconciled }
+  v4b-20: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-21: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-22: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-23: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-24: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-25: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-26: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-27: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-28: { label: 1, why: "Two real gaps: required PhD (with post-PhD years) and a required publication record she lacks.", by: reconciled }
+  v4b-29: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-30: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-31: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-32: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-33: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-34: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
+  v4b-35: { label: 0, why: "Outside the US: stated dealbreaker.", by: reconciled }
 
 product-designer:
   ml-01: { label: 0, why: "Different job (data science / ML).", by: draft }
@@ -251,6 +465,76 @@ product-designer:
   ae-05: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-06: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-07: { label: 0, why: "Different job (B2B sales).", by: draft }
+  v4a-01: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-02: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-03: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-04: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-05: { label: 3, why: "Adjacent function (service design) whose must-haves accept product design or UX; remote Europe, B2B SaaS, salary above floor: minor gap.", by: reconciled }
+  v4a-06: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-07: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-08: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-09: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-10: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-11: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-12: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-13: { label: 0, why: "Different job: UX writing and content design, not product design.", by: reconciled }
+  v4a-14: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-15: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-16: { label: 3, why: "Title-only Senior Product Designer, SaaS, remote Europe caps at 3.", by: reconciled }
+  v4a-17: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-18: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-19: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-20: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-21: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-22: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-23: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-24: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-25: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-26: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-27: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-28: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-29: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-30: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-31: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-32: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-33: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-34: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4a-35: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-01: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-02: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-03: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-04: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-05: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-06: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-07: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-08: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-09: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-10: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-11: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-12: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-13: { label: 0, why: "Different job: frontend engineering on a design system, not design.", by: reconciled }
+  v4b-14: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-15: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-16: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-17: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-18: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-19: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-20: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-21: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-22: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-23: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-24: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-25: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-26: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-27: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-28: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-29: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-30: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-31: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-32: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-33: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-34: { label: 0, why: "Different job: not product design.", by: reconciled }
+  v4b-35: { label: 4, why: "Senior product designer, remote Europe, B2B data-heavy dashboards, design system, research and accessibility; EUR 76k top meets floor.", by: reconciled }
 
 b2b-ae:
   ml-01: { label: 0, why: "Different job (data science / ML).", by: draft }
@@ -302,6 +586,76 @@ b2b-ae:
   ae-05: { label: 3, why: "Title only: Senior AE at a SaaS company, Dubai hybrid; title, level and place fit but must-haves can't be checked (cap 3).", by: reconciled }
   ae-06: { label: 3, why: "Partnerships is an adjacent function, but the must-haves accept 5+ years B2B sales, which he has; Dubai hybrid, AED 30-35k; GCC tech-partner network only partly there.", by: reconciled }
   ae-07: { label: 0, why: "Must be based in Riyadh full time; he won't relocate (dealbreaker). Also 7+ years enterprise asked.", by: reconciled }
+  v4a-01: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-02: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-03: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-04: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-05: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-06: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-07: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-08: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-09: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-10: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-11: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-12: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-13: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-14: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-15: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-16: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-17: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-18: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-19: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-20: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-21: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-22: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-23: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-24: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-25: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-26: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-27: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-28: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-29: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-30: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-31: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-32: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-33: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-34: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4a-35: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-01: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-02: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-03: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-04: { label: 3, why: "Adjacent function whose must-haves accept B2B SaaS sales in the GCC (rule 6 minor); HR SaaS, salary above floor.", by: reconciled }
+  v4b-05: { label: 4, why: "Full-cycle mid-market new-business SaaS closing in the GCC, quota and MEDDICC; base top 30k above floor.", by: reconciled }
+  v4b-06: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-07: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-08: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-09: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-10: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-11: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-12: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-13: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-14: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-15: { label: 3, why: "Title-only posting caps at 3; Senior AE mid-market is his ready-for next step in Dubai.", by: reconciled }
+  v4b-16: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-17: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-18: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-19: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-20: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-21: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-22: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-23: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-24: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-25: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-26: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-27: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-28: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-29: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-30: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-31: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-32: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-33: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-34: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
+  v4b-35: { label: 0, why: "Based outside the GCC (dealbreaker) and a different job.", by: reconciled }
 
 finance-analyst:
   ml-01: { label: 0, why: "Different job (data science / ML).", by: draft }
@@ -353,3 +707,557 @@ finance-analyst:
   ae-05: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-06: { label: 0, why: "Different job (B2B sales).", by: draft }
   ae-07: { label: 0, why: "Different job (B2B sales).", by: draft }
+  v4a-01: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-02: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-03: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-04: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-05: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-06: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-07: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-08: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-09: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-10: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-11: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-12: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-13: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-14: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-15: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-16: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-17: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-18: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-19: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-20: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-21: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-22: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-23: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-24: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-25: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-26: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-27: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-28: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-29: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-30: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-31: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-32: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-33: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-34: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4a-35: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-01: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-02: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-03: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-04: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-05: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-06: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-07: { label: 4, why: "FP&A forecasting, budget vs actual and unit economics at a Singapore e-commerce marketplace, 3+ years, top of range meets the SGD 6.5k floor.", by: reconciled }
+  v4b-08: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-09: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-10: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-11: { label: 0, why: "Different job: IT/ERP business analyst gathering requirements and running UAT, not FP&A.", by: reconciled }
+  v4b-12: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-13: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-14: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-15: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-16: { label: 3, why: "Title-only Senior FP&A Analyst in Singapore e-commerce caps at 3; senior is her next step.", by: reconciled }
+  v4b-17: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-18: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-19: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-20: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-21: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-22: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-23: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-24: { label: 0, why: "Rule 1 eligibility gate: a fully qualified CA, CPA or ACCA is required and she is not a qualified accountant.", by: reconciled }
+  v4b-25: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-26: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-27: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-28: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-29: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-30: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-31: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-32: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-33: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-34: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+  v4b-35: { label: 0, why: "Outside APAC (a dealbreaker) and a different profession.", by: reconciled }
+
+backend-eng-berlin:
+  ml-01: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ml-02: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ml-03: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ml-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ml-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ml-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ml-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  des-01: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  des-02: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  des-03: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  des-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  des-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  des-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  des-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  eng-01: { label: 2, why: "Neighbouring platform function: running EKS/Terraform is core and he has used Kubernetes only, not run it (real gap).", by: user }
+  eng-02: { label: 2, why: "Rule 3: top of range EUR 78k is 2.5% under the 80k floor (cap 2); one level below and platform work that accepts backend years are minor.", by: reconciled }
+  eng-03: { label: 1, why: "Staff level needing 10+ years and multi-team leadership: far level.", by: reconciled }
+  eng-04: { label: 2, why: "Neighbouring SRE function: running the Kubernetes platform is core and he has only used it (real gap).", by: user }
+  eng-05: { label: 0, why: "Dealbreaker: frontend-heavy React role.", by: reconciled }
+  eng-06: { label: 0, why: "Dealbreaker: German B2 required.", by: reconciled }
+  eng-07: { label: 0, why: "US-only remote with no sponsorship.", by: reconciled }
+  eng-08: { label: 3, why: "Title-only posting caps at 3; sponsorship unknown.", by: reconciled }
+  eng-09: { label: 2, why: "Neighbouring DevOps function: Kubernetes/Terraform operations done only in part.", by: reconciled }
+  fin-01: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  fin-02: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  fin-03: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  fin-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  fin-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  fin-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  fin-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  fin-08: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-01: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-02: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-03: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-08: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-09: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-10: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  pm-11: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ae-01: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ae-02: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ae-03: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ae-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ae-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ae-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  ae-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-01: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-02: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-03: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-08: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-09: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-10: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-11: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-12: { label: 2, why: "Rule 7: must-haves accept backend years and Kafka fits, but strong Python or Scala is unmet (real gap); Spark/Airflow and Terraform only partly met (minor).", by: reconciled }
+  v4a-13: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-14: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-15: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-16: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-17: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-18: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-19: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-20: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-21: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-22: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-23: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-24: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-25: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-26: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-27: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-28: { label: 1, why: "Same job but locked to 4+ years of C#/.NET with no other stacks considered (wrong specialisation, cap 1).", by: reconciled }
+  v4a-29: { label: 0, why: "Dealbreaker: fluent German required; also no visa sponsorship.", by: reconciled }
+  v4a-30: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-31: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-32: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-33: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4a-34: { label: 4, why: "Senior Go/Java with Kafka/Postgres in Berlin, Blue Card sponsored, no German needed, payments domain.", by: reconciled }
+  v4a-35: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-01: { label: 2, why: "Neighbouring SRE function: Kubernetes and Postgres operations are core and he has only used them (real gap).", by: user }
+  v4b-02: { label: 0, why: "Dealbreaker: hybrid in Amsterdam, and the candidate will not relocate.", by: reconciled }
+  v4b-03: { label: 0, why: "Needs existing EU work rights (no sponsorship); the candidate needs a Blue Card.", by: reconciled }
+  v4b-04: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-05: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-06: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-07: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-08: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-09: { label: 1, why: "Rule 6: sales engineering needs 4+ years in pre-sales or customer-facing engineering, which he has not done at all (cap 1); it uses his Kafka/Java/Go skills so not rule 2.", by: reconciled }
+  v4b-10: { label: 0, why: "Different job: technical support, far below the floor.", by: reconciled }
+  v4b-11: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-12: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-13: { label: 0, why: "Dealbreaker: frontend role.", by: reconciled }
+  v4b-14: { label: 2, why: "Title-only, and the title shows a platform-operations function he has done only in part (real gap).", by: reconciled }
+  v4b-15: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-16: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-17: { label: 2, why: "Title-only, and the title shows an SRE function he has done only in part (real gap).", by: reconciled }
+  v4b-18: { label: 1, why: "Title-only, and the title shows two gaps: infrastructure operations plus an LLM-ops specialisation.", by: reconciled }
+  v4b-19: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-20: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-21: { label: 0, why: "Hybrid in Munich needs a relocation the candidate rules out.", by: reconciled }
+  v4b-22: { label: 0, why: "Dealbreaker: German C1 required, and hybrid in Munich.", by: reconciled }
+  v4b-23: { label: 0, why: "On-site in London and British citizenship required.", by: reconciled }
+  v4b-24: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-25: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-26: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-27: { label: 0, why: "Dealbreaker: about 80% frontend work.", by: reconciled }
+  v4b-28: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-29: { label: 1, why: "Two real gaps: SRE operations done only in part, and fixed night shifts against his daytime on-call.", by: reconciled }
+  v4b-30: { label: 4, why: "Java/Go, Kafka, Postgres booking services in Berlin, Blue Card sponsored, no German, mobility domain.", by: reconciled }
+  v4b-31: { label: 0, why: "Amsterdam with no visa sponsorship; the candidate needs one and will not relocate.", by: reconciled }
+  v4b-32: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-33: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+  v4b-34: { label: 0, why: "Different job: BI analysis.", by: reconciled }
+  v4b-35: { label: 0, why: "Different job: the day-to-day work is another profession.", by: reconciled }
+
+customer-success-manager:
+  ml-01: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ml-02: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ml-03: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ml-04: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ml-05: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ml-06: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ml-07: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  des-01: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  des-02: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  des-03: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  des-04: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  des-05: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  des-06: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  des-07: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-01: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-02: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-03: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-04: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-05: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-06: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-07: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  eng-08: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  eng-09: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  fin-01: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  fin-02: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  fin-03: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  fin-04: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  fin-05: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  fin-06: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  fin-07: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  fin-08: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-01: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-02: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-03: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-04: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-05: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  pm-06: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-07: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-08: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  pm-09: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-10: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  pm-11: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ae-01: { label: 0, why: "Quota-carrying new-business sales (dealbreaker), and outside the EU.", by: reconciled }
+  ae-02: { label: 0, why: "Quota-carrying new-business sales (dealbreaker), and outside the EU.", by: reconciled }
+  ae-03: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ae-04: { label: 0, why: "Insurance account management based in Dubai, outside the EU.", by: reconciled }
+  ae-05: { label: 0, why: "Quota-carrying new-business sales (dealbreaker), and outside the EU.", by: reconciled }
+  ae-06: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  ae-07: { label: 0, why: "Quota-carrying new-business sales (dealbreaker), and outside the EU.", by: reconciled }
+  v4a-01: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-02: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-03: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-04: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-05: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-06: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-07: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-08: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-09: { label: 4, why: "Same job under another name: renewals, QBRs, health scores, 3+ years; salary range straddles 60k floor.", by: reconciled }
+  v4a-10: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-11: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-12: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-13: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-14: { label: 0, why: "Pure support team lead (dealbreaker); salary top also below floor by more than 5%.", by: reconciled }
+  v4a-15: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-16: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-17: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-18: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-19: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-20: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-21: { label: 3, why: "Title-only posting caps at 3; Senior CSM in Amsterdam is her next step.", by: reconciled }
+  v4a-22: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-23: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-24: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-25: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-26: { label: 1, why: "Two real gaps: a driving licence for this field role isn't in her about, and 50-60% travel is the core of the job.", by: user }
+  v4a-27: { label: 0, why: "Requires night shifts (dealbreaker).", by: reconciled }
+  v4a-28: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-29: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-30: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-31: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-32: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-33: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4a-34: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4a-35: { label: 2, why: "Lead role managing four CSMs with 2+ years leading a team; she has not managed (one level up, real gap).", by: reconciled }
+  v4b-01: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-02: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-03: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-04: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-05: { label: 0, why: "Quota-carrying new-business sales (dealbreaker), and outside the EU.", by: reconciled }
+  v4b-06: { label: 4, why: "Renewals and expansion book, no new logos; Dutch, HubSpot/Gainsight, 4+ years met; salary straddles floor.", by: reconciled }
+  v4b-07: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-08: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-09: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-10: { label: 0, why: "Technical support ticket queue (pure support dealbreaker).", by: reconciled }
+  v4b-11: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-12: { label: 0, why: "Customer support ticket role (pure support dealbreaker).", by: reconciled }
+  v4b-13: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-14: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-15: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-16: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-17: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-18: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-19: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-20: { label: 3, why: "Title-only posting caps at 3; Senior CSM in Amsterdam is her next step.", by: reconciled }
+  v4b-21: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-22: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-23: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-24: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-25: { label: 2, why: "Rule 1: 50-60% multi-day travel is the core of the job and not her dealbreaker, a real gap (cap 2); no licence required; enterprise accounts only partly met (minor).", by: reconciled }
+  v4b-26: { label: 0, why: "Fixed night schedule (dealbreaker).", by: reconciled }
+  v4b-27: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-28: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-29: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-30: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-31: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-32: { label: 4, why: "Mid-market CSM book with QBRs, Gainsight, renewals and expansion in HR scheduling SaaS; salary straddles floor.", by: reconciled }
+  v4b-33: { label: 0, why: "Different job, and located outside the EU.", by: reconciled }
+  v4b-34: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+  v4b-35: { label: 0, why: "Different job: not customer success work.", by: reconciled }
+
+data-analyst-berlin:
+  ml-01: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ml-02: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ml-03: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ml-04: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ml-05: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ml-06: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ml-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  des-01: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  des-02: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  des-03: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  des-04: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  des-05: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  des-06: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  des-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  eng-01: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  eng-02: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  eng-03: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  eng-04: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  eng-05: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  eng-06: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  eng-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  eng-08: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  eng-09: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  fin-01: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  fin-02: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  fin-03: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  fin-04: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  fin-05: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  fin-06: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  fin-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  fin-08: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-01: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-02: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-03: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-04: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-05: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  pm-06: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-08: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  pm-09: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-10: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  pm-11: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ae-01: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ae-02: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ae-03: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ae-04: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ae-05: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ae-06: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  ae-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-01: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-02: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-03: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-04: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-05: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-06: { label: 3, why: "Analytics engineer whose must-haves accept her analyst background; dbt only partly owned: adjacent function, minor gap.", by: reconciled }
+  v4a-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-08: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-09: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-10: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-11: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-12: { label: 0, why: "Pure data-engineering role: stated dealbreaker.", by: reconciled }
+  v4a-13: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-14: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-15: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-16: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-17: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-18: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-19: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-20: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-21: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-22: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-23: { label: 0, why: "Requires German C1: stated dealbreaker.", by: reconciled }
+  v4a-24: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-25: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-26: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-27: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-28: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-29: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-30: { label: 2, why: "Right role and level in Berlin, but the firm Master's requirement is unmet: real gap.", by: reconciled }
+  v4a-31: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-32: { label: 4, why: "Senior product analyst in Berlin, English, pay above floor; meets all must-haves at her next step.", by: reconciled }
+  v4a-33: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4a-34: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4a-35: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-01: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-02: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-03: { label: 0, why: "Infrastructure engineering: dealbreaker and different job.", by: reconciled }
+  v4b-04: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-05: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-06: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-07: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-08: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-09: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-10: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-11: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-12: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-13: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-14: { label: 0, why: "Platform engineering: dealbreaker and different job.", by: reconciled }
+  v4b-15: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-16: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-17: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-18: { label: 0, why: "Infrastructure engineering: dealbreaker and different job.", by: reconciled }
+  v4b-19: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-20: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-21: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-22: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-23: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-24: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-25: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-26: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-27: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-28: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-29: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-30: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+  v4b-31: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-32: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-33: { label: 0, why: "Outside Germany: location blocker (won't relocate).", by: reconciled }
+  v4b-34: { label: 4, why: "BI analyst in Berlin at her level; top of range above floor, B1 German enough; all must-haves met.", by: reconciled }
+  v4b-35: { label: 0, why: "Different job: not data/product analytics.", by: reconciled }
+
+growth-marketer:
+  ml-01: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ml-02: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ml-03: { label: 0, why: "Different job: not growth or performance marketing.", by: reconciled }
+  ml-04: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ml-05: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  ml-06: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ml-07: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  des-01: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  des-02: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  des-03: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  des-04: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  des-05: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  des-06: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  des-07: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  eng-01: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  eng-02: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  eng-03: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  eng-04: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  eng-05: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  eng-06: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  eng-07: { label: 0, why: "Different job: not growth or performance marketing.", by: reconciled }
+  eng-08: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  eng-09: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  fin-01: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  fin-02: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  fin-03: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  fin-04: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  fin-05: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  fin-06: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  fin-07: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  fin-08: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  pm-01: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  pm-02: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  pm-03: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  pm-04: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  pm-05: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  pm-06: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  pm-07: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  pm-08: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  pm-09: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  pm-10: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  pm-11: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ae-01: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ae-02: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ae-03: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  ae-04: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  ae-05: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ae-06: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  ae-07: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  v4a-01: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-02: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4a-03: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-04: { label: 0, why: "Different job: not growth or performance marketing.", by: reconciled }
+  v4a-05: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4a-06: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-07: { label: 3, why: "Growth PM on a subscription funnel: adjacent function whose must-haves accept growth experience.", by: reconciled }
+  v4a-08: { label: 4, why: "Lifecycle lead at a consumer subscription app, remote US, Lead is the next step, all must-haves met.", by: reconciled }
+  v4a-09: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-10: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-11: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-12: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-13: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4a-14: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  v4a-15: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-16: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4a-17: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-18: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-19: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4a-20: { label: 0, why: "Different job: not growth or performance marketing.", by: reconciled }
+  v4a-21: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-22: { label: 3, why: "Title-only Senior Growth Marketing Manager, remote US: right role, must-haves unknown, caps at 3.", by: reconciled }
+  v4a-23: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-24: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-25: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-26: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-27: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  v4a-28: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-29: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-30: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-31: { label: 2, why: "Unmet must-have (real gap): an active P&C insurance producer licence is required and isn't in her profile; otherwise a good growth fit.", by: reconciled }
+  v4a-32: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-33: { label: 3, why: "In-house paid social at a subscription app, remote US; SKAN/MMP experience only implied, a minor gap.", by: reconciled }
+  v4a-34: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4a-35: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4b-01: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-02: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-03: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4b-04: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-05: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-06: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-07: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-08: { label: 3, why: "Lifecycle at a subscription app, remote US, top of range above floor; mid-level role one below senior.", by: reconciled }
+  v4b-09: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-10: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4b-11: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-12: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-13: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-14: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-15: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-16: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-17: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4b-18: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-19: { label: 0, why: "Different job: not growth or performance marketing.", by: reconciled }
+  v4b-20: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-21: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-22: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-23: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  v4b-24: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-25: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-26: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
+  v4b-27: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-28: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-29: { label: 0, why: "Different job, and onsite work is a dealbreaker.", by: reconciled }
+  v4b-30: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-31: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-32: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-33: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-34: { label: 0, why: "Different job, and hybrid work is a dealbreaker.", by: reconciled }
+  v4b-35: { label: 0, why: "Different job, and remote outside the US.", by: reconciled }
