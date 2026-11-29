@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pct, pipelineStats, weekStart } from "../src/lib/pipelineStats";
+import { pct, pipelineStats, weekStart, whatsWorking, workingSummary } from "../src/lib/pipelineStats";
 import type { Activity, Entry } from "../src/lib/userState";
 
 /** Local time on a day in October 2026, as ISO. */
@@ -140,5 +140,55 @@ describe("pipeline dashboard stats", () => {
       thursday,
     ).funnel;
     expect(f).toEqual({ applied: 3, heardBack: 3, interviewed: 1, offer: 1, noResponse: 0 });
+  });
+});
+
+describe("whatsWorking", () => {
+  const now = new Date(2026, 9, 25, 12);
+  const applied = (score: number, heard: boolean, extra: Partial<Entry> = {}): Entry =>
+    e([{ status: "applied", at: oct(1) }, ...(heard ? [{ status: "interviewing" as const, at: oct(5) }] : [])], {
+      snapshot: { title: "PM", company: "Acme", url: "", location: "", score },
+      ...extra,
+    });
+  const many = (n: number, make: (i: number) => Entry, prefix: string) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${prefix}${i}`, make(i)]));
+
+  it("compares strong fits with the rest only once both sides have 5 applications", () => {
+    const four = { ...many(4, (i) => applied(80, i < 2), "s"), ...many(6, () => applied(30, false), "o") };
+    expect(whatsWorking(four, 70, now)).toEqual([]);
+    const five = { ...four, s4: applied(80, true) };
+    const rows = whatsWorking(five, 70, now);
+    expect(rows.map((r) => r.key)).toEqual(["score"]);
+    expect(rows[0]!.sides).toEqual([
+      { label: "Strong fits", heard: 3, applied: 5 },
+      { label: "Others", heard: 0, applied: 6 },
+    ]);
+  });
+
+  it("splits by referral and by who found the job; jobs you added stay out of the score row", () => {
+    const messaged = { outreach: { c1: { stage: "messaged" as const, at: oct(2) } } };
+    const state = {
+      ...many(5, () => applied(80, true, messaged), "r"),
+      ...many(5, () => applied(80, false), "n"),
+      ...many(5, () => applied(0, false), "manual:"),
+    };
+    const rows = whatsWorking(state, 70, now);
+    const byKey = Object.fromEntries(rows.map((r) => [r.key, r.sides]));
+    expect(byKey.referral).toEqual([
+      { label: "With a referral", heard: 5, applied: 5 },
+      { label: "Without", heard: 0, applied: 10 },
+    ]);
+    expect(byKey.source).toEqual([
+      { label: "Found by RawJobs", heard: 5, applied: 10 },
+      { label: "Added by you", heard: 0, applied: 5 },
+    ]);
+    // 10 strong fits, but no scored "others": the manual ones don't count as low scores.
+    expect(byKey.score).toBeUndefined();
+    expect(workingSummary(rows)).toBe("RawJobs, my last 6 months: with a referral 5/5 heard back vs without 0/10; found by RawJobs 5/10 heard back vs added by you 0/5.");
+  });
+
+  it("leaves out applications older than 6 months and jobs never applied to", () => {
+    const old = { ...many(5, () => e([{ status: "applied", at: sep(1) }]), "s") };
+    expect(whatsWorking(old, 70, new Date(2027, 5, 1))).toEqual([]);
+    expect(whatsWorking({ x: e([{ status: "saved", at: oct(1) }]) }, 70, now)).toEqual([]);
   });
 });

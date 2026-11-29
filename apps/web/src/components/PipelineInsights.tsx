@@ -1,7 +1,8 @@
 import { ChartNoAxesColumn } from "lucide-react";
 import { type ReactNode, type Ref, useId, useRef, useState } from "react";
 import { PLAN_MAX, type WeeklyPlan } from "../lib/prefs";
-import { FUNNEL_MIN, type Funnel, pct, pipelineStats, STREAK_MIN, type WeekBar } from "../lib/pipelineStats";
+import { copyText } from "../lib/clipboard";
+import { FUNNEL_MIN, type Funnel, pct, pipelineStats, STREAK_MIN, type WeekBar, whatsWorking, type WorkingRow, workingSummary } from "../lib/pipelineStats";
 import type { UserState } from "../lib/userState";
 import { Button } from "./primitives";
 
@@ -137,6 +138,45 @@ function FunnelView({ f }: { f: Funnel }) {
   );
 }
 
+/** Heard back from strong fits against the rest, with a referral against without, found against added: only rows with enough on both sides. */
+function WhatsWorking({ rows }: { rows: WorkingRow[] }) {
+  const [copied, setCopied] = useState(false);
+  if (!rows.length) return null;
+  const copy = async () => {
+    if (!(await copyText(workingSummary(rows)))) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+  return (
+    <section aria-labelledby="pi-working">
+      <h3 id="pi-working" className="type-label">
+        What's working
+      </h3>
+      <p className="type-meta text-muted">From your last 6 months. Small numbers: a hint, not proof.</p>
+      <ul className="mt-2 grid gap-3 type-small">
+        {rows.map((r) => (
+          <li key={r.key} className="grid gap-2 sm:grid-cols-2">
+            {r.sides.map((s) => (
+              <div key={s.label} className="grid gap-1">
+                <span>
+                  <span className="text-muted">{s.label}:</span> heard back from{" "}
+                  <span className="tabular font-semibold">
+                    {s.heard} of {s.applied}
+                  </span>
+                </span>
+                <Progress value={s.heard} max={s.applied} label={`${s.label}: heard back`} />
+              </div>
+            ))}
+          </li>
+        ))}
+      </ul>
+      <Button size="sm" variant="quiet" className="mt-2" onClick={() => void copy()}>
+        {copied ? "Copied" : "Copy a summary"}
+      </Button>
+    </section>
+  );
+}
+
 /** One weekly goal: 1 to PLAN_MAX, or empty for none. Saved when you leave the field; keyed by its value so a plan that arrives later (disk sync) refills it. */
 function PlanField({ label, value, onSave, inputRef }: { label: string; value?: number; onSave: (n?: number) => void; inputRef?: Ref<HTMLInputElement> }) {
   const id = useId();
@@ -182,8 +222,9 @@ function PlanField({ label, value, onSave, inputRef }: { label: string; value?: 
  * outreach and interviews; applications over the last 8 weeks; and where the last 30 days of applications
  * went. Folded to one line until opened.
  */
-export function PipelineInsights({ user, plan, onPlan }: { user: UserState; plan: WeeklyPlan; onPlan: (plan: WeeklyPlan) => void }) {
+export function PipelineInsights({ user, plan, onPlan, minScore }: { user: UserState; plan: WeeklyPlan; onPlan: (plan: WeeklyPlan) => void; minScore?: number }) {
   const s = pipelineStats(user, plan);
+  const working = whatsWorking(user, minScore);
   const firstGoal = useRef<HTMLInputElement>(null);
   const hasPlan = Boolean(plan.applications || plan.followUps || plan.outreach);
   if (!s.everApplied && !hasPlan && !s.followUps && !s.outreach && !s.upcoming) return null;
@@ -231,6 +272,7 @@ export function PipelineInsights({ user, plan, onPlan }: { user: UserState; plan
         </dl>
         <WeeksChart weeks={s.weeks} goal={goal} />
         <FunnelView f={s.funnel} />
+        <WhatsWorking rows={working} />
         <section aria-labelledby="pi-plan">
           <h3 id="pi-plan" className="type-label">
             Your weekly plan
