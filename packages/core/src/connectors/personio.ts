@@ -42,7 +42,8 @@ export const personio: Connector<PersonioPosition> = {
   detect: detectAs("personio"),
 
   async fetch(ref, { http }) {
-    const xml = await http.getText(`https://${ref.slug}.jobs.personio.com/xml`);
+    // Its CDN answers an unchanged feed's ETag with an empty 304.
+    const xml = await http.getText(`https://${ref.slug}.jobs.personio.com/xml`, { conditional: true });
     if (!/<workzag-jobs/.test(xml)) throw new Error("unexpected Personio response: not a job feed");
     return parsePersonio(xml);
   },
