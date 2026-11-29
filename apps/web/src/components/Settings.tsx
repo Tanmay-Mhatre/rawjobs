@@ -16,6 +16,7 @@ import { exportState, mergeStates, readStateFile, type UserState } from "../lib/
 import { IndustriesStep, KeywordsStep, LocationsStep, RolesStep, ThresholdPicker } from "../setup/steps";
 import { Dialog } from "./Dialog";
 import { ScanPrefsPicker, scanHints, useScanPlan } from "./ScanButton";
+import { CsvImport } from "./CsvImport";
 import { DailySummary } from "./DailySummary";
 import { ScheduledScans } from "./ScheduledScans";
 import { TelegramAlerts } from "./TelegramAlerts";
@@ -515,6 +516,7 @@ export function Settings({
           "data",
           <>
             <TrackingData user={user} prefs={prefs} onImport={onImport} />
+            <CsvImport user={user} onImport={(s) => onImport(s)} />
             {shown.network && <NetworkSection />}
             <Section id="sharing" title="Sharing" hint="Help everyone find more companies. On by default; turn it off here. Saved right away.">
               <div className="space-y-2">
