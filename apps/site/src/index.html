@@ -372,6 +372,12 @@ label.rj-chip:has(input:focus-visible) { outline: 2px solid var(--focus-ring); o
 .fact h3 { font: var(--text-subheading); }
 .fact p { font: var(--text-small); color: var(--text-secondary); }
 .ghost { margin-top: var(--space-6); }
+.picker { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.picker__field { display: grid; gap: var(--space-2); font: var(--text-label); color: var(--text-secondary); }
+.picker__field select { min-width: 14rem; height: var(--control-lg); padding: 0 var(--space-3); font: var(--text-small); color: var(--text-primary); background: var(--bg-raised); border: 1px solid var(--border-control); border-radius: var(--radius-md); }
+.picker__field select:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.picker__out { margin-top: var(--space-6); font: var(--text-subheading); color: var(--text-primary); }
+.picker__note { margin: var(--space-2) 0 var(--space-6); font: var(--text-small); color: var(--text-secondary); }
 @media (max-width: 760px) { .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } }
 
 /* copy buttons: the icon turns into a check */
@@ -1801,6 +1807,71 @@ h1 .serif, h2 .serif { font-size: 1.08em; line-height: 0; }
     </div>
   </div>
 </section>
+
+<!-- ================= WAITING (role counts from the job feed; left out when the feed has none) ================= -->
+<section class="section" id="waiting" aria-labelledby="waiting-title" hidden>
+  <div class="wrap split">
+    <div class="split__head">
+      <p class="eyebrow">Right now</p>
+      <h2 id="waiting-title">How many jobs are <em class="serif">waiting</em>?</h2>
+      <p class="prose">Pick a role and a country. The count is open jobs on companies’ own careers pages, from RawJobs’ shared job feed.</p>
+    </div>
+    <div class="split__body">
+      <div class="picker">
+        <label class="picker__field">Role
+          <select id="waiting-role"></select>
+        </label>
+        <label class="picker__field">Country
+          <select id="waiting-country"></select>
+        </label>
+      </div>
+      <p class="picker__out" id="waiting-out" aria-live="polite"></p>
+      <p class="picker__note" id="waiting-note"></p>
+      <a class="rj-btn rj-btn--primary" href="#get">Install RawJobs to see them, scored for you</a>
+    </div>
+  </div>
+</section>
+<!--__ROLE_COUNTS__-->
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById("role-counts")?.textContent || "null");
+  if (!data || !data.families?.length) return;
+  const section = document.getElementById("waiting");
+  const role = document.getElementById("waiting-role");
+  const country = document.getElementById("waiting-country");
+  const out = document.getElementById("waiting-out");
+  const fmt = new Intl.NumberFormat("en-US");
+  const name = (c) => (c === "remote" ? "Remote (no one country)" : c.replace(/(^|[\s-])\p{L}/gu, (l) => l.toUpperCase()));
+  // The visitor's own country first, when the browser says it and the feed has it.
+  let mine = "";
+  try {
+    const region = new Intl.Locale(navigator.language).maximize().region;
+    mine = region ? new Intl.DisplayNames(["en"], { type: "region" }).of(region).toLowerCase() : "";
+  } catch {}
+  const families = data.families.filter((f) => data.counts[f.id]);
+  for (const f of families) role.add(new Option(f.label, f.id));
+  const fill = () => {
+    const byCountry = data.counts[role.value] || {};
+    const keep = country.value;
+    country.replaceChildren();
+    const list = Object.entries(byCountry).sort((a, b) => b[1] - a[1]);
+    for (const [c] of list) country.add(new Option(name(c), c));
+    country.value = byCountry[keep] ? keep : byCountry[mine] ? mine : list[0]?.[0] ?? "";
+  };
+  const show = () => {
+    const n = data.counts[role.value]?.[country.value] ?? 0;
+    const label = role.options[role.selectedIndex]?.text ?? "";
+    out.textContent = `${fmt.format(n)} open ${label} job${n === 1 ? "" : "s"}${country.value === "remote" ? " that are remote" : ` in ${name(country.value)}`}`;
+  };
+  role.addEventListener("change", () => (fill(), show()));
+  country.addEventListener("change", show);
+  role.value = families[0].id;
+  fill();
+  show();
+  document.getElementById("waiting-note").textContent = `Counted ${new Date(data.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}. A job can count in more than one role.`;
+  section.hidden = false;
+})();
+</script>
 
 <!-- ================= GET IT ================= -->
 <section class="section get" id="get" data-os="win" aria-labelledby="get-title">

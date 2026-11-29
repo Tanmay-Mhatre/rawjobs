@@ -9,9 +9,9 @@ Everything here is invented: the candidates, the companies and the postings. No 
 
 | Path | What |
 |---|---|
-| `profiles/*.yaml` | Six candidates across role families. Each has a real RawJobs `profile` (what the scorer sees) and an `about` block: a short resume summary with level, work authorisation, salary floor and dealbreakers (what a labeller reads). The salary floor, work authorisation and dealbreakers are also in the `profile` as `salary_floor`, `work_authorization` and `avoid`, written from `about` the way the person would fill them in Settings, and so are their years of experience (`experience_years`). The rest of `about` (such as the domain they know) the scorer can't see. |
-| `jobs/*.json` | 49 postings, grouped by family. Realistic noise on purpose: company boilerplate, requirements vs nice-to-haves, sponsorship lines, EEO footers. Includes hard cases: the same role at several levels, synonyms (k8s, Golang, ML, payment), keyword-stuffed wrong roles, right roles with a dealbreaker, title-only postings, and adjacent titles that fit. |
-| `labels.yaml` | A 0..4 label, a one-line `why`, and `by` for every profile x posting pair (294). |
+| `profiles/*.yaml` | Ten candidates across role families. Each has a real RawJobs `profile` (what the scorer sees) and an `about` block: a short resume summary with level, work authorisation, salary floor and dealbreakers (what a labeller reads). The salary floor, work authorisation and dealbreakers are also in the `profile` as `salary_floor`, `work_authorization` and `avoid`, written from `about` the way the person would fill them in Settings, and so are their years of experience (`experience_years`). The rest of `about` (such as the domain they know) the scorer can't see. |
+| `jobs/*.json` | 119 postings: the first 49 grouped by family, and 70 more in `v4a.json` and `v4b.json` tagged with the hard case each one tests (see Tags). Realistic noise on purpose: company boilerplate, requirements vs nice-to-haves, sponsorship lines, EEO footers. Includes hard cases: the same role at several levels, synonyms (k8s, Golang, ML, payment), keyword-stuffed wrong roles, right roles with a dealbreaker, title-only postings, and adjacent titles that fit. |
+| `labels.yaml` | A 0..4 label, a one-line `why`, and `by` for every profile x posting pair (1,190). |
 | `lib.ts` | Loads and checks the set, scores every pair, computes the metrics. |
 | `run.ts` | The report (`pnpm eval:match`). |
 | `baseline.json` | The last accepted report, with every pair's score. `test/eval.test.ts` fails if NDCG@10 drops more than 0.02 below it, or either tie rate rises more than 0.02 above it. |
@@ -39,6 +39,13 @@ Each fact about a pair gives a cap; the label is the lowest cap. Apply them in t
 1. **Dealbreakers: 0.** Anything the candidate lists as a dealbreaker, including a specialisation (frontend,
    marketing-only design, credit risk, AP/AR, insurance sales, operations, agency, junior roles), a location or
    relocation they rule out, and "no sponsorship" for someone who needs it.
+   **Eligibility gates count as dealbreakers too: 0**, but only when the candidate's `about` says they lack it. A
+   requirement they can't meet by applying, stated as required (not "nice to have"): a security clearance, a licence or
+   qualification the work legally needs (CPA, ACCA, an insurance or driving licence), or a language level ("fluent
+   German" for someone whose `about` says B1 or "no German"). When the `about` just doesn't mention it, it is an unmet
+   must-have (a real gap, rule 7), not a gate. A required degree they don't hold is always an unmet must-have. Travel or
+   shift work they don't list as a dealbreaker is a real gap (cap 2) when it is the core of the job (50%+ travel, fixed
+   nights), otherwise no gap.
 2. **Different job: 0.** The day-to-day work is another profession and the candidate's core skills aren't what it
    uses, whatever words the title or industry share (an IT business analyst for an FP&A analyst).
 3. **Salary** (base, same period) against the stated floor, using the top of the posted range:
@@ -98,7 +105,24 @@ The report shows, per profile and as a mean:
 - **Spearman** correlation of score and label over all postings.
 - **Band agreement**: the score's band from `min_score` (strong at min_score, good within 20 below, else weak) against the label's band (4-3 strong, 2 good, 1-0 weak), as a 3 x 3 table.
 - **Ties** and **Ties (no topics)**: the share of pairs of matched jobs (score above 0) with the same score, with the profile as it is and with its topics taken out. Lower is better: it shows how finely the scores tell jobs apart.
+- **Misses**: fitting jobs (label 3-4) that score 0, so the app hides them, and wrong jobs (label 0-1) that score at or
+  above `min_score`, so the app shows them as strong. Counted over all pairs and per tag (below).
 - The **10 worst disagreements**: score / 25 furthest from the label, with the label's `why`.
+
+### Tags
+
+A posting can carry `tags` naming the hard case it tests, so the report counts misses per case. The vocabulary is
+`TAGS` in `lib.ts`:
+
+| Tag | The posting is |
+|---|---|
+| `near-title` | a role someone fits under another name (Product Owner for a PM, SRE for platform) |
+| `hard-negative` | another job that shares words with a fitting one (Product Marketing Manager, Sales Engineer) |
+| `title-only` | a title with no description, like an index job (must have no `description`) |
+| `new-title` | a title too new to be in any title list ("AI Agent Product Lead") |
+| `blocker:<kind>` | a fit except for one requirement stated only in the description: `language`, `licence`, `clearance`, `degree`, `travel`, `shift` or `stack` |
+
+Tags never change a label: label from the profile and the posting as always.
 
 When a scoring change makes the order better, run `--json` and commit the new `baseline.json` with it.
 
@@ -121,3 +145,8 @@ above, after a blind second labeller who never saw the drafts labelled the same 
 rules were sharpened until the case had one answer, and the pair was labelled again from the profile and posting.
 When a person confirms or corrects a label (the first round used `archive/REVIEW.md`), set its `by: user` and change the label if needed. The
 report counts reconciled and person-reviewed pairs.
+
+The second round (the `v4a`/`v4b` postings and the four profiles added with them) used the same method at a larger
+scale: two labellers each labelled all 896 new pairs blind, 98.4% agreed, and a reconciler settled the 14 that
+differed by one point, plus 7 pairs re-judged under the eligibility-gate paragraph of rule 1. A person then settled
+the 4 questions the rules still left open; those pairs are `by: user`.

@@ -1,0 +1,33 @@
+# Invented candidate. No real person.
+id: backend-eng-berlin
+summary: Senior backend engineer, Java and Go, distributed systems, Berlin on a Blue Card, 6 years
+about: |
+  Backend engineer with 6 years: 4 at a Berlin mobility marketplace building Java (Spring Boot)
+  and Go services around Kafka (booking events, outbox, exactly-once consumers), and 2 before that
+  at a Pune payments company on Java services backed by Postgres. Designs and runs event-driven
+  distributed systems, owns Postgres schema, query tuning and migrations, comfortable with Docker,
+  Kubernetes as a user (not an operator) and AWS. Takes part in a normal daytime on-call rotation.
+  Level: Senior engineer. Not Staff (no multi-team technical leadership); not a manager.
+  Location: Berlin. Indian citizen on a German work permit tied to the current employer, so a new
+  job needs employer sponsorship (EU Blue Card). English only, no German. Hybrid in Berlin or
+  remote within Germany. Won't relocate.
+  Salary floor: EUR 80k.
+  Dealbreakers: frontend-heavy roles, roles that need German, on-site outside Germany.
+profile:
+  name: Backend engineer
+  titles:
+    include: [backend engineer, software engineer, java engineer, go engineer, distributed systems engineer]
+    exclude: [frontend, front-end, full stack, ios, android, intern, manager]
+  seniority_boost: [senior]
+  locations:
+    include: [berlin, germany]
+    remote_ok: [germany, remote]
+    remote_exclude: [us, united states, uk, india]
+  industries: [saas, fintech, mobility, marketplace]
+  keywords: { java: 5, go: 4, kafka: 4, distributed systems: 4, postgres: 3, spring boot: 2, microservices: 2 }
+  min_score: 70
+  experience_years: 6
+  # From `about`: floor, work authorisation ("none": a new job needs a Blue Card from the employer), dealbreakers.
+  salary_floor: { amount: 80000, currency: EUR, period: year }
+  work_authorization: [none]
+  avoid: [frontend, front-end, react, fluent german, german required]
