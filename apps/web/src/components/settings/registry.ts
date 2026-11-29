@@ -43,7 +43,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   { id: "desktop", page: "notifications", title: "On this computer", words: "desktop notification toast popup banner windows mac linux notify test" },
   { id: "alerts", page: "notifications", title: "Telegram alerts", words: "phone push mobile bot message notify notification test connect disconnect" },
   { id: "daily", page: "notifications", title: "Daily summary", words: "today tasks morning digest reminder pipeline follow-ups interviews thank-you offer deadline time" },
-  { id: "send", page: "notifications", title: "What to send", words: "only new strong matches every time update ready version message" },
+  { id: "send", page: "notifications", title: "What to send", words: "only new strong matches every time update ready version message top 3 jobs titles links include" },
   { id: "theme", page: "appearance", title: "Theme", words: "dark mode light night colour color contrast accessibility" },
   { id: "density", page: "appearance", title: "Job list", words: "density compact comfortable spacing rows" },
   { id: "shortcuts", page: "keyboard", title: "Keyboard shortcuts", words: "hotkeys keys keybindings shortcut" },

@@ -671,7 +671,7 @@ function alertsOn(config: Config): boolean {
 export function alertText(config: Config, result: RunResult, merged: MergeResult, scope: AlertScope): string | undefined {
   if (!alertsOn(config)) return undefined;
   const jobs = alertJobs(config, result.jobs, merged.newIds);
-  return digest(jobs, { minScore: config.profile.min_score, onlyNew: config.alerts.only_new, scope });
+  return digest(jobs, { minScore: config.profile.min_score, onlyNew: config.alerts.only_new, scope, ...(config.alerts.include_jobs ? { top: 3 } : {}) });
 }
 
 /** The background check's alert: only when it found new matches, and only jobs new to you. */

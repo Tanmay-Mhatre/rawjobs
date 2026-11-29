@@ -449,6 +449,8 @@ export const ConfigSchema = z
         email: z.boolean().default(false),
         /** A notification on this computer when a scheduled scan finds new jobs (desktop-notify.ts). Setup turns it on. */
         desktop: z.boolean().default(false),
+        /** Name the top 3 jobs, linked to the company's site, in scan alerts (sends titles and companies to Telegram). Off unless you turn it on. */
+        include_jobs: z.boolean().default(false),
         only_new: z.boolean().default(true),
       })
       .prefault({}),

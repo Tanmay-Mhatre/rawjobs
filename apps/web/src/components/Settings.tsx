@@ -117,7 +117,12 @@ export function Settings({
   const instant = canRunLocally && setupSaved;
   const same = (a: Draft, b: Draft) => JSON.stringify(draftToConfig(a)) === JSON.stringify(draftToConfig(b));
   /** The draft without the edits that save on their own. */
-  const waiting = { ...draft, directory: saved.directory, scans: saved.scans, alerts: { ...draft.alerts, only_new: saved.alerts.only_new, desktop: saved.alerts.desktop } };
+  const waiting = {
+    ...draft,
+    directory: saved.directory,
+    scans: saved.scans,
+    alerts: { ...draft.alerts, only_new: saved.alerts.only_new, desktop: saved.alerts.desktop, include_jobs: saved.alerts.include_jobs },
+  };
   const dirty = anyDirty && (!instant || !same(waiting, saved));
   /** The page holding the unsaved edits: Matching when only the threshold changed. */
   const dirtyPage: SettingsPageId = same({ ...waiting, minScore: saved.minScore }, saved) ? "matching" : "profile";
@@ -496,6 +501,15 @@ export function Settings({
                     </div>
                     <p className="mt-1 type-small text-muted">Turn off to get every strong match after each scheduled scan, even ones you've had.</p>
                   </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <Toggle checked={draft.alerts.include_jobs} onChange={(v) => void saveSwitch("include_jobs", v)}>
+                        Include the top 3 jobs, with links
+                      </Toggle>
+                      <SaveNote state={switchSave.include_jobs} />
+                    </div>
+                    <p className="mt-1 type-small text-muted">Sends their titles and companies to Telegram, each linked to the job on the company's site. Off: counts only.</p>
+                  </div>
                   <UpdateTelegramSetting />
                 </div>
               </Section>
@@ -645,11 +659,11 @@ export function Settings({
 
 type FieldSave = { kind: "idle" | "saving" | "saved" } | { kind: "error"; retry: () => void };
 /** The switches outside Profile and Matching that are kept in the config file. */
-type InstantSwitch = "auto_update" | "share_additions" | "only_new" | "desktop" | "background" | "industry_boost" | "watch";
+type InstantSwitch = "auto_update" | "share_additions" | "only_new" | "desktop" | "include_jobs" | "background" | "industry_boost" | "watch";
 
 /** The part of the setup one switch changes, on top of `base`. */
 function switchPatch(base: Draft, key: InstantSwitch, on: boolean): Partial<Draft> {
-  if (key === "only_new" || key === "desktop") return { alerts: { ...base.alerts, [key]: on } };
+  if (key === "only_new" || key === "desktop" || key === "include_jobs") return { alerts: { ...base.alerts, [key]: on } };
   if (key === "background" || key === "industry_boost" || key === "watch") return { scans: { ...base.scans, [key]: on } };
   return { directory: { ...base.directory, [key]: on } };
 }
