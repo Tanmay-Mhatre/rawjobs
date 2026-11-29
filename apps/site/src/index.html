@@ -371,6 +371,7 @@ label.rj-chip:has(input:focus-visible) { outline: 2px solid var(--focus-ring); o
 .fact { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 2px solid var(--text-primary); }
 .fact h3 { font: var(--text-subheading); }
 .fact p { font: var(--text-small); color: var(--text-secondary); }
+.ghost { margin-top: var(--space-6); }
 @media (max-width: 760px) { .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } }
 
 /* copy buttons: the icon turns into a check */
@@ -1532,6 +1533,7 @@ h1 .serif, h2 .serif { font-size: 1.08em; line-height: 0; }
         </div>
         <p class="routes__note">Applying direct doesn’t guarantee a reply. It removes the hops where resumes get lost.</p>
       </div>
+      <p class="prose ghost"><strong>Fewer ghost jobs.</strong> Every job is read from the company’s own careers page and checked again regularly. Closed jobs drop off, and reposted or stale ones are marked, so you don’t spend an evening on a role that’s gone.</p>
     </div>
   </div>
 </section>
@@ -1606,7 +1608,7 @@ h1 .serif, h2 .serif { font-size: 1.08em; line-height: 0; }
       <li><a href="/features#automate"><i>05</i><b>Automate</b><span>Scheduled scans, Telegram alerts</span></a></li>
       <li><a href="/features#setup"><i>06</i><b>Set up</b><span>3 minutes, from your resume</span></a></li>
       <li><a href="/features#yours"><i>07</i><b>Yours</b><span>Private, local, self-updating</span></a></li>
-      <li><a href="/features#next"><i>08</i><b>Coming next</b><span>What’s on the roadmap</span></a></li>
+      <li><a href="/features#refer"><i>08</i><b>Refer</b><span>Who you know at each company</span></a></li>
     </ul>
   </div>
 </section>
@@ -1699,6 +1701,36 @@ h1 .serif, h2 .serif { font-size: 1.08em; line-height: 0; }
           </div>
           <p class="why-line num" id="lab-why" aria-live="polite">83: title 30, place 20, keywords 23.3 (crypto, exchange), industry 10</p>
           <p class="lab__fine">A made-up job. 70 and up is a strong match, 40 and up is fair. You can change both.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFERRALS ================= -->
+<section class="section" id="referrals" aria-labelledby="referrals-title">
+  <div class="wrap split">
+    <div class="split__head">
+      <p class="eyebrow">Referrals</p>
+      <h2 id="referrals-title">Apply with a <span style="white-space: nowrap"><em class="serif">referral</em>,</span> not a cold click</h2>
+      <p class="prose">Import your LinkedIn connections once. Each job shows who you know there, drafts a note that fits LinkedIn’s 200-character limit, and reminds you to follow up. Your connections stay on your computer.</p>
+    </div>
+    <div class="split__body">
+      <div class="facts">
+        <div class="fact">
+          <svg class="rj-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <h3>Who you know</h3>
+          <p>“3 you know” on every job at a company where your connections work, likeliest to help first.</p>
+        </div>
+        <div class="fact">
+          <svg class="rj-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <h3>The ask, written</h3>
+          <p>A connection note and a referral ask, ready to edit, copy and send yourself.</p>
+        </div>
+        <div class="fact">
+          <svg class="rj-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          <h3>Never forget a follow-up</h3>
+          <p>Next steps say who to chase and when. Turn on the daily summary for one Telegram message each morning with what’s due.</p>
         </div>
       </div>
     </div>
