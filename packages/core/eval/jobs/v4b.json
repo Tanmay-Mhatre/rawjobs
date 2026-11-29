@@ -1,0 +1,697 @@
+[
+  {
+    "id": "v4b-01",
+    "title": "Site Reliability Engineer",
+    "company": "Wegwarte Logistics",
+    "industries": [
+      "logistics",
+      "saas"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 84000,
+      "max": 99000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-18",
+    "description": "Wegwarte Logistics runs the dispatch platform behind 4,000 regional delivery vans in Germany and Austria.\n\nAbout the role\nOur reliability team of four keeps 70 services running across two AWS regions. You'll work on the platform itself and with the product teams who build on it.\n\nWhat you'll do\n- Run and improve our Kubernetes (EKS) clusters and the deploy pipeline\n- Write tooling and operators in Go\n- Operate our Postgres fleet and the Kafka clusters that carry every tracking event\n- Own SLOs, alerting and incident reviews with product teams\n- Keep Terraform for our AWS accounts tidy and reviewed\n\nWhat you bring\n- 5+ years in SRE, platform or backend engineering\n- Production Kubernetes and AWS\n- Strong Go or Python\n- Hands-on Postgres operations\n\nNice to have\n- Kafka operations\n- OpenTelemetry tracing\n\nHybrid in Berlin Friedrichshain, two office days a week. Our working language is English. We sponsor EU Blue Card visas and help with relocation paperwork.\nOn-call: one week in five, daytime-first with a follow-the-sun handover, paid.\n\nWegwarte is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-02",
+    "title": "Software Engineer II (Backend)",
+    "company": "Tidepool Payments",
+    "industries": [
+      "payments",
+      "fintech"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 68000,
+      "max": 84000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "description": "Tidepool Payments lets marketplaces split and route payouts to sellers in 30 countries.\n\nThe team\nPayouts is seven engineers who own the ledger and the payout engine. Our backend is Java 21 and Kotlin on Spring Boot, with Kafka for events and Postgres for everything that has to add up.\n\nWhat you'll do\n- Build and run payout and reconciliation services in Java or Kotlin\n- Design event flows on Kafka with idempotent consumers\n- Write and tune Postgres schemas and queries\n- Join a fair on-call rotation once you're ramped up\n\nRequirements\n- 3+ years building backend services in Java, Kotlin or Go\n- Experience with relational databases, ideally Postgres\n- Some experience with message queues or event streaming\n\nNice to have\n- Payments or ledger experience\n- Distributed systems patterns (outbox, sagas)\n\nSoftware Engineer II is our mid level, between Software Engineer and Senior Software Engineer.\nHybrid in Amsterdam, three days a week in the office. Tidepool is a recognised sponsor for the Dutch highly skilled migrant permit.\n\nWe welcome applicants of every background.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-03",
+    "title": "Infrastructure Engineer",
+    "company": "Brightrail",
+    "industries": [
+      "devtools",
+      "cloud"
+    ],
+    "location": "Remote (EU)",
+    "workplace": "remote",
+    "postedAt": "2026-11-15",
+    "description": "Brightrail builds the CI service 2,000 open source projects run on. We are 45 people, remote across the EU.\n\nWhat you'll work on\n- Our fleet of build runners on Kubernetes across AWS and bare metal\n- Terraform and Argo CD for everything we deploy\n- Go services that schedule and cache builds\n- Cost, capacity and observability (Prometheus, Grafana, Loki)\n\nYou have\n- Several years running production infrastructure\n- Kubernetes beyond the basics\n- Go, or another systems language and the wish to write Go\n- Comfort with Linux networking and storage\n\nNice to have\n- Bare-metal or Firecracker experience\n- Open source contributions\n\nFully remote within the EU, you'll need the right to work in an EU country. Company offsite twice a year.\n\nBrightrail is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-04",
+    "title": "Strategic Partnerships Manager, MENA",
+    "company": "Zayra HR Cloud",
+    "industries": [
+      "hrtech",
+      "saas"
+    ],
+    "location": "Dubai, United Arab Emirates",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 26000,
+      "max": 31000,
+      "currency": "AED",
+      "period": "month"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Zayra HR Cloud is payroll and HR software for 1,800 companies across the GCC.\n\nThe role\nYou'll build and close partnerships with accounting firms, PEOs and ERP resellers who sell Zayra to their mid-market clients, and own the revenue that comes through them.\n\nWhat you'll do\n- Source, pitch and sign new reseller and referral partners across the UAE and KSA\n- Run joint pipeline with partners and co-sell on their biggest deals\n- Own a partner-sourced ARR target\n- Work with Marketing on partner campaigns and events\n\nWhat you bring\n- 4+ years in partnerships, alliances or B2B SaaS sales in the GCC\n- A record of hitting a revenue target\n- Experience with Salesforce or HubSpot\n- English required, Arabic a strong plus\n\nHybrid in Dubai Internet City, visa and medical insurance provided. Regular travel within the GCC.\n\nZayra is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-05",
+    "title": "Business Development Manager",
+    "company": "Tallypay",
+    "industries": [
+      "fintech",
+      "saas"
+    ],
+    "location": "Dubai, United Arab Emirates",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 25000,
+      "max": 30000,
+      "currency": "AED",
+      "period": "month"
+    },
+    "postedAt": "2026-11-21",
+    "description": "Tallypay is spend management software for mid-sized companies in the UAE and Saudi Arabia: corporate cards, expenses and bill pay in one place.\n\nWhat you'll do\nThis is a full-cycle new business role. You'll own a territory of mid-market companies (100-1,000 employees), work inbound and outbound pipeline, run discovery and demos with CFOs and finance teams, and close.\n\n- Manage the sales cycle from first call to signed contract\n- Hit a quarterly new ARR quota (typical deals USD 25-70k)\n- Keep Salesforce clean and forecast accurately\n- Work with our SDRs and solutions team on your accounts\n\nWhat we're looking for\n- 3-6 years of closing B2B SaaS deals in the GCC\n- Consistent quota attainment\n- A structured process (MEDDICC or similar)\n- English required; Arabic a plus\n\nBase plus uncapped commission, OTE around 2x base. Employment visa, health insurance and annual flight provided.\n\nTallypay is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-06",
+    "title": "Account Manager (Renewals)",
+    "company": "Stoepwerk",
+    "industries": [
+      "saas",
+      "proptech"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 58000,
+      "max": 68000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-17",
+    "description": "Stoepwerk is the property management platform used by 900 housing associations and landlords in the Benelux.\n\nThe role\nYou'll own a book of about 70 existing customers after onboarding: making sure they get value, run their renewals, and grow them into more modules. You're not chasing new logos; that's our sales team.\n\nWhat you'll do\n- Own renewals and the forecast for your book\n- Run business reviews and adoption plans with customers\n- Spot and close expansion into new modules and seats\n- Work with Support and Product on at-risk accounts\n\nWhat you bring\n- 4+ years in customer success or account management at a B2B SaaS company\n- Experience owning renewals and expansion\n- Fluent Dutch and English (most of our customers work in Dutch)\n- Comfortable with HubSpot or Gainsight\n\nHybrid in Amsterdam Oost, two days a week. Variable pay tied to net retention.\n\nStoepwerk is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-07",
+    "title": "Business Finance Partner",
+    "company": "Kopi Cart",
+    "industries": [
+      "ecommerce"
+    ],
+    "location": "Singapore",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 6500,
+      "max": 8500,
+      "currency": "SGD",
+      "period": "month"
+    },
+    "postedAt": "2026-11-16",
+    "description": "Kopi Cart is a grocery delivery marketplace in Singapore and Malaysia.\n\nAbout the role\nYou'll be the finance partner for our Marketplace and Logistics teams: building their budgets and monthly forecasts, explaining variances, and modelling the unit economics of new cities and services.\n\nWhat you'll do\n- Own the monthly forecast and budget vs actual for two business units\n- Build unit economics and scenario models for new launches\n- Prepare the monthly business review pack for leadership\n- Work with Data on dashboards in Looker\n\nWhat you bring\n- 3+ years in FP&A, business finance, audit or consulting\n- Strong Excel and financial modelling; SQL a plus\n- Experience in e-commerce or marketplaces preferred\n\nHybrid in our Tanjong Pagar office, three days a week. Open to Singapore citizens, PRs and those with a valid work pass.\n\nKopi Cart is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-08",
+    "title": "Lifecycle Marketing Manager",
+    "company": "Hearthly",
+    "industries": [
+      "consumer",
+      "subscription"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "salary": {
+      "min": 115000,
+      "max": 140000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-18",
+    "description": "Hearthly is a meal-planning subscription app with 400,000 paying households in the US.\n\nThe role\nYou'll own the lifecycle program from trial to win-back: email, push and in-app, and the experiments that grow activation, retention and reactivation.\n\nWhat you'll do\n- Own lifecycle strategy and the roadmap of journeys in Braze\n- Design and read A/B tests on onboarding, paywall and win-back flows\n- Work with Data on segments, holdouts and attribution\n- Report on retention and LTV impact each month\n\nWhat you bring\n- 4+ years in growth or lifecycle marketing at a consumer subscription or e-commerce company\n- Hands-on with Braze, Iterable or Customer.io\n- Comfortable with SQL and experiment design\n\nRemote anywhere in the US. You must be authorised to work in the US; we can't sponsor visas for this role.\n\nHearthly is an equal opportunity employer.",
+    "tags": [
+      "near-title"
+    ]
+  },
+  {
+    "id": "v4b-09",
+    "title": "Senior Sales Engineer (Streaming Platform)",
+    "company": "Flussdata",
+    "industries": [
+      "data",
+      "saas"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 85000,
+      "max": 100000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Flussdata is a managed event-streaming platform, compatible with Kafka, used by banks and retailers across Europe.\n\nThe role\nYou'll partner with our Account Executives as the technical voice in the sales cycle: discovery, demos, architecture workshops and proofs of concept with prospects' engineering teams.\n\nWhat you'll do\n- Run technical discovery and tailored demos for prospects\n- Design and deliver proofs of concept with Java and Go sample apps\n- Answer security questionnaires and RFPs\n- Feed customer needs back to Product\n- Travel to customers in DACH about once a month\n\nWhat you bring\n- 4+ years in pre-sales, solutions engineering or a customer-facing engineering role\n- Hands-on Kafka and distributed systems knowledge\n- Enough Java or Go to build a convincing demo\n- Strong presentation skills; you enjoy being in front of customers\n\nVariable pay tied to the team's new business target. Hybrid in Berlin Mitte.\n\nFlussdata is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4b-10",
+    "title": "Technical Support Engineer, Tier 2",
+    "company": "Brightrail",
+    "industries": [
+      "devtools",
+      "cloud"
+    ],
+    "location": "Remote (EU)",
+    "workplace": "remote",
+    "salary": {
+      "min": 48000,
+      "max": 58000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-14",
+    "description": "Brightrail builds the CI service 2,000 open source projects run on.\n\nThe role\nYou'll work our support queue: tickets escalated from Tier 1 about failing builds, runner configuration, caching and Kubernetes-based self-hosted runners. You'll reproduce problems, find workarounds and file clear bug reports for engineering.\n\nWhat you'll do\n- Resolve escalated tickets within our SLAs\n- Reproduce customer issues on Linux, Docker and Kubernetes\n- Write and maintain help center articles\n- Join the weekend support rota once a month\n\nWhat you bring\n- 2+ years in technical support or support engineering for a developer product\n- Comfortable reading logs, YAML and a bit of Go or Python\n- Clear written English\n\nFully remote within the EU. Brightrail is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4b-11",
+    "title": "IT Business Analyst, Finance Systems",
+    "company": "Meranti Group",
+    "industries": [
+      "retail"
+    ],
+    "location": "Singapore",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 6000,
+      "max": 7800,
+      "currency": "SGD",
+      "period": "month"
+    },
+    "postedAt": "2026-11-12",
+    "description": "Meranti Group runs 140 retail stores across Southeast Asia.\n\nAbout the role\nOur Finance Technology team is moving the group from an on-premise ERP to SAP S/4HANA. You'll gather requirements from Finance, write functional specs, and test the new general ledger, AP and reporting modules.\n\nWhat you'll do\n- Run requirement workshops with finance users and write user stories\n- Map current processes to the new ERP and document gaps\n- Plan and run UAT, triage defects with the vendor\n- Support month-end close cut-over and user training\n\nWhat you bring\n- 3+ years as an IT or ERP business analyst\n- SAP FI/CO or Oracle Financials experience\n- Understanding of finance processes (GL, AP, close)\n- Jira and Confluence\n\nHybrid in Paya Lebar. Meranti is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4b-12",
+    "title": "Customer Support Specialist (Dutch-speaking)",
+    "company": "Stoepwerk",
+    "industries": [
+      "saas",
+      "proptech"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 36000,
+      "max": 42000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-17",
+    "description": "Stoepwerk is the property management platform used by 900 housing associations and landlords in the Benelux.\n\nThe role\nYou'll be the first point of contact for our customers by phone, chat and email: answering how-to questions, troubleshooting, and passing bugs to our product team. You'll handle 30-40 tickets a day in Zendesk.\n\nWhat you'll do\n- Answer customer questions in Dutch and English\n- Troubleshoot account and billing issues\n- Keep our help center articles up to date\n- Hand customer feedback to Customer Success and Product\n\nWhat you bring\n- 1+ years in customer support, ideally for software\n- Fluent Dutch and good English\n- Patience and clear writing\n\nHybrid in Amsterdam Oost. Shifts between 08:00 and 18:00 on weekdays.\n\nStoepwerk is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4b-13",
+    "title": "Senior Frontend Engineer, Platform Team",
+    "company": "Wegwarte Logistics",
+    "industries": [
+      "logistics",
+      "saas"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 80000,
+      "max": 95000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-18",
+    "description": "Wegwarte Logistics runs the dispatch platform behind 4,000 regional delivery vans in Germany and Austria.\n\nThe role\nOur Platform team builds the shared web foundations every product team uses: the design system, the app shell, our micro-frontend setup and frontend build tooling.\n\nWhat you'll do\n- Build and maintain our React and TypeScript component library\n- Own the micro-frontend architecture and build pipeline (Vite, Module Federation)\n- Improve web performance and accessibility across our dispatcher app\n- Work with backend teams on GraphQL APIs\n\nWhat you bring\n- 5+ years building web apps with React and TypeScript\n- Experience with design systems and frontend build tooling\n- Some Node.js; Go or Java backend experience is a plus\n\nHybrid in Berlin Friedrichshain. Our working language is English. We sponsor EU Blue Card visas.\n\nWegwarte is an equal opportunity employer.",
+    "tags": [
+      "hard-negative"
+    ]
+  },
+  {
+    "id": "v4b-14",
+    "title": "Senior Platform Engineer",
+    "company": "Cloudyard",
+    "industries": [
+      "cloud",
+      "devtools"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-20",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4b-15",
+    "title": "Senior Account Executive, Mid-Market",
+    "company": "Peoplegrid",
+    "industries": [
+      "hrtech",
+      "saas"
+    ],
+    "location": "Dubai, United Arab Emirates",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-20",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4b-16",
+    "title": "Senior FP&A Analyst",
+    "company": "Cartwheel",
+    "industries": [
+      "ecommerce"
+    ],
+    "location": "Singapore",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-20",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4b-17",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Fernhook",
+    "industries": [
+      "logistics"
+    ],
+    "location": "Remote (Europe)",
+    "workplace": "remote",
+    "salary": {
+      "min": 85000,
+      "max": 100000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4b-18",
+    "title": "AI Infrastructure Engineer (LLM Ops)",
+    "company": "Vektorhaus",
+    "industries": [
+      "ai",
+      "saas"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-22",
+    "tags": [
+      "title-only",
+      "new-title"
+    ]
+  },
+  {
+    "id": "v4b-19",
+    "title": "Revenue Operations AI Lead",
+    "company": "Quillstack",
+    "industries": [
+      "saas"
+    ],
+    "location": "Remote (US)",
+    "workplace": "remote",
+    "postedAt": "2026-11-22",
+    "tags": [
+      "title-only",
+      "new-title"
+    ]
+  },
+  {
+    "id": "v4b-20",
+    "title": "Senior Customer Success Manager",
+    "company": "Plinth Software",
+    "industries": [
+      "saas"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-21",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4b-21",
+    "title": "Senior Java Engineer",
+    "company": "Isarbank Digital",
+    "industries": [
+      "banking",
+      "fintech"
+    ],
+    "location": "Munich, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 78000,
+      "max": 92000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-21",
+    "tags": [
+      "title-only"
+    ]
+  },
+  {
+    "id": "v4b-22",
+    "title": "Senior Backend Engineer (Go)",
+    "company": "Alpenkasse",
+    "industries": [
+      "insurtech",
+      "fintech"
+    ],
+    "location": "Munich, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 82000,
+      "max": 98000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Alpenkasse is a digital health insurer with 300,000 members in Germany.\n\nYour team\nClaims Platform: six engineers building the Go services that take a claim from upload to payout, on Kubernetes, with Kafka between services and Postgres underneath.\n\nWhat you'll do\n- Design and build event-driven Go services for claims processing\n- Model data in Postgres and keep it fast\n- Work closely with our claims experts and compliance team to turn regulation into software\n- Share on-call during office hours\n\nWhat you bring\n- 5+ years of backend development, at least 2 in Go\n- Experience with Kafka or another event-streaming system\n- Solid Postgres or other SQL database skills\n- German at C1 level or above: our domain experts, specifications and regulator documents are all in German\n\nNice to have\n- Java or Kotlin\n- Insurance or other regulated industries\n\nHybrid in Munich, two days a week. We can support EU Blue Card applications.\n\nAlpenkasse is an equal opportunity employer.",
+    "tags": [
+      "blocker:language"
+    ]
+  },
+  {
+    "id": "v4b-23",
+    "title": "Senior Software Engineer, Distributed Systems",
+    "company": "Harrowgate Defence Systems",
+    "industries": [
+      "defence"
+    ],
+    "location": "London, United Kingdom",
+    "workplace": "onsite",
+    "salary": {
+      "min": 75000,
+      "max": 92000,
+      "currency": "GBP",
+      "period": "year"
+    },
+    "postedAt": "2026-11-13",
+    "description": "Harrowgate Defence Systems builds secure messaging and data-sharing systems for UK and allied government customers.\n\nThe role\nYou'll join a team of eight building the distributed message bus behind our command-and-control products: Java and Go services, Kafka, Postgres, all running on accredited on-premise infrastructure.\n\nWhat you'll do\n- Design and build high-availability Java and Go services\n- Work on replication, ordering and failover across sites\n- Write clear designs and take part in security accreditation\n\nWhat you bring\n- 5+ years building backend or distributed systems\n- Strong Java or Go; Kafka experience\n- You must hold active UK Security Check (SC) clearance and be willing to undergo Developed Vetting (DV). Because of vetting rules, you must be a British citizen with at least 5 years of UK residency.\n\nOn-site in our secure facility in central London five days a week. No remote work is possible.\n\nHarrowgate is an equal opportunity employer.",
+    "tags": [
+      "blocker:clearance"
+    ]
+  },
+  {
+    "id": "v4b-24",
+    "title": "Senior Financial Analyst",
+    "company": "Rambutan Pay",
+    "industries": [
+      "fintech",
+      "payments"
+    ],
+    "location": "Singapore",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 7500,
+      "max": 9500,
+      "currency": "SGD",
+      "period": "month"
+    },
+    "postedAt": "2026-11-15",
+    "description": "Rambutan Pay is a licensed payments institution serving 40,000 merchants across Southeast Asia.\n\nAbout the role\nReporting to the Head of Finance, you'll lead our monthly forecasting and budgeting, and own the financial reporting we send to our board and to the regulator.\n\nWhat you'll do\n- Own the rolling forecast and annual budget\n- Prepare board packs and management accounts\n- Prepare regulatory financial returns and work with auditors\n- Model pricing and merchant profitability\n\nWhat you bring\n- 4+ years in FP&A, audit or financial reporting\n- A professional accounting qualification is required: CA (Singapore), CPA or ACCA, fully qualified. Part-qualified candidates will not be considered.\n- Strong Excel; SQL a plus\n\nHybrid in Raffles Place. Open to Singapore citizens and PRs only.\n\nRambutan Pay is an equal opportunity employer.",
+    "tags": [
+      "blocker:licence"
+    ]
+  },
+  {
+    "id": "v4b-25",
+    "title": "Customer Success Manager, Enterprise",
+    "company": "Kadeo",
+    "industries": [
+      "saas",
+      "logistics"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 62000,
+      "max": 75000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-18",
+    "description": "Kadeo is warehouse management software for 3PLs and retailers in Europe.\n\nThe role\nYou'll own 15 of our largest enterprise customers after go-live: adoption, renewals and expansion across their sites.\n\nWhat you'll do\n- Run on-site business reviews and warehouse walkthroughs with customers\n- Own renewals and the expansion plan for your accounts\n- Coordinate support, product and services on escalations\n- Lead go-live support at new customer sites\n\nWhat you bring\n- 4+ years in customer success or account management for B2B software\n- Experience with enterprise accounts and renewals\n- Fluent English; Dutch or German a plus\n- Willingness to travel 50-60% of the time to customer warehouses across Benelux, DACH and the Nordics, often for several days in a row\n\nCompany car or travel card, hybrid in Amsterdam when you're not on the road.\n\nKadeo is an equal opportunity employer.",
+    "tags": [
+      "blocker:travel"
+    ]
+  },
+  {
+    "id": "v4b-26",
+    "title": "Customer Success Manager",
+    "company": "Plinth Software",
+    "industries": [
+      "saas"
+    ],
+    "location": "Remote (EU)",
+    "workplace": "remote",
+    "salary": {
+      "min": 55000,
+      "max": 64000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-21",
+    "description": "Plinth Software makes scheduling and timesheet software for 6,000 service businesses worldwide.\n\nThe role\nOur Global Coverage team looks after mid-market customers in the Americas and Asia-Pacific from Europe. You'll own a book of 50 accounts: onboarding, adoption, renewals and expansion.\n\nWhat you'll do\n- Run onboarding and quarterly reviews with customers in their time zones\n- Own renewals and spot expansion\n- Track health scores and run save plans in Gainsight\n\nWhat you bring\n- 3+ years in customer success at a B2B SaaS company\n- Experience owning renewals\n- Excellent English\n\nWorking hours\nThis role works a fixed night schedule, 22:00 to 06:30 CET, Sunday to Thursday, to cover our US West Coast and APAC customers. A night-shift allowance is paid on top of base.\n\nRemote within the EU. Plinth is an equal opportunity employer.",
+    "tags": [
+      "blocker:shift"
+    ]
+  },
+  {
+    "id": "v4b-27",
+    "title": "Senior Backend Engineer",
+    "company": "Lindenhof Labs",
+    "industries": [
+      "saas",
+      "marketplace"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 80000,
+      "max": 96000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "description": "Lindenhof Labs runs a marketplace for second-hand furniture with 2 million monthly visitors.\n\nAbout the role\nWe're a small team of six \"product engineers\" and we work across the stack. In practice about 80% of this role is building our React and Next.js storefront and seller dashboard in TypeScript; the rest is maintaining Node.js API routes and our Postgres schema.\n\nWhat you'll do\n- Build new storefront and seller features in React, Next.js and TypeScript\n- Own page performance and Core Web Vitals\n- Write Node.js API routes and Postgres migrations\n- Work with design on our component library\n\nWhat you bring\n- 5+ years of professional web development\n- Strong React and TypeScript\n- Experience with Node.js and SQL databases\n- Nice to have: Go or Java for our two background workers\n\nHybrid in Berlin Prenzlauer Berg. English-speaking team. We can sponsor visas for senior roles.\n\nLindenhof Labs is an equal opportunity employer.",
+    "tags": [
+      "blocker:stack"
+    ]
+  },
+  {
+    "id": "v4b-28",
+    "title": "Senior Data Scientist, NLP",
+    "company": "Corvid Health Research",
+    "industries": [
+      "healthtech",
+      "ai"
+    ],
+    "location": "New York, NY",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 165000,
+      "max": 195000,
+      "currency": "USD",
+      "period": "year"
+    },
+    "postedAt": "2026-11-17",
+    "description": "Corvid Health Research builds language models that read clinical notes for hospital research teams.\n\nThe role\nYou'll join our Applied Research group to design and evaluate NLP models for clinical entity extraction and cohort search, and publish with our academic partners.\n\nWhat you'll do\n- Fine-tune and evaluate language models on clinical text\n- Design retrieval and extraction pipelines in Python and PyTorch\n- Write up results for peer-reviewed venues\n- Work with ML engineers to put models into production\n\nWhat you bring\n- A PhD in computer science, statistics, computational linguistics or a related field is required. We do not consider candidates without a completed PhD for this role, whatever their experience.\n- 3+ years of applied NLP after the PhD\n- Strong Python, PyTorch and SQL\n- A publication record in NLP or ML\n\nHybrid in Manhattan, three days a week. We sponsor H-1B visas and transfers.\n\nCorvid is an equal opportunity employer.",
+    "tags": [
+      "blocker:degree"
+    ]
+  },
+  {
+    "id": "v4b-29",
+    "title": "Senior Site Reliability Engineer (Night Operations)",
+    "company": "Ostwind Exchange",
+    "industries": [
+      "fintech",
+      "crypto"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "onsite",
+    "salary": {
+      "min": 88000,
+      "max": 104000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-16",
+    "description": "Ostwind Exchange is a regulated digital asset exchange that trades around the clock.\n\nThe role\nMarkets never close, so neither does our reliability team. You'll join the night operations crew that keeps the matching engine, wallets and APIs running while the rest of Europe sleeps.\n\nWhat you'll do\n- Watch and respond to production alerts across Kubernetes, Kafka and Postgres\n- Lead incident response overnight and hand over to the day team\n- Automate runbooks in Go and Python\n- Improve monitoring and failover\n\nWhat you bring\n- 5+ years in SRE, platform or backend engineering\n- Production Kubernetes, Kafka and Postgres\n- Go or Python\n\nWorking hours\nFixed night shifts, 21:00 to 07:00, four nights a week on a rotating pattern that includes weekends. Shift allowance on top of base.\n\nOn-site in our Berlin operations centre. English is our working language. We sponsor EU Blue Card visas.\n\nOstwind is an equal opportunity employer.",
+    "tags": [
+      "blocker:shift"
+    ]
+  },
+  {
+    "id": "v4b-30",
+    "title": "Senior Backend Engineer (Java, Kafka)",
+    "company": "Fahrbar Mobility",
+    "industries": [
+      "mobility",
+      "marketplace"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 82000,
+      "max": 98000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-21",
+    "description": "Fahrbar Mobility lets 3 million people book trains, buses and car-sharing in one app across Germany.\n\nYour team\nBooking Core: eight engineers who own reservations, payments and the event pipeline that feeds every other team. Java 21 and Spring Boot, a few Go services, Kafka everywhere, Postgres underneath.\n\nWhat you'll do\n- Design and build event-driven booking services in Java and Go\n- Keep our Kafka topics, schemas and consumers healthy\n- Model and tune Postgres for high write volumes\n- Mentor mid-level engineers and review designs\n- Share a daytime-first on-call rotation, about one week in six\n\nWhat you bring\n- 5+ years of backend development in Java (Go is a plus)\n- Experience designing distributed systems with Kafka or similar\n- Strong Postgres or another relational database\n- Fluent English. German is not required: our engineering team works in English.\n\nHybrid in Berlin Mitte, two days a week, or remote within Germany. We sponsor EU Blue Card visas and pay for relocation help within Germany.\n\nFahrbar is an equal opportunity employer.",
+    "tags": []
+  },
+  {
+    "id": "v4b-31",
+    "title": "Senior Software Engineer (Backend, Go)",
+    "company": "Grachtwise",
+    "industries": [
+      "fintech",
+      "saas"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 88000,
+      "max": 106000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Grachtwise does bookkeeping and tax filing for 90,000 freelancers in the Netherlands and Belgium.\n\nWhat you'll do\n- Build Go services for bank feeds, invoicing and tax filing\n- Run them on Kubernetes (GKE) with Terraform\n- Design data models in Postgres and event flows on Pub/Sub\n- Improve observability with OpenTelemetry\n\nWhat you bring\n- 5+ years of backend engineering, 2+ in Go\n- Kubernetes and a major cloud provider\n- Postgres experience\n- Distributed systems fundamentals\n\nHybrid in Amsterdam Zuid, three days a week. Please note we are unable to offer visa sponsorship; you must already have the right to work in the Netherlands.\n\nGrachtwise is an equal opportunity employer.",
+    "tags": []
+  },
+  {
+    "id": "v4b-32",
+    "title": "Customer Success Manager, Mid-Market",
+    "company": "Rosterly",
+    "industries": [
+      "hrtech",
+      "saas"
+    ],
+    "location": "Amsterdam, Netherlands",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 58000,
+      "max": 70000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "description": "Rosterly is workforce scheduling software for 3,500 hospitality and retail businesses in Europe.\n\nThe role\nYou'll own a book of around 55 mid-market customers in the Benelux and DACH after onboarding, with full responsibility for retention and growth.\n\nWhat you'll do\n- Lead onboarding handover and adoption plans\n- Run QBRs and health checks in Gainsight\n- Own renewals and close expansion (upsells go through you, with sales help on big ones)\n- Bring customer feedback to Product\n\nWhat you bring\n- 4+ years in customer success at a B2B SaaS company\n- A track record on gross and net retention\n- Fluent English; Dutch or German is a plus\n- HR, payroll or scheduling software experience is a plus\n\nHybrid in Amsterdam, or remote from the Netherlands. Occasional customer visits.\n\nRosterly is an equal opportunity employer.",
+    "tags": []
+  },
+  {
+    "id": "v4b-33",
+    "title": "Lead Product Manager, Card Issuing",
+    "company": "Thamesgate Money",
+    "industries": [
+      "fintech",
+      "banking"
+    ],
+    "location": "London, United Kingdom",
+    "workplace": "hybrid",
+    "postedAt": "2026-11-18",
+    "description": "Thamesgate Money is a UK business current account with 250,000 small business customers.\n\nThe role\nYou'll lead product for our card platform: issuing, card controls, disputes and chargebacks, and the move to a new issuer processor. You'll guide two PMs and work with Compliance, Risk and our scheme partners.\n\nWhat you'll do\n- Own the card roadmap and the processor migration\n- Coach two product managers\n- Shape dispute and fraud flows with Risk and Ops\n- Work with Visa and Mastercard on new scheme features\n\nWhat you bring\n- 7+ years in product, with deep card issuing or payments experience\n- Experience leading other PMs or a group of squads\n- Comfort with APIs and regulated environments\n\nHybrid in London Bridge, two days a week. Competitive salary and equity.\n\nThamesgate is an equal opportunity employer.",
+    "tags": []
+  },
+  {
+    "id": "v4b-34",
+    "title": "BI Analyst",
+    "company": "Spreegold Commerce",
+    "industries": [
+      "ecommerce"
+    ],
+    "location": "Berlin, Germany",
+    "workplace": "hybrid",
+    "salary": {
+      "min": 55000,
+      "max": 66000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-19",
+    "description": "Spreegold Commerce sells home and kitchen goods through its own shops and marketplaces in DACH.\n\nThe role\nYou'll be one of three analysts in our Data team, building the dashboards and reports the business runs on and answering ad-hoc questions from Category, Marketing and Operations.\n\nWhat you'll do\n- Build and maintain dashboards in Looker and Metabase\n- Write SQL on our BigQuery warehouse and dbt models\n- Run weekly KPI reporting for leadership\n- Help teams size opportunities and read A/B tests\n\nWhat you bring\n- 2+ years in BI or data analysis\n- Strong SQL; dbt is a plus\n- Experience with a BI tool (Looker, Tableau, Power BI or Metabase)\n- English required; German at B1 or above helps with stakeholders, fluency is not needed\n\nHybrid in Berlin Kreuzberg, two days a week. Salary not negotiable above the band.\n\nSpreegold is an equal opportunity employer.",
+    "tags": []
+  },
+  {
+    "id": "v4b-35",
+    "title": "Senior Product Designer",
+    "company": "Fjordlight Analytics",
+    "industries": [
+      "saas",
+      "analytics"
+    ],
+    "location": "Remote (Europe)",
+    "workplace": "remote",
+    "salary": {
+      "min": 62000,
+      "max": 76000,
+      "currency": "EUR",
+      "period": "year"
+    },
+    "postedAt": "2026-11-20",
+    "description": "Fjordlight Analytics builds reporting software for energy and utility companies across Europe.\n\nThe role\nYou'll be the designer in our Dashboards squad, owning the experience from research to shipped UI, and contribute to our design system.\n\nWhat you'll do\n- Design data-heavy dashboards and configuration flows in Figma\n- Run interviews and usability tests with customers\n- Extend and document our design system components\n- Work daily with a PM and five engineers\n\nWhat you bring\n- 5+ years of product design, mostly on B2B or SaaS products\n- A portfolio showing complex, data-dense interfaces\n- Hands-on user research\n- Experience with accessibility standards\n\nFully remote within Europe, with a team week in Oslo twice a year.\n\nFjordlight is an equal opportunity employer.",
+    "tags": []
+  }
+]
