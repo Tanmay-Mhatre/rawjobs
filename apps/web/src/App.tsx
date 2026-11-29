@@ -548,7 +548,7 @@ export function App() {
                       onRestore={user.restore}
                       weeklyPlan={prefs.prefs.weeklyPlan}
                       onWeeklyPlan={prefs.setWeeklyPlan}
-                      onAdd={(j, status) => user.update({ id: `manual:${Date.now().toString(36)}`, ...j, location: "", score: 0 }, { status })}
+                      onAdd={({ id, ...j }, status) => user.update({ id: id ?? `manual:${Date.now().toString(36)}`, location: "", score: 0, ...j }, { status })}
                       onSetup={notSetUp ? toSetup : undefined}
                       goRadar={() => go({ tab: "radar" })}
                     />

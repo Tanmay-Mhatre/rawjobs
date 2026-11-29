@@ -1,4 +1,6 @@
 // Type imports only: nothing here runs, so the dashboard can import this file.
+import type { CaptureResult } from "./capture";
+export type { CaptureResult };
 import type { DirectoryStatus } from "./directory";
 import type { CompanyRef } from "./directory-boards";
 import type { BrowseAnswer } from "./directory-search";
@@ -361,6 +363,7 @@ export type ApiRoutes = {
   "POST /api/directory/moves": { queued: true } | { queued: false; reason: string };
   "POST /api/companies/suggest": CompanySuggestions;
   "GET /api/companies/suggest/size": { companies: number | null };
+  "POST /api/capture": CaptureResult;
   "POST /api/check": Extract<RunEvent, { type: "done" | "error" }>;
   "GET /api/scan/plan": ScanPlan;
   "GET /api/alerts/telegram": TelegramStatus;

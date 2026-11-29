@@ -4,6 +4,8 @@ import { ArrowRight, ExternalLink, Eye, EyeOff, X } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
 import type { Job } from "../lib/data";
 import { cleanLocation, companyName, formatSalary, postedOrSeen, timeAgo } from "../lib/format";
+import type { CaptureResult } from "@rawjobs/core/protocol";
+import { captureLink } from "../lib/automation";
 import { type Entry, type EntryPatch, type Interview, OFFER_FIELDS, type Offer, PIPELINE, STATUS_LABEL, type Status, today } from "../lib/userState";
 import { DateField } from "./DateField";
 import { Dialog } from "./Dialog";
@@ -307,21 +309,57 @@ export function TrackedJobDialog({
   );
 }
 
-/** Track a job RawJobs didn't find (a referral, a recruiter's message): title, company, link. */
-export function AddJobDialog({ open, onClose, onAdd }: { open: boolean; onClose: () => void; onAdd: (job: { title: string; company: string; url: string }, status: Status) => void }) {
+/** What "Track a job" adds: typed in, or read from its link (then with the job's own id, place and score). */
+export type AddedJob = { title: string; company: string; url: string; id?: string; location?: string; score?: number };
+
+type LinkState = { kind: "idle" } | { kind: "busy" } | { kind: "done"; result: CaptureResult };
+
+/** What a link lookup says under the field when it didn't find the job. */
+function linkNote(r: CaptureResult): string | null {
+  if (r.kind === "linkedin") return "LinkedIn links can't be read. Add the title and company below.";
+  if (r.kind === "unknown") return "RawJobs doesn't read this site yet. Fill in the details below.";
+  if (r.kind === "not-listed") return `${r.company}'s board doesn't list this job now: it may have closed. You can still track it below.`;
+  if (r.kind === "error") return "Couldn't read that link just now. Fill in the details below, or try again.";
+  return null;
+}
+
+/**
+ * Track a job RawJobs didn't find (a referral, a recruiter's message). Paste its link first: a job on a
+ * board RawJobs reads is filled in and scored; anything else is typed in by hand, as before.
+ */
+export function AddJobDialog({ open, onClose, onAdd }: { open: boolean; onClose: () => void; onAdd: (job: AddedJob, status: Status) => void }) {
   const [status, setStatus] = useState<Status>("applied");
+  const [link, setLink] = useState("");
+  const [title, setTitle] = useState("");
+  const [company, setCompany] = useState("");
+  const [lookup, setLookup] = useState<LinkState>({ kind: "idle" });
+  const found = lookup.kind === "done" && lookup.result.kind === "found" ? lookup.result.job : null;
+  const look = async (value: string) => {
+    const url = value.trim();
+    if (!/^https?:\/\/\S+$/i.test(url)) return;
+    setLookup({ kind: "busy" });
+    const r = await captureLink(url);
+    const result: CaptureResult = "kind" in r ? r : { kind: "error", message: (r as { error?: string }).error ?? "" };
+    setLookup({ kind: "done", result });
+    if (result.kind === "found") {
+      setTitle(result.job.title);
+      setCompany(result.job.company);
+    }
+  };
   const submit = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-    const f = new FormData(ev.currentTarget);
-    const title = String(f.get("title") ?? "").trim();
-    const company = String(f.get("company") ?? "").trim();
-    const url = String(f.get("url") ?? "").trim();
-    if (!title || !company) return;
-    onAdd({ title, company, url: /^https?:\/\//.test(url) ? url : "" }, status);
+    const t = title.trim();
+    const c = company.trim();
+    if (!t || !c) return;
+    const url = link.trim();
+    // A job read from its link keeps its own id, so it's the same job the Radar shows.
+    if (found) onAdd({ id: found.id, title: t, company: c, url: found.url, location: found.location, score: found.score }, status);
+    else onAdd({ title: t, company: c, url: /^https?:\/\//.test(url) ? url : "" }, status);
     onClose();
   };
+  const note = lookup.kind === "done" ? linkNote(lookup.result) : null;
   return (
-    <Dialog open={open} onClose={onClose} labelledBy="add-job-title" initialFocus="[name=title]">
+    <Dialog open={open} onClose={onClose} labelledBy="add-job-title" initialFocus="[name=url]">
       <Card className="p-5 shadow-l3 sm:p-6">
         <form onSubmit={submit} className="grid gap-3">
           <div className="flex items-start gap-3">
@@ -333,17 +371,56 @@ export function AddJobDialog({ open, onClose, onAdd }: { open: boolean; onClose:
             </IconButton>
           </div>
           <p className="-mt-2 type-small text-muted">For a job RawJobs didn't find: a referral, a recruiter's message, a site it doesn't check.</p>
+          <div className="grid gap-1">
+            <label htmlFor="add-job-url" className="type-label">
+              Job link
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="add-job-url"
+                name="url"
+                type="url"
+                inputMode="url"
+                placeholder="https://jobs.lever.co/acme/…"
+                aria-describedby="add-job-url-hint"
+                value={link}
+                onChange={(e) => {
+                  setLink(e.target.value);
+                  setLookup({ kind: "idle" });
+                }}
+                onPaste={(e) => void look(e.clipboardData.getData("text"))}
+                className={`${input} h-9 min-w-0 flex-1`}
+              />
+              <Button type="button" onClick={() => void look(link)} disabled={lookup.kind === "busy" || !link.trim()}>
+                {lookup.kind === "busy" ? "Looking it up…" : "Look it up"}
+              </Button>
+            </div>
+            <p id="add-job-url-hint" className="type-meta text-muted">
+              Paste it from the company's careers page, Greenhouse, Lever, Ashby, Workday and more. Optional.
+            </p>
+            <div aria-live="polite">
+              {found && (
+                <div className="mt-1 flex items-center gap-3 rounded-md border border-line p-3">
+                  <ScoreBadge score={found.score} />
+                  <div className="min-w-0 type-small">
+                    <p className="font-semibold">
+                      Found: {found.title} · {companyName(found.company)}
+                    </p>
+                    <p className="text-muted">{[cleanLocation(found.location), "read from its careers page"].filter(Boolean).join(" · ")}</p>
+                    {found.gate && <p className="text-muted">Outside your profile: {found.gate === "location" ? "not in your places" : "not one of your titles"}, so it isn't scored.</p>}
+                  </div>
+                </div>
+              )}
+              {note && <p className="mt-1 type-small text-warning-text">{note}</p>}
+            </div>
+          </div>
           <label className="grid gap-1 type-label">
             Job title
-            <input name="title" required className={`${input} h-9`} />
+            <input name="title" required value={title} onChange={(e) => setTitle(e.target.value)} className={`${input} h-9`} />
           </label>
           <label className="grid gap-1 type-label">
             Company
-            <input name="company" required className={`${input} h-9`} />
-          </label>
-          <label className="grid gap-1 type-label">
-            Link to the posting (optional)
-            <input name="url" type="url" placeholder="https://" className={`${input} h-9`} />
+            <input name="company" required value={company} onChange={(e) => setCompany(e.target.value)} className={`${input} h-9`} />
           </label>
           <label htmlFor="add-job-stage" className="flex items-center gap-3 type-label">
             Stage

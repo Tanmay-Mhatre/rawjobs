@@ -35,7 +35,7 @@ import { PipelineInsights } from "./PipelineInsights";
 import { Button, buttonClass, Chip, ChipGroup, Kbd, Menu } from "./primitives";
 import { useHourlyNow } from "./radar/hooks";
 import { toast } from "./Toast";
-import { AddJobDialog, CompareOffers, nextInterview, TrackedJobDialog } from "./TrackedJob";
+import { type AddedJob, AddJobDialog, CompareOffers, nextInterview, TrackedJobDialog } from "./TrackedJob";
 import { Card, cx, IconButton } from "./ui";
 
 type Props = {
@@ -52,7 +52,7 @@ type Props = {
   /** Write one job's entry back exactly as it was (Undo), or null to delete it for good. */
   onRestore: (id: string, entry: Entry | null) => void;
   /** Track a job RawJobs didn't find. */
-  onAdd: (job: { title: string; company: string; url: string }, status: Status) => void;
+  onAdd: (job: AddedJob, status: Status) => void;
   weeklyPlan?: WeeklyPlan;
   onWeeklyPlan: (plan: WeeklyPlan) => void;
   /** Radar not set up yet: the empty state points to setup instead of the Radar. */

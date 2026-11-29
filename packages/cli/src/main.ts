@@ -2,6 +2,7 @@ import { ConfigError } from "@rawjobs/core";
 import { cmdCompanies } from "./commands/companies";
 import { cmdRun } from "./commands/run";
 import { cmdAlerts } from "./commands/alerts";
+import { cmdCapture } from "./commands/capture";
 import { cmdSchedule } from "./commands/schedule";
 import { cmdToday } from "./commands/today";
 import { cmdDirectory } from "./commands/directory";
@@ -19,6 +20,7 @@ Usage:
   rawjobs shortcuts [--desktop]   Make or repair the RawJobs shortcut (--desktop: also on the Desktop)
   rawjobs scan [options]      Sync the directory, fetch your companies (and more, by scope) live, score them
   rawjobs schedule <status|install|remove>   Scan on a schedule on this computer (--time 08:00 [--time 20:00] [--scope mine|yours|all], default mine)
+  rawjobs capture [--data <dir>]   Read a job link ({ "url": … } on stdin) and score it, as JSON; saves nothing
   rawjobs alerts telegram <status|token|connect|test|on|off|forget>   Telegram alerts
   rawjobs today [--notify] [--test]   What's due in your Pipeline today (--notify: send it to Telegram, once a day)
   rawjobs today <status|install|remove> [--time 09:00]   Send it every morning at a time you pick
@@ -69,6 +71,8 @@ export async function main(argv: string[]): Promise<number> {
       return cmdRun(rest);
     case "detect":
       return cmdDetect(rest);
+    case "capture":
+      return cmdCapture(rest);
     case "doctor":
       return cmdDoctor(rest);
     case "validate":

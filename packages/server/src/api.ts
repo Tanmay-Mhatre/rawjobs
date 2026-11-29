@@ -84,7 +84,7 @@ const COLLECT_MAX = 3;
 /** Requests that may change what the kept read-only answers show (any but GET). */
 const WRITES = /^\/api\/(setup|directory|alerts|schedule|daily-summary|run|check)(\/|$)/;
 /** POSTs that only read (Browse all's search sends its filters as a body): they keep the kept answers. */
-const READ_POSTS = new Set(["/api/directory/search", "/api/directory/names", "/api/directory/warm"]);
+const READ_POSTS = new Set(["/api/directory/search", "/api/directory/names", "/api/directory/warm", "/api/capture"]);
 /** A page served from this computer (any port): may read /api/health from another port. */
 const LOCAL_ORIGIN = /^http:\/\/(127\.0\.0\.1|localhost|\[::1\]):\d{1,5}$/;
 
@@ -159,6 +159,7 @@ function readHead(path: string, bytes: number): string {
  *   GET/POST/DELETE /api/daily-summary   "Today in your Pipeline" on Telegram each morning: status (with the last
  *                             day it ran), install ({ time }), remove
  *   POST /api/daily-summary/test   send the daily summary now as a test
+ *   POST /api/capture         read a pasted job link ({ url }): from your jobs, else its board once; scored, nothing saved
  *   POST /api/check           check directory companies now ({ keys: ["ats:slug"] }); answers with the done event
  * A scan belongs to the server, not to the tab that started it: closing or reloading the tab
  * never stops it, and GET /api/run picks it up again.
@@ -750,6 +751,7 @@ Stopped after ${Math.round(timeoutMs / 1000)} s without finishing.`.trim(),
 `);
       return;
     }
+    if (url === "/api/capture" && req.method === "POST") return await respondJson(res, "POST /api/capture", ["capture", "--data", dataDir], await readBody(req));
     if (url === "/api/check" && req.method === "POST") {
       // "Check now" on a directory job: fetch just that company, answer with the final event.
       const keys = ((JSON.parse((await readBody(req)) || "{}") as { keys?: unknown }).keys ?? []) as unknown[];

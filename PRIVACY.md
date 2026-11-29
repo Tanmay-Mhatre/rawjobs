@@ -63,6 +63,9 @@ Workday and others). These requests come from your computer, so those sites see 
 like any website you visit. The app identifies itself with a RawJobs User-Agent. It never sends
 your profile or resume to them, and never touches apply forms.
 
+When you paste a job link into Track a job, RawJobs reads that job's board the same way, once,
+and only for hiring systems it already reads (never the pasted address itself, and never LinkedIn).
+
 ### Public job boards you add
 If you add Hacker News "Who is hiring", Remotive, Arbeitnow, Remote OK, Himalayas, Jobicy, We Work Remotely or Remote First Jobs, the app reads their free
 public APIs from your computer (Hacker News through Algolia's HN API), at most a few times a day.

@@ -17,6 +17,8 @@ async function call<R extends ApiRoute>(route: R, init: ApiInit = {}): Promise<E
   return body;
 }
 
+/** Read a pasted job link: found and scored, or why not. */
+export const captureLink = (url: string) => call("POST /api/capture", { body: JSON.stringify({ url }) });
 export const telegramStatus = () => call("GET /api/alerts/telegram");
 export const telegramAction = (action: TelegramAction, body?: unknown) => call("POST /api/alerts/telegram/:action", { path: `/api/alerts/telegram/${action}`, body: JSON.stringify(body ?? {}) });
 
