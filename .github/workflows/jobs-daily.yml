@@ -244,6 +244,16 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=12288
         run: pnpm exec tsx scripts/catalog/activity.ts --out scripts/catalog/out/jobs
 
+      - name: Count jobs by role and country
+        # Open jobs per role family and country for the website's picker (scripts/catalog/role-counts.ts),
+        # listed in the third format's manifest as `counts`; apps ignore it. Optional: if it fails or runs
+        # out of time, the manifest has no counts entry this run and the site keeps the numbers it has.
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          NODE_OPTIONS: --max-old-space-size=12288
+        run: pnpm exec tsx scripts/catalog/role-counts.ts --out scripts/catalog/out/jobs
+
       - name: Report per group and system
         working-directory: scripts/catalog/out/jobs
         run: |
@@ -389,7 +399,7 @@ jobs:
           # First format: one shard per original hiring system. Second and third: this run's full copy and change file.
           shards=$(jq -r '.shards[].file' jobs-manifest.json)
           new=$(ls jobs-v2-snapshot-*.json.br jobs-v2-diff-*.json.br jobs-v3-snapshot-*.txt.br jobs-v3-diff-*.json.br 2> /dev/null || true)
-          new="$new $(jq -r '.activity.file // empty' jobs-v3-manifest.json)"
+          new="$new $(jq -r '.activity.file // empty, .counts.file // empty' jobs-v3-manifest.json)"
           . "$GITHUB_WORKSPACE/scripts/catalog/release-io.sh"
           # Shards and change files have new names each run, so a plain upload (retried) is enough.
           retry gh release upload jobs $shards $new -R "$DATA_REPO" --clobber
@@ -399,7 +409,7 @@ jobs:
           # Drop files no manifest points to any more (change files: the last 56 runs), except the previous
           # run's full copies and shards: an app may be part-way through downloading them.
           keep=$(printf '%s\n' $shards jobs-manifest.json jobs-manifest.json.sig jobs-v2-manifest.json jobs-v2-manifest.json.sig jobs-v3-manifest.json jobs-v3-manifest.json.sig \
-            $(jq -r '.snapshot.file, .diffs[].file, (.activity.file // empty)' jobs-v2-manifest.json jobs-v3-manifest.json) \
+            $(jq -r '.snapshot.file, .diffs[].file, (.activity.file // empty), (.counts.file // empty)' jobs-v2-manifest.json jobs-v3-manifest.json) \
             $(jq -r '.v1.previous[]?, .v2.previousSnapshot // empty, .v3.previousSnapshot // empty' stats.json))
           for a in $(gh release view jobs -R "$DATA_REPO" --json assets -q '.assets[].name'); do
             grep -qx "$a" <<< "$keep" || gh release delete-asset jobs "$a" -R "$DATA_REPO" -y

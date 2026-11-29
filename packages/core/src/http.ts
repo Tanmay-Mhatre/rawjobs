@@ -332,8 +332,24 @@ export class HttpClient {
     return parseJson<T>(text, url, res.headers.get("content-type"));
   }
 
-  async getText(url: string): Promise<string> {
-    return (await this.requestBody(url, {})).body;
+  /**
+   * conditional: send the cached ETag and take a 304 as the saved body, as getJson does. Only for feeds
+   * whose ETag changes with their jobs (Personio's XML); other text (careers pages) is asked plainly.
+   */
+  async getText(url: string, { conditional = false }: { conditional?: boolean } = {}): Promise<string> {
+    const cached = conditional ? this.opts.cache?.get(url) : undefined;
+    const { res, body } = await this.requestBody(url, cached ? { headers: { "if-none-match": cached.etag } } : {});
+    if (res.status === 304 && cached) {
+      this.stats.notModified++;
+      const saved = cached.body ?? (await this.opts.cache?.load?.(url));
+      if (saved !== undefined) return saved;
+      // The saved body is gone (load() forgets the URL): ask again without the ETag.
+      if (this.opts.cache?.load) return this.getText(url, { conditional });
+      throw new NotModifiedError(url);
+    }
+    const etag = conditional ? res.headers.get("etag") : null;
+    if (etag && this.opts.cache) this.opts.cache.set(url, etag, body);
+    return body;
   }
 
   /**

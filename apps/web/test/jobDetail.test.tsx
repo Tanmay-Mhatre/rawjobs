@@ -166,7 +166,7 @@ describe("JobDetail", () => {
     const meta = container.querySelectorAll(".rj-drawer__meta");
     expect(meta).toHaveLength(1);
     expect(meta[0]!.textContent).toContain("Hybrid");
-    expect(meta[0]!.textContent).toMatch(/listed on Greenhouse, checked/);
+    expect(meta[0]!.textContent).toMatch(/on .+'s own careers site \(Greenhouse\), checked/);
   });
 });
 

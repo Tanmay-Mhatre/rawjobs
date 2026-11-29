@@ -43,6 +43,7 @@ export function filesOf(m) {
   if (m.snapshot) add(undefined, m.snapshot);
   if (Array.isArray(m.diffs)) for (const f of m.diffs) add(undefined, f);
   if (m.activity) add(undefined, m.activity);
+  if (m.counts) add(undefined, m.counts);
   return out;
 }
 
