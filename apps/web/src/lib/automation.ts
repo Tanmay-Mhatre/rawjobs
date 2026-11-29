@@ -18,6 +18,7 @@ async function call<R extends ApiRoute>(route: R, init: ApiInit = {}): Promise<E
 }
 
 export const telegramStatus = () => call("GET /api/alerts/telegram");
+export const testDesktopAlert = () => call("POST /api/alerts/desktop/test", { body: "{}" });
 export const telegramAction = (action: TelegramAction, body?: unknown) => call("POST /api/alerts/telegram/:action", { path: `/api/alerts/telegram/${action}`, body: JSON.stringify(body ?? {}) });
 
 export const scheduleStatus = () => call("GET /api/schedule");

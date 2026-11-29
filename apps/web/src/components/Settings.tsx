@@ -19,6 +19,7 @@ import { ScanPrefsPicker, scanHints, useScanPlan } from "./ScanButton";
 import { DailySummary } from "./DailySummary";
 import { ScheduledScans } from "./ScheduledScans";
 import { TelegramAlerts } from "./TelegramAlerts";
+import { DesktopTest } from "./DesktopTest";
 import { Button } from "./primitives";
 import { Card, cx, IconButton, Segmented, Toggle } from "./ui";
 import { useUpdateStatus } from "../lib/update";
@@ -115,7 +116,7 @@ export function Settings({
   const instant = canRunLocally && setupSaved;
   const same = (a: Draft, b: Draft) => JSON.stringify(draftToConfig(a)) === JSON.stringify(draftToConfig(b));
   /** The draft without the edits that save on their own. */
-  const waiting = { ...draft, directory: saved.directory, scans: saved.scans, alerts: { ...draft.alerts, only_new: saved.alerts.only_new } };
+  const waiting = { ...draft, directory: saved.directory, scans: saved.scans, alerts: { ...draft.alerts, only_new: saved.alerts.only_new, desktop: saved.alerts.desktop } };
   const dirty = anyDirty && (!instant || !same(waiting, saved));
   /** The page holding the unsaved edits: Matching when only the threshold changed. */
   const dirtyPage: SettingsPageId = same({ ...waiting, minScore: saved.minScore }, saved) ? "matching" : "profile";
@@ -452,6 +453,17 @@ export function Settings({
           "notifications",
           shown.alerts && (
             <>
+              <Section id="desktop" title="On this computer" hint="A notification when a scheduled scan finds new jobs or doesn't finish. Counts only; nothing is sent anywhere. Saved right away.">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <Toggle checked={draft.alerts.desktop} onChange={(v) => void saveSwitch("desktop", v)}>
+                      Show notifications on this computer
+                    </Toggle>
+                    <SaveNote state={switchSave.desktop} />
+                  </div>
+                  <DesktopTest />
+                </div>
+              </Section>
               <Section id="alerts" title="Telegram alerts" hint="Get new jobs from scheduled scans on your phone. Saved right away.">
                 <TelegramAlerts
                   onChanged={async () => {
@@ -622,11 +634,11 @@ export function Settings({
 
 type FieldSave = { kind: "idle" | "saving" | "saved" } | { kind: "error"; retry: () => void };
 /** The switches outside Profile and Matching that are kept in the config file. */
-type InstantSwitch = "auto_update" | "share_additions" | "only_new" | "background" | "industry_boost";
+type InstantSwitch = "auto_update" | "share_additions" | "only_new" | "desktop" | "background" | "industry_boost";
 
 /** The part of the setup one switch changes, on top of `base`. */
 function switchPatch(base: Draft, key: InstantSwitch, on: boolean): Partial<Draft> {
-  if (key === "only_new") return { alerts: { ...base.alerts, only_new: on } };
+  if (key === "only_new" || key === "desktop") return { alerts: { ...base.alerts, [key]: on } };
   if (key === "background" || key === "industry_boost") return { scans: { ...base.scans, [key]: on } };
   return { directory: { ...base.directory, [key]: on } };
 }

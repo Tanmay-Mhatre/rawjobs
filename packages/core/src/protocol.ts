@@ -242,6 +242,8 @@ export type NetworkError = { ok: false; errors: { code: string }[] };
 export type TelegramStatus = { ok: boolean; token: string | null; bot: string | null; connected: boolean; enabled: boolean; fromEnv: boolean; error?: string };
 export type TelegramAction = "token" | "connect" | "test" | "on" | "off" | "forget";
 export type TelegramActionResult = { ok: boolean; error?: string; bot?: string; name?: string };
+/** A test notification on this computer (desktop-notify.ts); "unsupported" as the error: it has no way to show one. */
+export type DesktopAlertResult = { ok: boolean; error?: string };
 
 export type ScheduledRun = {
   startedAt: string;
@@ -365,6 +367,7 @@ export type ApiRoutes = {
   "GET /api/scan/plan": ScanPlan;
   "GET /api/alerts/telegram": TelegramStatus;
   "POST /api/alerts/telegram/:action": TelegramActionResult;
+  "POST /api/alerts/desktop/test": DesktopAlertResult;
   "POST /api/doctor": DoctorReport & { ok: true; zip?: string };
   "GET /api/schedule": ScheduleStatus;
   "POST /api/schedule": ScheduleStatus;
