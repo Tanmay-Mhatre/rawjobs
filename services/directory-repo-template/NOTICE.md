@@ -51,7 +51,7 @@ If you run a company and don't want it listed, or you see something here that sh
    (or an issue in this repo). Give the company name and its careers page or domain. Don't include
    personal data.
 2. We reply within **7 days**. Once confirmed, the company goes into `denylist.json`.
-3. The next release (contributions run every 3 hours, full rebuild every Monday) leaves it out of
+3. The next release (contributions run every 6 hours, full rebuild every Monday) leaves it out of
    the directory and the index, and user contributions can't add it back.
 
 Older releases stay downloadable on GitHub; we don't rewrite history. If something in an older

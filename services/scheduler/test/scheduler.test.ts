@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JS module (runs in CI without an install), no type declarations
 import { LEAD_MS, cronsOf, cronMatches as guardCronMatches, slotStart } from "../../../scripts/catalog/slot-covered.mjs";
-import { cronMatches, dispatch, dueEntries, SCHEDULE, tick } from "../src/index";
+import { cronMatches, dispatch, dueEntries, INBOX_WORKFLOW, inboxTick, SCHEDULE, tick } from "../src/index";
 
 const env = { GITHUB_TOKEN: "t", REPO: "o/r", REF: "main" };
 const t = (iso: string) => Date.parse(iso);
@@ -55,9 +55,8 @@ describe("the schedule", () => {
     for (let ms = t("2026-11-02T00:00:00Z"); ms < t("2026-11-16T00:00:00Z"); ms += 5 * 60000) for (const e of dueEntries(SCHEDULE, ms)) fired[e.workflow] = (fired[e.workflow] ?? 0) + 1;
     expect(fired).toEqual({
       "jobs-daily.yml": 14 * 4,
-      "directory-contributions.yml": 14 * 8,
+      "directory-contributions.yml": 14 * 4,
       "data-health.yml": 14 * 2,
-      "connector-health.yml": 14,
       "directory-commoncrawl.yml": 14,
       "concepts-weekly.yml": 2,
     });
@@ -65,7 +64,7 @@ describe("the schedule", () => {
 
   it("picks the entries due in the 5 minutes ending at the tick", () => {
     expect(dueEntries(SCHEDULE, t("2026-11-05T18:15:00Z")).map((e) => e.workflow)).toEqual(["jobs-daily.yml"]);
-    expect(dueEntries(SCHEDULE, t("2026-11-05T18:10:00Z")).map((e) => e.workflow)).toEqual(["directory-contributions.yml"]);
+    expect(dueEntries(SCHEDULE, t("2026-11-05T19:10:00Z")).map((e) => e.workflow)).toEqual(["directory-contributions.yml"]);
     expect(dueEntries(SCHEDULE, t("2026-11-05T18:20:00Z"))).toEqual([]);
     // Cloudflare's scheduledTime can carry seconds; still the same window.
     expect(dueEntries(SCHEDULE, t("2026-11-05T13:30:02Z")).map((e) => e.workflow)).toEqual(["directory-commoncrawl.yml"]);
@@ -151,7 +150,7 @@ describe("dispatching", () => {
           fakeFetch(calls, (url) => (url.includes("/a.yml/") ? 422 : 204)),
           schedule,
         ),
-      ).rejects.toThrow(/1 of 3 dispatches failed/);
+      ).rejects.toThrow(/1 of 4 dispatches and checks failed/);
     } finally {
       console.error = original;
     }
@@ -163,5 +162,79 @@ describe("dispatching", () => {
   it("returns what it started", async () => {
     expect(await tick(env, t("2026-11-05T18:15:00Z"), fakeFetch([]))).toEqual(["jobs-daily.yml"]);
     expect(await tick(env, t("2026-11-05T18:20:00Z"), fakeFetch([]))).toEqual([]);
+  });
+});
+
+describe("the inbox", () => {
+  const inboxEnv = { ...env, INBOX_URL: "https://inbox.test/", WAITING_TOKEN: "w" };
+  /** Answers /v1/waiting with `latest`, the runs list with one run created at `lastRun`, dispatches with 204. */
+  const inboxFetch = (calls: Call[], latest: string | null, lastRun: string | null, waitingStatus = 200) =>
+    (async (url: string, init: RequestInit = {}) => {
+      calls.push({ url, init });
+      if (url.endsWith("/v1/waiting")) return new Response(JSON.stringify({ latest }), { status: waitingStatus });
+      if (url.includes("/runs?")) return new Response(JSON.stringify({ workflow_runs: lastRun ? [{ created_at: lastRun }] : [] }), { status: 200 });
+      return new Response(null, { status: 204 });
+    }) as unknown as typeof fetch;
+  const dispatched = (calls: Call[]) => calls.filter((c) => c.url.endsWith("/dispatches"));
+
+  it("starts the contributions workflow, tagged inbox, when something arrived after its last run started", async () => {
+    const calls: Call[] = [];
+    expect(await inboxTick(inboxEnv, t("2026-12-05T10:15:00Z"), inboxFetch(calls, "2026-12-05T10:03:00Z", "2026-12-05T02:07:00Z"))).toBe(true);
+    expect(calls[0]!.url).toBe("https://inbox.test/v1/waiting");
+    expect((calls[0]!.init.headers as Record<string, string>).authorization).toBe("Bearer w");
+    expect(calls[1]!.url).toBe(`https://api.github.com/repos/o/r/actions/workflows/${INBOX_WORKFLOW}/runs?branch=main&per_page=1`);
+    expect(dispatched(calls)).toHaveLength(1);
+    expect(JSON.parse(String(dispatched(calls)[0]!.init.body))).toEqual({ ref: "main", inputs: { source: "inbox" } });
+  });
+
+  it("starts one with no run yet", async () => {
+    const calls: Call[] = [];
+    expect(await inboxTick(inboxEnv, t("2026-12-05T10:15:00Z"), inboxFetch(calls, "2026-12-05T10:03:00Z", null))).toBe(true);
+  });
+
+  it("starts nothing when a run started after it arrived (queued, running or done), or nothing waits", async () => {
+    for (const [latest, lastRun] of [
+      ["2026-12-05T10:03:00Z", "2026-12-05T10:03:30Z"],
+      // Something the last run couldn't take stays waiting with its old time: no run after run for it.
+      ["2026-12-01T08:00:00Z", "2026-12-05T02:07:00Z"],
+      [null, "2026-12-05T02:07:00Z"],
+    ] as const) {
+      const calls: Call[] = [];
+      expect(await inboxTick(inboxEnv, t("2026-12-05T10:15:00Z"), inboxFetch(calls, latest, lastRun))).toBe(false);
+      expect(dispatched(calls)).toHaveLength(0);
+    }
+  });
+
+  it("asks only every 15 minutes, and only when set up", async () => {
+    for (const at of ["2026-12-05T10:05:00Z", "2026-12-05T10:10:00Z", "2026-12-05T10:20:00Z"]) {
+      const calls: Call[] = [];
+      expect(await inboxTick(inboxEnv, t(at), inboxFetch(calls, "2026-12-05T10:03:00Z", null))).toBe(false);
+      expect(calls).toHaveLength(0);
+    }
+    // Cloudflare's scheduledTime can carry seconds.
+    expect(await inboxTick(inboxEnv, t("2026-12-05T10:30:02Z"), inboxFetch([], "2026-12-05T10:03:00Z", null))).toBe(true);
+    const calls: Call[] = [];
+    expect(await inboxTick(env, t("2026-12-05T10:15:00Z"), inboxFetch(calls, "2026-12-05T10:03:00Z", null))).toBe(false);
+    expect(calls).toHaveLength(0);
+  });
+
+  it("fails loudly when the inbox refuses, without stopping the schedule", async () => {
+    await expect(inboxTick(inboxEnv, t("2026-12-05T10:15:00Z"), inboxFetch([], null, null, 401))).rejects.toThrow(/inbox: \/v1\/waiting answered HTTP 401/);
+    const calls: Call[] = [];
+    const original = console.error;
+    console.error = () => {};
+    try {
+      await expect(tick(inboxEnv, t("2026-12-05T18:15:00Z"), inboxFetch(calls, null, null, 401))).rejects.toThrow(/1 of 2 dispatches and checks failed/);
+    } finally {
+      console.error = original;
+    }
+    expect(dispatched(calls).map((c) => c.url)).toEqual(["https://api.github.com/repos/o/r/actions/workflows/jobs-daily.yml/dispatches"]);
+  });
+
+  it("returns the inbox run with the rest, and leaves the inbox to a scheduled contributions run", async () => {
+    expect(await tick(inboxEnv, t("2026-12-05T10:15:00Z"), inboxFetch([], "2026-12-05T10:03:00Z", null))).toEqual([`${INBOX_WORKFLOW} (inbox)`]);
+    const calls: Call[] = [];
+    expect(await tick(inboxEnv, t("2026-12-05T19:10:00Z"), inboxFetch(calls, "2026-12-05T19:03:00Z", null))).toEqual([INBOX_WORKFLOW]);
+    expect(calls.some((c) => c.url.endsWith("/v1/waiting"))).toBe(false);
   });
 });

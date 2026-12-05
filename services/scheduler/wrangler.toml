@@ -1,4 +1,5 @@
-# Starts the scheduled GitHub workflows on time (src/index.ts, SCHEDULE). Replaces services/feed-trigger.
+# Starts the scheduled GitHub workflows on time (src/index.ts, SCHEDULE), and the contributions
+# workflow when the inbox has something new (inboxTick).
 # Not deployed by CI. To deploy (docs/shared-directory.md, "Scheduler"):
 #   1. Create a fine-grained token: github.com/settings/personal-access-tokens, repository access
 #      "Only select repositories" -> Tanmay-Mhatre/rawjobs, permission "Actions: read and write", nothing else.
@@ -6,14 +7,17 @@
 #      a "Scheduler: no runs started" issue; GitHub's own crons keep running the workflows, late.
 #   2. cd services/scheduler
 #      pnpm exec wrangler secret put GITHUB_TOKEN
+#      pnpm exec wrangler secret put WAITING_TOKEN   (the same string as the inbox's WAITING_TOKEN)
 #      pnpm exec wrangler deploy
-#   3. Delete the old Worker: pnpm exec wrangler delete --name rawjobs-feed-trigger
 # Test once: pnpm exec wrangler dev --test-scheduled, then
 #   curl "http://localhost:8787/__scheduled?cron=*/5+*+*+*+*"
 # (this really dispatches whatever is due in the last 5 minutes by the clock; usually nothing).
 name = "rawjobs-scheduler"
 main = "src/index.ts"
 compatibility_date = "2026-09-01"
+# Only a cron: no web address (and no preview ones) to answer on.
+workers_dev = false
+preview_urls = false
 
 # Keep the Worker's logs (Cloudflare dashboard, Workers > Observability).
 [observability]
@@ -26,3 +30,5 @@ crons = ["*/5 * * * *"]
 [vars]
 REPO = "Tanmay-Mhatre/rawjobs"
 REF = "main"
+# The contribution inbox (services/contribute); the app sends to the same address (DEFAULT_CONTRIBUTE_URL).
+INBOX_URL = "https://rawjobs-contribute.rawjobs.workers.dev"

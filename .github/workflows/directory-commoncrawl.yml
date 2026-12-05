@@ -13,8 +13,8 @@ run-name: ${{ inputs.source == 'scheduler' && format('{0} · scheduler', github.
 
 on:
   schedule:
-    # Between the contributions runs at :17 every 3 hours, and never near Monday's 03:00 rebuild.
-    # Takes up to ~2 hours on a Wayback day, so the 15:17 contributions run may queue behind it.
+    # After the 13:17 contributions run, and never near Monday's 03:00 rebuild.
+    # Takes up to ~2 hours on a Wayback day; the next contributions run is at 19:17.
     - cron: "40 13 * * *"
   workflow_dispatch:
     inputs:
