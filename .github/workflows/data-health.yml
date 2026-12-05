@@ -107,7 +107,7 @@ jobs:
           # <workflow file> <hours>: a scheduler run must have started within this many hours,
           # about twice the time between its slots (services/scheduler/src/index.ts, SCHEDULE).
           for entry in "jobs-daily.yml 12" "directory-contributions.yml 12" "data-health.yml 26" \
-                       "connector-health.yml 26" "directory-commoncrawl.yml 26" "concepts-weekly.yml 192"; do
+                       "directory-commoncrawl.yml 26" "concepts-weekly.yml 192"; do
             read -r wf hours <<< "$entry"
             # Prints "<scheduler runs in the list> <of them, started in the window>".
             read -r total recent <<< "$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$wf" --limit 100 --json displayTitle,createdAt -q "[.[] | select(.displayTitle | endswith(\"· scheduler\"))] | \"\(length) \([.[] | select((.createdAt | fromdateiso8601) > (now - $hours * 3600))] | length)\"")"

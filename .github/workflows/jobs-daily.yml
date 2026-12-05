@@ -5,8 +5,8 @@
 #
 # Six crawl jobs (one per group of hiring systems, scripts/catalog/jobs.ts GROUPS) run side by side and
 # each saves its own state; the merge job builds the feed, the sign job alone holds the data key, and the
-# publish job alone uploads it. A group that fails is replaced by its previous saved copy. GitHub's cron often starts hours late, so a Cloudflare cron
-# (services/feed-trigger) also starts this workflow; the guard skips a run when the feed is fresh.
+# publish job alone uploads it. A group that fails is replaced by its previous saved copy. GitHub's cron often starts hours late, so the scheduler Worker
+# (services/scheduler) also starts this workflow; the guard skips a run when the feed is fresh.
 #
 # Test without publishing: gh workflow run jobs-daily.yml --ref <branch> -f publish=false -f force=true
 # A run publishes, saves state and opens issues only when publish is on AND it runs from main.

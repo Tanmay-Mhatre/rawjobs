@@ -5,15 +5,19 @@ import worker, { type Env, limitKey, SCANNABLE } from "../src/index";
 
 function fakeEnv(limitOk = true, extra: Partial<Env> = {}): Env & { store: Map<string, string> } {
   const store = new Map<string, string>();
+  const meta = new Map<string, unknown>();
   const kv = {
-    put: async (k: string, v: string) => void store.set(k, v),
+    put: async (k: string, v: string, o?: { metadata?: unknown }) => {
+      store.set(k, v);
+      if (o?.metadata !== undefined) meta.set(k, o.metadata);
+    },
     get: async (k: string) => store.get(k) ?? null,
     delete: async (k: string) => void store.delete(k),
     list: async ({ prefix, limit = 1000, cursor }: { prefix: string; limit?: number; cursor?: string }) => {
       const all = [...store.keys()].filter((k) => k.startsWith(prefix));
       const start = cursor ? Number(cursor) : 0;
       const end = start + limit;
-      return { keys: all.slice(start, end).map((name) => ({ name })), list_complete: end >= all.length, cursor: String(end) };
+      return { keys: all.slice(start, end).map((name) => ({ name, metadata: meta.get(name) })), list_complete: end >= all.length, cursor: String(end) };
     },
   };
   return { store, INBOX_TOKEN: "secret-token", LIMITER: { limit: async () => ({ success: limitOk }) }, INBOX: kv as unknown as Env["INBOX"], ...extra };
@@ -344,9 +348,9 @@ describe("move reports", () => {
     const env = fakeEnv(true, { REPORTER_SECRET: SECRET, ...extra });
     const writes: { key: string; ttl?: number }[] = [];
     const put = env.INBOX.put.bind(env.INBOX);
-    (env.INBOX as unknown as { put: unknown }).put = async (k: string, v: string, o?: { expirationTtl?: number }) => {
+    (env.INBOX as unknown as { put: unknown }).put = async (k: string, v: string, o?: { expirationTtl?: number; metadata?: unknown }) => {
       writes.push({ key: k, ttl: o?.expirationTtl });
-      return put(k, v);
+      return put(k, v, o);
     };
     return Object.assign(env, { writes });
   }
@@ -512,5 +516,47 @@ describe("move reports", () => {
     const ids = [...env.store.keys()];
     expect(await (await post(env, "/v1/moves/ack", { ids }, auth)).json()).toEqual({ removed: 1000 });
     expect(env.store.size).toBe(1);
+  });
+});
+
+describe("waiting (for the scheduler Worker)", () => {
+  const auth = { authorization: "Bearer waiting-token" };
+  const waitingEnv = () => fakeEnv(true, { WAITING_TOKEN: "waiting-token", REPORTER_SECRET: "s" });
+  const latest = async (env: Env) => ((await (await call(env, "/v1/waiting", { headers: auth })).json()) as { latest: string | null }).latest;
+
+  it("answers null with nothing waiting", async () => {
+    expect(await latest(waitingEnv())).toBeNull();
+  });
+
+  it("gives the newest waiting contribution's or move report's time, from keys and metadata alone", async () => {
+    const env = waitingEnv();
+    const before = Date.now();
+    expect((await post(env, "/v1/contributions", { boards: [{ ats: "lever", slug: "acme" }] })).status).toBe(202);
+    const afterContribution = Date.parse((await latest(env))!);
+    expect(afterContribution).toBeGreaterThanOrEqual(before);
+    const move = { name: "Acme", from: { ats: "lever", slug: "old" }, to: { ats: "ashby", slug: "new" } };
+    expect((await post(env, "/v1/moves", { moves: [move] }, { "cf-connecting-ip": "203.0.113.7" })).status).toBe(200);
+    expect(Date.parse((await latest(env))!)).toBeGreaterThanOrEqual(afterContribution);
+    let gets = 0;
+    const get = env.INBOX.get.bind(env.INBOX);
+    (env.INBOX as unknown as { get: unknown }).get = async (k: string) => {
+      gets++;
+      return get(k);
+    };
+    await latest(env);
+    expect(gets).toBe(0);
+  });
+
+  it("counts a move report stored without metadata as old", async () => {
+    const env = waitingEnv();
+    env.store.set("m:lever:a||>ashby:b||", "{}");
+    expect(await latest(env)).toBeNull();
+  });
+
+  it("refuses the inbox token, a wrong token, and every token when WAITING_TOKEN isn't set", async () => {
+    expect((await call(waitingEnv(), "/v1/waiting", { headers: { authorization: "Bearer secret-token" } })).status).toBe(401);
+    expect((await call(waitingEnv(), "/v1/waiting", { headers: { authorization: "Bearer nope" } })).status).toBe(401);
+    expect((await call(fakeEnv(), "/v1/waiting", { headers: { authorization: "Bearer " } })).status).toBe(401);
+    expect((await call(fakeEnv(), "/v1/waiting")).status).toBe(401);
   });
 });

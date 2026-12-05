@@ -14,6 +14,15 @@
  *   GET  /v1/moves/pending   list waiting move reports, 500 a page; ?cursor= for the next    (Bearer INBOX_TOKEN)
  *   POST /v1/moves/ack       { ids: [...] } remove processed move reports                    (Bearer INBOX_TOKEN)
  *
+ *   GET  /v1/waiting         { latest }: when the newest waiting contribution or move report arrived (Bearer WAITING_TOKEN)
+ *
+ * The scheduler Worker (services/scheduler) asks /v1/waiting every 15 minutes and starts the
+ * contributions workflow when something arrived after its last run started, so a shared company
+ * reaches the directory within the hour instead of at the next daily run. It costs two KV list
+ * operations and no reads or writes (a contribution's key holds its time, a move report's
+ * metadata does): about 200 of the free plan's 1,000 lists a day. WAITING_TOKEN can only ask
+ * that; it can't read or remove anything.
+ *
  * Abuse limits: both public routes take only `content-type: application/json` (415 otherwise; a
  * browser can't send that cross-site without a CORS preflight, which the Worker never approves).
  * 20 requests a minute per network (Cloudflare rate limiter keyed on the IPv4 address or the IPv6
@@ -39,7 +48,8 @@
  * nothing. "md:YYYY-MM-DD" counts the new move records that day, capped at MOVES_DAILY_CAP. KV
  * writes: one per new or changed record, plus the day counter when a record is new.
  *
- * Settings: INBOX_TOKEN (secret, shared with the workflow), REPORTER_SECRET (secret, keys the
+ * Settings: INBOX_TOKEN (secret, shared with the workflow), WAITING_TOKEN (secret, shared with the
+ * scheduler Worker; without it /v1/waiting answers 401), REPORTER_SECRET (secret, keys the
  * reporter hashes and the per-network counts; without it /v1/moves answers 503 and the per-network
  * budget is off), DAILY_CAP, PER_KEY_DAILY and MOVES_DAILY_CAP (wrangler.toml [vars]).
  */
@@ -49,6 +59,8 @@ export interface Env {
   /** Workers rate limiting binding; optional so local dev works without it. */
   LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
   INBOX_TOKEN: string;
+  /** The scheduler Worker's token for /v1/waiting only (a secret). */
+  WAITING_TOKEN?: string;
   /** Most boards accepted per UTC day, for everyone together (wrangler.toml [vars]). Default 2000. */
   DAILY_CAP?: string;
   /** Most boards accepted per UTC day from one network (wrangler.toml [vars]). Default 200. */
@@ -251,10 +263,10 @@ function cleanName(raw: unknown, max: number): string {
     : "";
 }
 
-/** Constant-time comparison for the workflow's token. */
-function authorized(req: Request, env: Env): boolean {
+/** Constant-time comparison for the workflow's token (or, for /v1/waiting, the scheduler's). */
+function authorized(req: Request, env: Env, token: string | undefined = env.INBOX_TOKEN): boolean {
   const got = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  const want = env.INBOX_TOKEN ?? "";
+  const want = token ?? "";
   if (!want || got.length !== want.length) return false;
   let diff = 0;
   for (let i = 0; i < want.length; i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
@@ -500,7 +512,8 @@ async function reportMoves(req: Request, env: Env): Promise<Response> {
   if (created && today + created > movesDailyCap(env)) return json({ error: "The inbox is full for today. Your app will try again later." }, 429);
 
   // No IP is stored: only the boards, the name, the times and the keyed reporter hashes.
-  await Promise.all(writes.map((w) => env.INBOX.put(w.key, JSON.stringify(w.record), { expirationTtl: KEEP_DAYS * 86_400 })));
+  // The metadata carries the report's time into a list, so /v1/waiting reads no record.
+  await Promise.all(writes.map((w) => env.INBOX.put(w.key, JSON.stringify(w.record), { expirationTtl: KEEP_DAYS * 86_400, metadata: { at: w.record.last_at } })));
   if (created) await env.INBOX.put(dayKey, String(today + created), { expirationTtl: 2 * 86_400 });
   return json({ accepted: writes.length, skipped });
 }
@@ -525,6 +538,25 @@ async function ackMoves(req: Request, env: Env): Promise<Response> {
   return json({ removed: ids.length });
 }
 
+/**
+ * When the newest waiting contribution or move report arrived, or null with nothing waiting. One list per
+ * prefix (keys only: a contribution's key is "c:<ms>:<uuid>", a move report's time is in its metadata). Past
+ * the first page (1,000 waiting) the newest isn't known, so it answers now: something is waiting either way.
+ */
+async function waiting(env: Env): Promise<Response> {
+  let latest = 0;
+  for (const prefix of ["c:", "m:"]) {
+    const list = await env.INBOX.list<{ at?: string }>({ prefix, limit: 1000 });
+    if (!list.list_complete) latest = Date.now();
+    for (const k of list.keys) {
+      const at = prefix === "c:" ? Number(k.name.split(":")[1]) : Date.parse(k.metadata?.at ?? "");
+      // A move report from before the metadata has no time: it counts as old, the daily run takes it.
+      if (Number.isFinite(at) && at > latest) latest = at;
+    }
+  }
+  return json({ latest: latest ? new Date(latest).toISOString() : null });
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(req.url);
@@ -535,6 +567,7 @@ export default {
       if (req.method === "POST" && pathname === "/v1/moves") return await reportMoves(req, env);
       if (req.method === "GET" && pathname === "/v1/moves/pending") return authorized(req, env) ? await pendingMoves(req, env) : json({ error: "Unauthorized" }, 401);
       if (req.method === "POST" && pathname === "/v1/moves/ack") return authorized(req, env) ? await ackMoves(req, env) : json({ error: "Unauthorized" }, 401);
+      if (req.method === "GET" && pathname === "/v1/waiting") return authorized(req, env, env.WAITING_TOKEN) ? await waiting(env) : json({ error: "Unauthorized" }, 401);
       if (req.method === "GET" && pathname === "/") return new Response("RawJobs contribution inbox. POST /v1/contributions\n", { headers: { "content-type": "text/plain" } });
       return json({ error: "Not found" }, 404);
     } catch (err) {
