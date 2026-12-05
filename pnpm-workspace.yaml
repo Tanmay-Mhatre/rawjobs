@@ -16,5 +16,9 @@ onlyBuiltDependencies:
 # Don't resolve a version published less than 7 days ago (in minutes), the same week as Dependabot's
 # cooldown. For an urgent fix, see minimumReleaseAgeExclude in CONTRIBUTING.md.
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  # Security fixes (GHSA-h5rf-4xrf-76mc, GHSA-fgj4-8x8v-fqhm, published 2026-12-04): scans fetch
+  # through undici from job boards we don't control. Remove once it's a week old (2026-12-11).
+  - undici@7.30.5
 # Refuse a version whose publish trust went down (for example, no provenance where earlier ones had it).
 trustPolicy: no-downgrade
