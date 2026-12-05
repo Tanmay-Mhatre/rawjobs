@@ -1,5 +1,10 @@
-# Every 3 hours: take companies users shared from the inbox, live-check them, add the good ones to
-# the public directory repo's contributions.json, and publish an updated directory right away.
+# When users share something, and every 6 hours: take companies users shared from the inbox, live-check
+# them, add the good ones to the public directory repo's contributions.json, and publish an updated
+# directory right away. The scheduler Worker (services/scheduler) asks the inbox every 15 minutes and
+# starts a run (named "· inbox") when something arrived after the last run started. The 6-hourly runs
+# keep the rest going: the job boards below mostly allow a read every 6 hours (minIntervalHours), the
+# backlog and the move reports. (Until Dec 2026 it ran every 3 hours, and most runs found an empty
+# inbox and an empty backlog.)
 # With nothing in the inbox, spend up to 30 minutes on the board-check backlog instead, so it
 # drains between weekly rebuilds (the results ship with the next release).
 # Each run also reads the public job boards for links to companies' own boards (feed-boards.ts).
@@ -8,15 +13,17 @@
 # Setup: docs/shared-directory.md
 name: Directory · contributions
 # Runs the scheduler Worker starts are named so; empty means GitHub's usual name.
-run-name: ${{ inputs.source == 'scheduler' && format('{0} · scheduler', github.workflow) || '' }}
+run-name: ${{ inputs.source == 'scheduler' && format('{0} · scheduler', github.workflow) || inputs.source == 'inbox' && format('{0} · inbox', github.workflow) || '' }}
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    # Clear of Monday's 03:07 rebuild; the 13:17 one is done before the 13:40 URL-index run, which queues
+    # behind it at worst (they share the "directory" group).
+    - cron: "17 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
       source:
-        description: "Who started this run (the scheduler Worker sends scheduler)"
+        description: "Who started this run (the scheduler Worker sends scheduler, or inbox for something shared)"
         type: string
         default: manual
 

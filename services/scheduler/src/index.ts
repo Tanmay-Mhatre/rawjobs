@@ -8,8 +8,14 @@
  * slot guard (scripts/catalog/slot-covered.mjs) makes the later GitHub cron run for the same slot
  * do nothing. test/scheduler.test.ts checks every entry against the workflow files.
  *
- * Replaces services/feed-trigger. Setup: see wrangler.toml. Needs one secret, GITHUB_TOKEN: a
- * fine-grained token for the app repo with "Actions: read and write" and nothing else.
+ * Every 15 minutes it also asks the contribution inbox (services/contribute, GET /v1/waiting) when the
+ * newest waiting contribution or move report arrived, and starts the contributions workflow when that
+ * was after its last run on main started (inboxTick). So a company a user shares reaches the directory
+ * within the hour, while the workflow's own schedule runs once a day.
+ *
+ * Setup: see wrangler.toml. Secrets: GITHUB_TOKEN, a fine-grained token for the app repo with
+ * "Actions: read and write" and nothing else; WAITING_TOKEN, the inbox's token for /v1/waiting only
+ * (without it the inbox isn't asked).
  */
 
 type Env = {
@@ -17,6 +23,9 @@ type Env = {
   /** owner/name of the repo with the workflows. */
   REPO: string;
   REF: string;
+  /** The contribution inbox (services/contribute). */
+  INBOX_URL?: string;
+  WAITING_TOKEN?: string;
 };
 
 export type Entry = {
@@ -31,9 +40,8 @@ export type Entry = {
 /** Every entry is its workflow's GitHub cron minus 10 minutes (the slot guard's lead). */
 export const SCHEDULE: Entry[] = [
   { workflow: "jobs-daily.yml", cron: "13 */6 * * *" }, // GitHub: 23 */6 * * *
-  { workflow: "directory-contributions.yml", cron: "7 */3 * * *" }, // GitHub: 17 */3 * * *
+  { workflow: "directory-contributions.yml", cron: "7 1,7,13,19 * * *" }, // GitHub: 17 1,7,13,19 * * *
   { workflow: "data-health.yml", cron: "27 11,23 * * *" }, // GitHub: 37 11 and 37 23
-  { workflow: "connector-health.yml", cron: "43 6 * * *" }, // GitHub: 53 6 * * *
   { workflow: "directory-commoncrawl.yml", cron: "30 13 * * *" }, // GitHub: 40 13 * * *
   { workflow: "concepts-weekly.yml", cron: "31 3 * * 0" }, // GitHub: 41 3 * * 0
 ];
@@ -76,30 +84,64 @@ export function dueEntries(schedule: Entry[], tickMs: number): Entry[] {
   return schedule.filter((e) => minutes.some((t) => cronMatches(e.cron, t)));
 }
 
+/** Headers for the GitHub API, with the Worker's token. */
+const github = (env: Env) => ({
+  accept: "application/vnd.github+json",
+  authorization: `Bearer ${env.GITHUB_TOKEN}`,
+  "user-agent": "rawjobs-scheduler",
+  "x-github-api-version": "2022-11-28",
+});
+
 /** Ask GitHub to start one workflow on REF. Throws on anything but 204. */
-export async function dispatch(env: Env, entry: Entry, fetchImpl: typeof fetch = fetch): Promise<void> {
+export async function dispatch(env: Env, entry: Entry, fetchImpl: typeof fetch = fetch, source = "scheduler"): Promise<void> {
   const url = `https://api.github.com/repos/${env.REPO}/actions/workflows/${entry.workflow}/dispatches`;
   const res = await fetchImpl(url, {
     method: "POST",
-    headers: {
-      accept: "application/vnd.github+json",
-      authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      "user-agent": "rawjobs-scheduler",
-      "x-github-api-version": "2022-11-28",
-    },
-    body: JSON.stringify({ ref: env.REF, inputs: { ...entry.inputs, source: "scheduler" } }),
+    headers: github(env),
+    body: JSON.stringify({ ref: env.REF, inputs: { ...entry.inputs, source } }),
   });
   if (res.status !== 204) throw new Error(`${entry.workflow}: workflow_dispatch failed: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+}
+
+/** The workflow that takes in the inbox, and how often (minutes) the inbox is asked. */
+export const INBOX_WORKFLOW = "directory-contributions.yml";
+export const INBOX_EVERY_MINUTES = 15;
+
+/**
+ * Start the contributions workflow when the inbox has something that arrived after its last run on REF
+ * started: that run (queued, running or done) read the inbox later, so it took everything older. Something
+ * it couldn't process stays waiting with an older time, so it never starts a run again and again. Returns
+ * whether it started one. Only on ticks INBOX_EVERY_MINUTES apart: each ask costs the inbox two KV lists.
+ */
+export async function inboxTick(env: Env, tickMs: number, fetchImpl: typeof fetch = fetch): Promise<boolean> {
+  if (!env.INBOX_URL || !env.WAITING_TOKEN) return false;
+  if (Math.floor(tickMs / 60000) % INBOX_EVERY_MINUTES >= TICK_MINUTES) return false;
+  const inbox = await fetchImpl(`${env.INBOX_URL.replace(/\/$/, "")}/v1/waiting`, { headers: { authorization: `Bearer ${env.WAITING_TOKEN}` } });
+  if (!inbox.ok) throw new Error(`inbox: /v1/waiting answered HTTP ${inbox.status}`);
+  const latest = Date.parse(((await inbox.json()) as { latest?: string | null }).latest ?? "");
+  if (!Number.isFinite(latest)) return false;
+  const url = `https://api.github.com/repos/${env.REPO}/actions/workflows/${INBOX_WORKFLOW}/runs?branch=${encodeURIComponent(env.REF)}&per_page=1`;
+  const runs = await fetchImpl(url, { headers: github(env) });
+  if (!runs.ok) throw new Error(`${INBOX_WORKFLOW}: listing runs failed: HTTP ${runs.status} ${(await runs.text()).slice(0, 300)}`);
+  const last = Date.parse(((await runs.json()) as { workflow_runs?: { created_at?: string }[] }).workflow_runs?.[0]?.created_at ?? "");
+  if (Number.isFinite(last) && last >= latest) return false;
+  await dispatch(env, { workflow: INBOX_WORKFLOW, cron: "" }, fetchImpl, "inbox");
+  return true;
 }
 
 /** Dispatch everything due at this tick. One failure doesn't stop the others; any failure throws at the end, so it shows in the Worker's logs. */
 export async function tick(env: Env, tickMs: number, fetchImpl: typeof fetch = fetch, schedule: Entry[] = SCHEDULE): Promise<string[]> {
   const due = dueEntries(schedule, tickMs);
-  const results = await Promise.allSettled(due.map((e) => dispatch(env, e, fetchImpl)));
+  // A scheduled contributions run takes in the inbox anyway: no second one for it.
+  const inbox = due.some((e) => e.workflow === INBOX_WORKFLOW) ? Promise.resolve(false) : inboxTick(env, tickMs, fetchImpl);
+  const results = await Promise.allSettled([...due.map((e) => dispatch(env, e, fetchImpl)), inbox]);
   const failed = results.flatMap((r) => (r.status === "rejected" ? [r.reason instanceof Error ? r.reason.message : String(r.reason)] : []));
   for (const message of failed) console.error(message);
-  if (failed.length) throw new Error(`${failed.length} of ${due.length} dispatches failed: ${failed.join("; ")}`);
-  return due.map((e) => e.workflow);
+  if (failed.length) throw new Error(`${failed.length} of ${results.length} dispatches and checks failed: ${failed.join("; ")}`);
+  const started = due.map((e) => e.workflow);
+  const last = results.at(-1);
+  if (last?.status === "fulfilled" && last.value === true) started.push(`${INBOX_WORKFLOW} (inbox)`);
+  return started;
 }
 
 export default {

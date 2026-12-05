@@ -34,8 +34,8 @@ user is ever uploaded.
 | Moves outbox | `packages/core/src/directory.ts` (`queueMove`, `sendMoves`), `POST /api/directory/moves` | When you confirm a company's new careers link, the local server queues `{ name, from, to }` (boards checked like additions, from ≠ to) in `data/catalog/moves-outbox.json`, once per from+to. `rawjobs directory update` (and `share`) sends them to the inbox's `POST /v1/moves`, 10 a request, never at the moment of the click. 2xx or 400: dropped. 404 (an inbox from before moves), 429 (full or rate-limited), 503 (not open yet), other errors, offline: kept. Same switch as additions; with it off, nothing is queued and anything waiting is dropped unsent. The directory bar's "waiting to be shared" counts added boards only (`outbox`); `GET /api/directory` reports waiting moves separately as `moves`. |
 | Directory download | `packages/core/src/directory.ts`, `rawjobs directory update` | Reads `manifest.json`, downloads newer files, checks SHA-256, swaps them in. The dev server runs it weekly in the background (`directory.auto_update`). |
 | Contribution inbox | `services/contribute` | Cloudflare Worker. `POST /v1/contributions` (public, rate-limited, shape-checked, capped at `DAILY_CAP` boards a day for everyone, repeats within 7 days skipped); `GET /v1/pending` (500 a page, `?cursor=` for the next) and `POST /v1/ack` (up to 1,000 ids) for the workflow (token). Move reports ("this careers page moved"): `POST /v1/moves` (public, same rate limiter, up to 10 moves, each two boards and a company name; at most `MOVES_DAILY_CAP` new ones a day; distinct reporters counted with a keyed hash of IP + old board, made with `REPORTER_SECRET`, 503 without it); `GET /v1/moves/pending` (reporter count only, never the hashes) and `POST /v1/moves/ack` for the workflow (token). Moves are kept under `m:` keys, which `/v1/pending` never lists. |
-| Contributions workflow | `.github/workflows/directory-contributions.yml` | Every 3 hours: read the job boards for links to companies' own boards (`feed-boards.ts`, see [Coverage](#coverage)), accept, publish incrementally, commit `contributions.json`, acknowledge. Then review move reports (below). |
-| Move review | `scripts/catalog/moves.ts`, `moves-approve.ts`, `lib/moves.ts`, `.github/workflows/directory-move-approval.yml` | Moved careers pages users report: checked and recorded every 3 hours by the contributions workflow, approved by a maintainer on a GitHub issue, or accepted automatically with company-owned evidence when `MOVES_AUTO_ACCEPT` is set. See [Moved careers pages](#moved-careers-pages). |
+| Contributions workflow | `.github/workflows/directory-contributions.yml` | Every 6 hours, and within about 15 minutes of something new in the inbox (the [scheduler](#scheduler) starts it): read the job boards for links to companies' own boards (`feed-boards.ts`, see [Coverage](#coverage)), accept, publish incrementally, commit `contributions.json`, acknowledge. Then review move reports (below). |
+| Move review | `scripts/catalog/moves.ts`, `moves-approve.ts`, `lib/moves.ts`, `.github/workflows/directory-move-approval.yml` | Moved careers pages users report: checked and recorded by the contributions workflow (every 6 hours, and soon after a report arrives), approved by a maintainer on a GitHub issue, or accepted automatically with company-owned evidence when `MOVES_AUTO_ACCEPT` is set. See [Moved careers pages](#moved-careers-pages). |
 | Weekly rebuild | `.github/workflows/directory-rebuild.yml` | Full rebuild and a dated release. `resolve` (company-first resolving) and `check-known` (the monthly check of known boards, then the cross-probe) run side by side and hand their files to `collect`, which merges, checks the boards this week found and saves the working state; `publish` builds, gates and releases. `collect` and `publish` run even if an earlier job failed or ran out of time. The working state is saved as the `state` release, so the next run skips recently checked boards. Each collector runs under its own time cap (`scripts/catalog/capped.sh`) and may stop early without stopping the rebuild, so build and publish always get their turn. A run that doesn't publish opens a "Directory rebuild did not publish" issue. GitHub's schedules are best effort, so Monday has backup times (03:07, 05:37, 09:41, and Tuesday 03:13); each runs only if no rebuild has published in the last 5 days. The contributions, URL-index and job-feed workflows also start it when it's overdue (`scripts/catalog/watchdog.sh`: nothing for 8 days, or none yet this week by Monday 12:00 UTC), at most once a day and not while a "did not publish" issue is open; they also keep the scheduled workflows from being switched off after 60 quiet days. The directory runs share one concurrency group with `queue: max`, so a waiting run is never cancelled by a newer one. A published rebuild starts the site deploy. To test the workflow without publishing: `gh workflow run directory-rebuild.yml -f smoke=true` (about 25 minutes). |
 | Releases | `rawjobs-directory` releases | Every publish is a new dated release, so earlier ones stay: `directory-YYYY-MM-DD` from the weekly rebuild, `directory-YYYY-MM-DD-HHMM-shared` when users' companies are added in between. Apps read the one marked latest. **Roll back:** see [Roll back the directory](#roll-back-the-directory). |
 | Daily URL indexes | `.github/workflows/directory-commoncrawl.yml` | Our own URL indexes, which the weekly rebuild no longer reads: 50 minutes a day of the Common Crawl URL index (the newest crawls, about a year), then 25 minutes of the Wayback Machine's on Tuesday, Thursday and Saturday (never Monday), one request every 4.5 seconds. Each resumes per query and stops when its index keeps failing. Data · health opens its issue when Wayback is blocked or makes no progress in two runs. The boards it finds are merged and checked by the next contributions run or rebuild. |
@@ -58,7 +58,7 @@ The goal is to hold at least 90% of the companies on each hiring system the dire
 | Wikidata companies | `seeds-bulk.ts`, `resolve.ts --bulk --limit 1500` | Companies with 50+ staff or listed (CC0), resolved from their own websites. Results are reused for 90 days. | 1,500 companies |
 | Try known companies elsewhere | `crossprobe.ts --max-minutes 45` | Dead or empty boards (the company usually moved systems), companies whose site had no readable board, and Workday tenants whose site is dead. A board counts only if it is live and its own name matches the company. Attempts are kept for 90 days. | 45 min |
 | Workday companies' own careers sites | `own-sites.ts --max-minutes 15` (in the rebuild's resolve job) | Workday turns automated readers away (since 16 Nov 2026), so for each Workday company with a known website (the one its careers page led from, its Wikidata website, else `{tenant}.com`) it reads that website and the careers pages it links on the company's own domains, never a Workday host: robots.txt honoured, at most 10 pages. A careers site on a system we can read (Phenom, Radancy, Eightfold, iCIMS, Avature, SuccessFactors…) is added when it is live and its host or board id carries the company's name. The site then leads the company: `publish.ts` sets `same_as` on it and on the tenant's Workday boards, so the Radar shows each opening once, scans fetch the site instead of the Workday board, and a failing Workday board in your companies is offered the site. Biggest companies first; attempts are kept for 90 days (`out/own-sites.jsonl`). | 15 min |
-| Job board links | `feed-boards.ts --max-minutes 5` (contributions workflow, every 3 hours) | Boards the public job boards' jobs link to (apply links, links in Hacker News posts), kept in `raw/feeds/boards.json` with which feed saw each and when. Only the board is kept, never the jobs. Each feed is read at most as often as its connector allows (Himalayas daily, Hacker News twice a day, the rest every 6 hours). | every public job board |
+| Job board links | `feed-boards.ts --max-minutes 5` (contributions workflow, every 6 hours) | Boards the public job boards' jobs link to (apply links, links in Hacker News posts), kept in `raw/feeds/boards.json` with which feed saw each and when. Only the board is kept, never the jobs. Each feed is read at most as often as its connector allows (Himalayas daily, Hacker News twice a day, the rest every 6 hours). | every public job board |
 | Add by link | contributions | Boards users add (see above). | – |
 
 `coverage.md` (in the directory repo) opens with the **Universe** table:
@@ -199,7 +199,7 @@ can also be accepted automatically, but only with the `MOVES_AUTO_ACCEPT` repo v
 - `moves-baselines.json`: snapshots of company careers pages (which boards each one linked, and when),
   taken 40 a run, so a later before/after swap can be proven.
 
-**Every 3 hours** (`directory-contributions.yml`, after the contributions): `scripts/catalog/moves.ts`
+**Every contributions run** (`directory-contributions.yml`, after the contributions): `scripts/catalog/moves.ts`
 pulls `GET /v1/moves/pending` (an inbox without it answers 404 and the steps are skipped), copies the
 reports into `moves-pending.json`, commits it, then acknowledges them. It checks up to 50 old boards a
 run (10 minutes at most, the usual HttpClient and user agent; an old board at most every 6 hours) and
@@ -430,7 +430,7 @@ To stop signing, delete the `WEB_BOT_AUTH_KEY` secret from the `data-repo` envir
 ## Scheduler
 
 GitHub's scheduled crons are best effort: from 6 Oct to 5 Nov 2026 they started 3–10 hours late, and
-the contributions workflow (`17 */3 * * *`) got about 110 of its about 238 slots. So a Cloudflare Worker,
+the contributions workflow (then `17 */3 * * *`) got about 110 of its about 238 slots. So a Cloudflare Worker,
 `rawjobs-scheduler` (`services/scheduler`), starts the scheduled workflows on time. It wakes every
 5 minutes and dispatches (`workflow_dispatch` on `main`, input `source: scheduler`) each entry of
 `SCHEDULE` in `src/index.ts` whose time fell in those 5 minutes:
@@ -438,9 +438,8 @@ the contributions workflow (`17 */3 * * *`) got about 110 of its about 238 slots
 | Workflow | Scheduler (UTC) | GitHub cron (backup) |
 |---|---|---|
 | `jobs-daily.yml` | `13 */6 * * *` | `23 */6 * * *` |
-| `directory-contributions.yml` | `7 */3 * * *` | `17 */3 * * *` |
+| `directory-contributions.yml` | `7 1,7,13,19 * * *` | `17 1,7,13,19 * * *` |
 | `data-health.yml` | `27 11,23 * * *` | `37 11 * * *`, `37 23 * * *` |
-| `connector-health.yml` | `43 6 * * *` | `53 6 * * *` |
 | `directory-commoncrawl.yml` | `30 13 * * *` | `40 13 * * *` |
 | `concepts-weekly.yml` | `31 3 * * 0` | `41 3 * * 0` |
 
@@ -448,9 +447,14 @@ the contributions workflow (`17 */3 * * *`) got about 110 of its about 238 slots
   backup. Scheduler runs are named `<workflow> · scheduler`. `scripts/catalog/slot-covered.mjs` puts
   both triggers in the same slot (from 10 minutes before each cron time), so the later one skips:
   the feed when this slot's feed is already built, the contributions, URL-index and word-list
-  workflows when another run of the slot is queued, running or succeeded. Data · health and
-  Connectors · health have no guard: a second run repeats cheap checks (a few requests per hiring
-  system for the connectors) and updates the same issue, nothing more.
+  workflows when another run of the slot is queued, running or succeeded. Data · health has no
+  guard: a second run repeats cheap checks and updates the same issue, nothing more.
+- **Contributions on demand:** every 15 minutes the Worker also asks the inbox (`GET /v1/waiting`,
+  with `WAITING_TOKEN`) when the newest waiting contribution or move report arrived. When that was
+  after the contributions workflow's last run on `main` started, it starts one (input `source: inbox`,
+  named `<workflow> · inbox`), so a company a user shares is in the directory within the hour. Something
+  a run couldn't take stays waiting with its old time and never starts run after run. Each ask costs
+  the inbox two KV list operations (about 200 of the free plan's 1,000 a day).
 - **Not scheduled here:** the weekly rebuild (its backup crons and `watchdog.sh` start it) and the
   site's Monday backup deploy (the rebuild starts the deploy).
 - **Watching it:** Data · health checks twice a day that every workflow above had a scheduler run
@@ -467,11 +471,11 @@ the contributions workflow (`17 */3 * * *`) got about 110 of its about 238 slots
    access *Only select repositories*, `Tanmay-Mhatre/rawjobs`; permission *Actions: read and write*,
    nothing else. Note its expiry date: when it expires, the dispatches fail with HTTP 401 and the
    "Scheduler: no runs started" issue is what tells you. GitHub's own crons keep running meanwhile.
-2. `cd services/scheduler`, then `pnpm exec wrangler secret put GITHUB_TOKEN` (paste the token) and
-   `pnpm exec wrangler deploy`.
-3. Delete the old feed-only Worker it replaces: `pnpm exec wrangler delete --name rawjobs-feed-trigger`
-   (then the `services/feed-trigger` folder can go too). Running both for a while is harmless: the
-   feed's guard skips the second run of a slot.
+2. Make a long random string for `WAITING_TOKEN` and give it to the inbox first:
+   `cd services/contribute`, `pnpm exec wrangler secret put WAITING_TOKEN`, `pnpm exec wrangler deploy`.
+3. `cd services/scheduler`, then `pnpm exec wrangler secret put GITHUB_TOKEN` (paste the token),
+   `pnpm exec wrangler secret put WAITING_TOKEN` (the same string) and `pnpm exec wrangler deploy`.
+   Without `WAITING_TOKEN` the scheduler still starts the schedule, just not the on-demand runs.
 
 ## One-time setup
 
