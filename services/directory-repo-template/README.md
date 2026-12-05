@@ -22,7 +22,7 @@ for company suggestions and browsing.
 Every Monday: public company-board lists (see NOTICE.md), the project's industry seed list and the
 contributions are merged, every board is live-checked with the cheapest call its hiring system
 offers, open roles are indexed, industries are tagged, and a new release is published. Contributions
-arrive between rebuilds every 3 hours. The job feed is rebuilt every 6 hours; boards that haven't changed
+arrive between rebuilds, every 6 hours and soon after they're shared. The job feed is rebuilt every 6 hours; boards that haven't changed
 cost one empty request.
 
 No personal data is stored here: a contribution is a hiring system, a board name and a company name.

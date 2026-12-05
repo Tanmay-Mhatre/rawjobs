@@ -152,7 +152,7 @@ export function knownFirstPages(health: BoardHealth, now: number): Map<string, s
  * This scan's results into the record. A fetch that works ends the failures (and the entry, unless
  * it has a job-list fingerprint). Nothing is learnt, so nothing changes, when no request was made
  * (a hiring system we can't read yet, a host skipped after failing for other boards) or when our
- * own reading failed ("parse": the daily connector-health check finds those, not the board's record).
+ * own reading failed ("parse": the job feed's per-system alerts find those, not the board's record).
  */
 export function recordBoards(health: BoardHealth, results: readonly CompanyHealth[], now: number): BoardHealth {
   const boards = { ...health.boards };
