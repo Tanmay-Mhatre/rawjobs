@@ -1,7 +1,25 @@
 import { type FeedRow, HostSkippedError, HttpError } from "@rawjobs/core";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { atsOfGroup, describeReasons, etagFor, GROUPS, failReason, feedCoverage, QUIET_AFTER, readOrder, rests, sameJobs, sameSwing, slowHosts } from "./jobs";
+import {
+  atsOfGroup,
+  describeReasons,
+  etagFor,
+  GONE_AFTER,
+  GROUPS,
+  failReason,
+  feedCoverage,
+  isGone,
+  QUIET_AFTER,
+  QUIET_AFTER_DEFAULT,
+  readOrder,
+  rests,
+  restsGone,
+  sameJobs,
+  sameSwing,
+  slowHosts,
+  systemAlerts,
+} from "./jobs";
 
 describe("failReason", () => {
   it("groups HTTP errors by status", () => {
@@ -161,8 +179,81 @@ describe("rests", () => {
     }
   });
 
-  it("never rests other systems' boards", () => {
-    for (const t of runs) expect(rests("workday", "workday:acme", 10, readAt, t)).toBe(false);
+  it("rests other systems' boards only after a whole day unchanged", () => {
+    for (const ats of ["icims", "jobvite", "workday"]) {
+      for (const n of [1, 2, 3]) {
+        const key = `${ats}:board-${n}`;
+        for (const t of runs) expect(rests(ats, key, QUIET_AFTER_DEFAULT - 1, readAt, t)).toBe(false);
+        expect(runs.filter((t) => !rests(ats, key, QUIET_AFTER_DEFAULT, readAt, t)).length).toBe(1);
+      }
+    }
+  });
+});
+
+describe("isGone", () => {
+  it("counts a 404 or 410, and a system saying the board or company isn't there", () => {
+    expect(isGone(new HttpError("HTTP 404 (https://x)", "https://x", 404))).toBe(true);
+    expect(isGone(new HttpError("HTTP 410 (https://x)", "https://x", 410))).toBe(true);
+    expect(isGone(new Error('JOIN company "acme" not found'))).toBe(true);
+    expect(isGone(new Error('Freshteam board not found: "ccare" no longer exists'))).toBe(true);
+  });
+
+  it("never counts refusals, timeouts, server errors or a skipped host: those are the host, not the board", () => {
+    for (const status of [403, 406, 429, 500, 502]) expect(isGone(new HttpError(`HTTP ${status} (https://x)`, "https://x", status))).toBe(false);
+    expect(isGone(new HttpError("timed out after 20s (https://x)", "https://x"))).toBe(false);
+    expect(isGone(new HostSkippedError("skipped: x failed 5 times in a row (https://x)", "https://x"))).toBe(false);
+    expect(isGone(new Error("socket hang up"))).toBe(false);
+  });
+});
+
+describe("restsGone", () => {
+  const runs = ["2026-12-05T00:13:00Z", "2026-12-05T06:13:00Z", "2026-12-05T12:13:00Z", "2026-12-05T18:13:00Z"].map(Date.parse);
+
+  it("reads a board gone twice in a row on one run of the four: once a day", () => {
+    for (const n of [1, 2, 3, 4, 5]) {
+      const key = `join:board-${n}`;
+      expect(runs.filter((t) => !restsGone(key, GONE_AFTER, t)).length).toBe(1);
+      expect(runs.filter((t) => !restsGone(key, GONE_AFTER + 10, t)).length).toBe(1);
+    }
+  });
+
+  it("reads a board that failed once, or answered again, every run", () => {
+    for (const t of runs) {
+      expect(restsGone("join:acme", GONE_AFTER - 1, t)).toBe(false);
+      expect(restsGone("join:acme", 0, t)).toBe(false);
+    }
+  });
+});
+
+describe("systemAlerts", () => {
+  const base = { companies: 100, jobs: 1000, fetched: 100, notModified: 0, failed: 0, kept: 0, skipped: 0, partial: 0, described: 0, badRows: 0, tripped: false, seconds: 60, readJobs: 1000 };
+
+  it("says nothing about a healthy system", () => {
+    expect(systemAlerts("lever", base)).toEqual([]);
+  });
+
+  it("flags boards read with not one job between them", () => {
+    expect(systemAlerts("lever", { ...base, readJobs: 0 })[0]?.text).toBe("lever: 100 boards read, not one job between them; the connector may be broken");
+    expect(systemAlerts("lever", { ...base, fetched: 19, readJobs: 0 })).toEqual([]);
+    // A group saved before readJobs was counted.
+    expect(systemAlerts("lever", { ...base, readJobs: undefined })).toEqual([]);
+  });
+
+  it("flags mostly malformed postings", () => {
+    expect(systemAlerts("lever", { ...base, readJobs: 50, badRows: 200 })[0]?.text).toBe("lever: 200 of 250 postings malformed (no title, link or id); the connector may be broken");
+    expect(systemAlerts("lever", { ...base, badRows: 30 })).toEqual([]);
+    expect(systemAlerts("lever", { ...base, readJobs: 100, unusable: 60 })[0]?.text).toBe("lever: 60 of 100 postings malformed (no title, link or id); the connector may be broken");
+  });
+
+  it("flags quiet boards that changed too often when read on their turn", () => {
+    expect(systemAlerts("icims", { ...base, quietReads: 100, woke: 15 })[0]?.text).toBe("icims: 15 of 100 quiet boards had changed when read on their turn; resting them delays new jobs");
+    expect(systemAlerts("icims", { ...base, quietReads: 100, woke: 5 })).toEqual([]);
+    expect(systemAlerts("icims", { ...base, quietReads: 10, woke: 9 })).toEqual([]);
+  });
+
+  it("reports a paused system, and nothing else about it", () => {
+    const alerts = systemAlerts("workday", { ...base, fetched: 0, failed: 3, paused: true, tripped: true, reasons: { "HTTP 429": 3 }, readJobs: 0 });
+    expect(alerts).toEqual([{ ats: "workday", text: "workday: paused this run: the first boards were all refused (HTTP 429 ×3), so none was read" }]);
   });
 });
 
