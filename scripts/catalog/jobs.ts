@@ -90,6 +90,9 @@ const WORKERS: Record<string, number> = {
   smartrecruiters: 8,
   paycom: 10,
   paylocity: 8,
+  // HTML pages answered slowly: at the default 4 boards in flight its 787 boards took 186 minutes (4 Dec 2026),
+  // ~0.4 requests a second against its 3/s pace, and alone kept "rest" running an hour after every other group.
+  jobvite: 8,
   workable: 6,
   dayforce: 6,
 };
@@ -161,6 +164,13 @@ const ALERT_CHANGE = 0.2;
 /** A system whose boards fail this often (of at least ALERT_MIN tried) is flagged. */
 const ALERT_FAILED = 0.3;
 const ALERT_MIN = 20;
+/** A system where more than this share of the quiet boards read on their turn had changed: resting delays its new jobs. */
+const ALERT_WOKE = 0.1;
+/** This many boards read with not one job between them: the connector reads nothing (a vendor changed its API). Not fewer:
+ * empty boards are quiet and rest, so a few read on their turn can all be empty on a healthy system. */
+const ALERT_EMPTY_BOARDS = 20;
+/** A system where more than this share of the postings read were malformed (of at least ALERT_MIN). */
+const ALERT_MALFORMED = 0.2;
 /** This many failed boards in a row stops a system for the run (a blocked runner, across all its hosts). */
 const BREAK_ATS_AFTER = 100;
 /** Vague-location jobs ("3 Locations") looked up per company per run; the rest wait for the next run. */
@@ -190,8 +200,9 @@ const breakAfter = (ats: string) => BUDGETED[ats]?.breakAfter ?? BREAK_ATS_AFTER
  * challenge (cf-mitigated: challenge) to every request since ~16 Nov 2026, from the runner and from a home
  * connection alike (it lets a browser through, not our HTTP client), so pacing can't help and we don't try to get
  * past it. A run first reads boards one at a time: one read means the system is open again and the rest follow as
- * usual; `refusals` refused first means it is paused for the run: its rows age out (DROP_AFTER_DAYS) and no "needs a
- * look" issue is opened (Connectors · health keeps reporting it). The app tells users and links the careers page.
+ * usual; `refusals` refused first means it is paused for the run: its rows age out (DROP_AFTER_DAYS) and its "needs a
+ * look" issue says it's paused, and stays open until the system is read again. The app tells users and links the
+ * careers page.
  * A board that fails another way (a dead one) doesn't decide; at most PROBE_MAX boards are tried.
  */
 const PROBED: Record<string, { refusals: number }> = { workday: { refusals: 3 } };
@@ -200,33 +211,66 @@ const PROBE_MAX = 10;
 const FAIL_EXAMPLES = 3;
 
 /**
- * Systems whose quiet boards rest between reads. A board whose jobs came back the same QUIET_AFTER reads in a
- * row (an empty board too) is read in one feed run out of `every`, its turn picked from its key, so each run
- * reads about the same share; any change makes it busy again (read every run). A board whose rows are
+ * Quiet boards rest between reads, on every system. A board whose jobs came back the same `quietAfter` reads
+ * in a row (an empty board too) is read in one feed run out of `every`, its turn picked from its key, so each
+ * run reads about the same share; any change makes it busy again (read every run). A board whose rows are
  * maxHours old is read whatever its turn (a missed or failed run). Turns by age alone put every board on the
  * same run (all read 18:13, 6-7 Nov: 192 min, then ~5 min the other three). Once a day stays well inside the
- * app's 3-day feed age (FEED_MAX_AGE_DAYS) and the 7-day drop. Engage sends no ETag (Cache-Control: private),
- * so a 304 can't do this for it. Workable sends none either; Personio does (ETAG_HOSTS), and a 304 counts as
- * a quiet read. Both refuse the runner after a budget of reads (BUDGETED): resting their quiet boards leaves
- * that budget to the boards that change.
+ * app's 3-day feed age (FEED_MAX_AGE_DAYS) and the 7-day drop.
+ *
+ * About 3% of companies change between two runs (6,093 of 190,922 on 4 Dec 2026), yet every run read every
+ * board: ~226,000 requests. Most systems send no ETag, so a 304 can't spare those reads. A board rests only
+ * after a whole day unchanged (QUIET_AFTER_DEFAULT reads); the price is that a new job on such a board can
+ * reach the feed up to a day later, so each run counts how many quiet boards had changed when read on their
+ * turn (`woke`), and a system where too many had raises an alert (ALERT_WOKE).
+ *
+ * Engage, Workable and Personio rest after two unchanged reads (QUIET_AFTER), as they did before the rest:
+ * Engage sends no ETag (Cache-Control: private), and Workable and Personio refuse the runner after a budget
+ * of reads (BUDGETED), so resting their quiet boards leaves that budget to the boards that change.
  */
-const RESTED: Record<string, { every: number; maxHours: number }> = {
-  engage: { every: 4, maxHours: 26 },
-  workable: { every: 4, maxHours: 26 },
-  personio: { every: 4, maxHours: 26 },
-};
+type Rest = { every: number; maxHours: number; quietAfter: number };
 export const QUIET_AFTER = 2;
+export const QUIET_AFTER_DEFAULT = 4;
+const REST_DEFAULT: Rest = { every: 4, maxHours: 26, quietAfter: QUIET_AFTER_DEFAULT };
+const RESTED: Record<string, Rest> = {
+  engage: { ...REST_DEFAULT, quietAfter: QUIET_AFTER },
+  workable: { ...REST_DEFAULT, quietAfter: QUIET_AFTER },
+  personio: { ...REST_DEFAULT, quietAfter: QUIET_AFTER },
+};
+export const restOf = (ats: string): Rest => RESTED[ats] ?? REST_DEFAULT;
 /** The feed runs every 6 hours (jobs-daily.yml): a run's turn is its 6-hour window. */
 const RUN_HOURS = 6;
 /** A board's turn, 0 to every-1, the same every run. */
 const turnOf = (key: string, every: number) => createHash("sha1").update(key).digest().readUInt32BE(0) % every;
+/** Whether this run (by its 6-hour window) is the board's turn. */
+const onTurn = (key: string, every: number, now: number) => turnOf(key, every) === Math.floor(now / (RUN_HOURS * 3_600_000)) % every;
+/** Whether a board is quiet enough to rest when it isn't its turn. */
+export const isQuiet = (ats: string, quietRuns: number) => quietRuns >= restOf(ats).quietAfter;
 /** Whether a board can skip this run: quiet long enough, not its turn, and its rows read recently enough. */
 export function rests(ats: string, key: string, quietRuns: number, fetchedAt: string | undefined, now: number): boolean {
-  const r = RESTED[ats];
-  if (!r || quietRuns < QUIET_AFTER || !fetchedAt) return false;
+  const r = restOf(ats);
+  if (!isQuiet(ats, quietRuns) || !fetchedAt) return false;
   if (now - Date.parse(fetchedAt) >= r.maxHours * 3_600_000) return false;
-  return turnOf(key, r.every) !== Math.floor(now / (RUN_HOURS * 3_600_000)) % r.every;
+  return !onTurn(key, r.every, now);
 }
+
+/**
+ * Boards that are gone (a 404 or 410, or the system says the company or board isn't there) GONE_AFTER runs in
+ * a row are read once a day, not every run: their turn comes one run in GONE_EVERY, like a quiet board's. A
+ * board that answers again is read every run from the next one. Refusals (403, 429), timeouts and server
+ * errors never count: those are a host, not the board. On 4 Dec 2026 6,268 JOIN boards answered "not found"
+ * every run. A failed board keeps its rows (until the 7-day drop) whether it was read or rested.
+ */
+export const GONE_AFTER = 2;
+const GONE_EVERY = 4;
+/** Whether a read failed because the board (or company) isn't there any more. */
+export function isGone(err: unknown): boolean {
+  if (err instanceof HttpError) return err.status === 404 || err.status === 410;
+  if (err instanceof HostSkippedError || !(err instanceof Error)) return false;
+  return /\bnot found\b|no longer exists/i.test(err.message) && !/timed out/i.test(err.message);
+}
+/** Whether a gone board skips this run: gone GONE_AFTER runs in a row and not its turn. */
+export const restsGone = (key: string, goneRuns: number, now: number) => goneRuns >= GONE_AFTER && !onTurn(key, GONE_EVERY, now);
 
 /** Boards in the order to read them: for BUDGETED and RESTED systems, the one read longest ago (or never) first. */
 export function readOrder<T>(ats: string, todo: T[], lastRead: (e: T) => string | undefined): T[] {
@@ -244,8 +288,17 @@ type AtsStats = {
   failed: number;
   kept: number;
   skipped: number;
-  /** Quiet boards not read this run (RESTED): their rows stand, with the time they were read. */
+  /** Quiet boards not read this run (rests): their rows stand, with the time they were read. */
   rested?: number;
+  /** Quiet boards read on their turn, and how many of them had changed (a new job the rest delayed). */
+  quietReads?: number;
+  woke?: number;
+  /** Gone boards not read this run (restsGone). */
+  goneRested?: number;
+  /** Jobs on the boards read (or confirmed unchanged) this run: none means a broken connector. */
+  readJobs?: number;
+  /** Jobs read without a title, link or id (kept, but a sign of a changed API). */
+  unusable?: number;
   partial: number;
   described: number;
   badRows: number;
@@ -334,8 +387,9 @@ async function crawl(out: string, group: string, generated: string, directoryFil
   const etags = new EtagStore(join(dir, "etags.json"), join(out, "etags.json"));
   // Ids some boards' APIs need, learned once (board-ids.ts).
   const ids = new FileBoardIds(join(dir, "board-ids.json"));
-  // RESTED systems: unchanged reads in a row per board.
+  // Unchanged reads in a row per board (rests), and gone reads in a row (restsGone).
   const quiet = readJson<Record<string, number>>(join(dir, "quiet.json")) ?? {};
+  const failing = readJson<Record<string, number>>(join(dir, "failing.json")) ?? {};
   const http = new HttpClient({
     cache: etags,
     timeoutMs: 20_000,
@@ -407,6 +461,12 @@ async function crawl(out: string, group: string, generated: string, directoryFil
             s.rested = (s.rested ?? 0) + 1;
             continue;
           }
+          if (restsGone(key, failing[key] ?? 0, now.getTime())) {
+            keep(key);
+            s.goneRested = (s.goneRested ?? 0) + 1;
+            continue;
+          }
+          const wasQuiet = !!previous[key] && isQuiet(ats, quiet[key] ?? 0);
           // refOfEntry keeps careers_url, which SuccessFactors boards need.
           const ref = refOfEntry(e);
           let partial = false;
@@ -425,6 +485,8 @@ async function crawl(out: string, group: string, generated: string, directoryFil
                 s.badRows++;
                 continue;
               }
+              // Without a title, link or id a job is of little use: counted for the alert, kept as before.
+              if (!j.id?.trim() || !j.title?.trim() || !j.url?.trim()) s.unusable = (s.unusable ?? 0) + 1;
               const id = j.id.slice(key.length + 1);
               const was = before.get(id);
               // The earlier posted date: relative dates ("30+ Days Ago") would otherwise move every run.
@@ -449,11 +511,15 @@ async function crawl(out: string, group: string, generated: string, directoryFil
               rows.push(row);
             }
             companies[key] = { fetched_at: generated, jobs: rows, ...(partial ? { partial: true } : {}) };
-            if (RESTED[ats]) {
-              const same = !partial && previous[key] && JSON.stringify(previous[key]!.jobs) === JSON.stringify(rows);
-              if (same) quiet[key] = (quiet[key] ?? 0) + 1;
-              else delete quiet[key];
+            const same = !partial && !!previous[key] && JSON.stringify(previous[key]!.jobs) === JSON.stringify(rows);
+            if (same) quiet[key] = (quiet[key] ?? 0) + 1;
+            else delete quiet[key];
+            if (wasQuiet) {
+              s.quietReads = (s.quietReads ?? 0) + 1;
+              if (!same) s.woke = (s.woke ?? 0) + 1;
             }
+            delete failing[key];
+            s.readJobs = (s.readJobs ?? 0) + rows.length;
             if (partial) s.partial++;
             s.fetched++;
             streak = 0;
@@ -461,11 +527,15 @@ async function crawl(out: string, group: string, generated: string, directoryFil
             if (err instanceof NotModifiedError && previous[key]) {
               companies[key] = { ...previous[key]!, fetched_at: generated };
               // The same jobs as last time, like an identical read.
-              if (RESTED[ats]) quiet[key] = (quiet[key] ?? 0) + 1;
+              quiet[key] = (quiet[key] ?? 0) + 1;
+              if (wasQuiet) s.quietReads = (s.quietReads ?? 0) + 1;
+              delete failing[key];
+              s.readJobs = (s.readJobs ?? 0) + previous[key]!.jobs.length;
               s.notModified++;
               streak = 0;
             } else {
               s.failed++;
+              if (isGone(err)) failing[key] = (failing[key] ?? 0) + 1;
               const reason = failReason(err);
               const reasons = (s.reasons ??= {});
               reasons[reason] = (reasons[reason] ?? 0) + 1;
@@ -504,7 +574,7 @@ async function crawl(out: string, group: string, generated: string, directoryFil
       s.seconds = Math.round((Date.now() - t0) / 1000);
       s.same = sameJobs(previous, companies);
       console.error(
-        `${ats}: ${s.companies} companies, ${s.jobs} jobs (${s.fetched} fetched, ${s.notModified} unchanged, ${s.failed} failed${s.failed ? ` [${describeReasons(s.reasons)}]` : ""}, ${s.skipped} skipped${s.paused ? " (paused: refused by a bot challenge)" : s.tripped ? " after too many failures in a row" : ""}, ${s.rested ? `${s.rested} quiet ones rested, ` : ""}${s.partial} partial, ${s.described} places looked up, ${s.badRows} malformed postings) in ${s.seconds} s`,
+        `${ats}: ${s.companies} companies, ${s.jobs} jobs (${s.fetched} fetched, ${s.notModified} unchanged, ${s.failed} failed${s.failed ? ` [${describeReasons(s.reasons)}]` : ""}, ${s.skipped} skipped${s.paused ? " (paused: refused by a bot challenge)" : s.tripped ? " after too many failures in a row" : ""}, ${s.rested ? `${s.rested} quiet ones rested, ` : ""}${s.quietReads ? `${s.woke ?? 0} of ${s.quietReads} quiet ones read had changed, ` : ""}${s.goneRested ? `${s.goneRested} gone ones rested, ` : ""}${s.partial} partial, ${s.described} places looked up, ${s.badRows} malformed postings) in ${s.seconds} s`,
       );
     }),
   );
@@ -513,6 +583,7 @@ async function crawl(out: string, group: string, generated: string, directoryFil
   // Only boards still in the directory, so the file doesn't grow with removed ones.
   const listed = new Set(directory.map((e) => jobCompanyKey(e)));
   writeFileSync(join(dir, "quiet.json"), JSON.stringify(Object.fromEntries(Object.entries(quiet).filter(([k]) => listed.has(k)))));
+  writeFileSync(join(dir, "failing.json"), JSON.stringify(Object.fromEntries(Object.entries(failing).filter(([k]) => listed.has(k)))));
   ids.save();
   const current = new Set(Object.values(result.shards).map((x) => x.file));
   for (const f of readdirSync(dir)) if (/^jobs-.+\.json\.gz$/.test(f) && !current.has(f)) rmSync(join(dir, f));
@@ -565,6 +636,35 @@ export function sameSwing(same: { before: number; after: number } | undefined): 
 }
 
 /**
+ * One system's alerts from its run stats: a stop, many failed boards, a big swing in jobs, boards read with no
+ * jobs at all or mostly malformed ones (a vendor changed an API it never documented: no error, just nothing
+ * usable), too many quiet boards changed, or a pause (PROBED).
+ */
+export function systemAlerts(ats: string, s: AtsStats): Alert[] {
+  const alerts: Alert[] = [];
+  const why = s.reasons ? ` (${describeReasons(s.reasons)})` : "";
+  // A paused system (PROBED) was refused before any board was read: nothing else to say about it.
+  if (s.paused) return [{ ats, text: `${ats}: paused this run: the first boards were all refused${why}, so none was read` }];
+  const tried = s.fetched + s.notModified + s.failed;
+  // A budgeted system stopping part-way is expected (its skipped boards go first next run): only none read is news.
+  if (s.tripped && !(BUDGETED[ats] && s.fetched > 0))
+    alerts.push({ ats, text: `${ats}: stopped after ${breakAfter(ats)} failed boards in a row (${s.failed} failed, ${s.skipped} skipped)${why}; a host may be blocking the runner` });
+  else if (tried >= ALERT_MIN && s.failed / tried > ALERT_FAILED) alerts.push({ ats, text: `${ats}: ${Math.round((100 * s.failed) / tried)}% of ${tried} boards failed${why}` });
+  const swing = sameSwing(s.same);
+  if (swing) alerts.push({ ats, text: `${ats}: ${swing}` });
+  const read = s.fetched + s.notModified;
+  // readJobs is missing from a group saved before it was counted: no alert then.
+  if (s.readJobs === 0 && read >= ALERT_EMPTY_BOARDS) alerts.push({ ats, text: `${ats}: ${read} boards read, not one job between them; the connector may be broken` });
+  // Thrown postings (badRows) are left out of readJobs; unusable ones are in it.
+  const bad = s.badRows + (s.unusable ?? 0);
+  const postings = (s.readJobs ?? 0) + s.badRows;
+  if (bad >= ALERT_MIN && bad / postings > ALERT_MALFORMED) alerts.push({ ats, text: `${ats}: ${bad} of ${postings} postings malformed (no title, link or id); the connector may be broken` });
+  if ((s.quietReads ?? 0) >= ALERT_MIN && (s.woke ?? 0) / s.quietReads! > ALERT_WOKE)
+    alerts.push({ ats, text: `${ats}: ${s.woke} of ${s.quietReads} quiet boards had changed when read on their turn; resting them delays new jobs` });
+  return alerts;
+}
+
+/**
  * How much of the feed this run read: companies in it against the previous feed, and how many were read
  * (or confirmed unchanged) this run rather than kept from an earlier one. The proof that a speed-up
  * dropped no company.
@@ -612,16 +712,7 @@ async function merge(out: string, generated: string) {
   for (const [ats, companies] of Object.entries(byAts)) atsJobs[ats] = Object.values(companies).reduce((n, c) => n + c.jobs.length, 0);
   for (const [ats, s] of Object.entries(stats)) {
     if (!s.fresh) continue;
-    const tried = s.fetched + s.notModified + s.failed;
-    const why = s.reasons ? ` (${describeReasons(s.reasons)})` : "";
-    // A paused system (PROBED) raises no feed alert: Connectors · health already reports the block, and the app tells users.
-    if (s.paused) continue;
-    // A budgeted system stopping part-way is expected (its skipped boards go first next run): only none read is news.
-    if (s.tripped && !(BUDGETED[ats] && s.fetched > 0))
-      alerts.push({ ats, text: `${ats}: stopped after ${breakAfter(ats)} failed boards in a row (${s.failed} failed, ${s.skipped} skipped)${why}; a host may be blocking the runner` });
-    else if (tried >= ALERT_MIN && s.failed / tried > ALERT_FAILED) alerts.push({ ats, text: `${ats}: ${Math.round((100 * s.failed) / tried)}% of ${tried} boards failed${why}` });
-    const swing = sameSwing(s.same);
-    if (swing) alerts.push({ ats, text: `${ats}: ${swing}` });
+    alerts.push(...systemAlerts(ats, s));
   }
 
   // The first format: the original five systems, as before (five columns, no capped flag).
