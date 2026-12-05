@@ -315,13 +315,22 @@ jobs, where they are; no descriptions) on the `jobs` release of the directory re
 - **Cheap to run:** Greenhouse, Lever and Ashby boards that haven't changed answer an empty 304.
   A board that fails, or that the 4-hour limit leaves out, keeps its previous rows and time. A system
   with 100 failed boards in a row is stopped for the run (a blocked runner).
+- **Quiet and gone boards rest:** only about 3% of companies change between two runs, so a board whose
+  jobs came back the same for a whole day (4 runs; Engage, Workable and Personio: 2) is read once a day,
+  on its own turn, until it changes; one whose rows are 26 hours old is read whatever its turn. A board
+  that is gone (404, 410, or "not found") two runs in a row is also read once a day until it answers.
+  Refusals, timeouts and server errors never count as gone. Each group keeps the counts in
+  `quiet.json` and `failing.json` in its saved state.
 - **How apps use it** (`packages/core/src/job-feed.ts`): every scan brings its copy up to date, then
   fetches live only the directory companies whose jobs could pass the user's filters, plus any the
   feed doesn't cover, that are more than 3 days old, or whose board stopped at a cap (`partial`).
   Every job shown is still checked live; the feed only decides which companies are worth a request.
   `rawjobs scan --full` skips the feed.
-- **Watching it:** the merge job opens (or comments on) one issue per hiring system that stops, has
-  more than 30% of its boards fail, or moves more than 20% in jobs, and one when a run fails. It also
+- **Watching it:** the merge job opens (or comments on) one issue per hiring system that stops, is
+  paused by a bot challenge, has more than 30% of its boards fail, moves more than 20% in jobs, reads
+  20 or more boards with not one job between them, has more than 20% of its postings malformed (no
+  title, link or id), or finds more than 10% of the quiet boards it read on their turn changed (resting
+  them would delay new jobs). It closes the issue after two healthy runs in a row, and opens one when a run fails. It also
   re-enables itself each run, so GitHub doesn't switch the schedule off after 60 quiet days.
 
 ### Formats: a full copy, then a change file per run

@@ -69,10 +69,10 @@ case "$SET" in
     for f in out/jobs/jobs-*.json.gz out/jobs/jobs-v2-snapshot-*.json.br out/jobs/jobs-v3-snapshot-*.txt.br; do FILES+=("$f"); done
     ;;
   jobs-sr | jobs-payroll | jobs-enterprise | jobs-join | jobs-engage | jobs-rest)
-    # One feed group (jobs.ts GROUPS): its last shards, ETags, learned board ids and quiet-board counts. Saved only by that group's job, so a
+    # One feed group (jobs.ts GROUPS): its last shards, ETags, learned board ids, quiet-board counts and gone-board failure counts. Saved only by that group's job, so a
     # failed group leaves its previous copy for the merge job to fall back on.
     g="out/jobs/groups/${SET#jobs-}"
-    FILES=("$g/group.json" "$g/etags.json" "$g/board-ids.json" "$g/quiet.json")
+    FILES=("$g/group.json" "$g/etags.json" "$g/board-ids.json" "$g/quiet.json" "$g/failing.json")
     for f in "$g"/jobs-*.json.gz; do FILES+=("$f"); done
     ;;
   *)
