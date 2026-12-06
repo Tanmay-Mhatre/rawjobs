@@ -66,6 +66,20 @@ describe("HttpClient", () => {
     expect(sleeps).toEqual([3000, 200, 300]);
   });
 
+  it("gives up on a bot challenge at once, without slowing the host down", async () => {
+    const sleeps: number[] = [];
+    const challenge = new Response("<html>Just a moment</html>", { status: 429, headers: { "cf-mitigated": "challenge", server: "cloudflare" } });
+    const { http, seen } = client([challenge, json([1])], { sleeps });
+    const err = await http.getJson("https://a.example/blocked").catch((e: unknown) => e);
+    expect(err).toMatchObject({ status: 429 });
+    expect((err as { detail: string }).detail).toContain("cf-mitigated: challenge");
+    // The host's other pages go on at its usual pace.
+    await expect(http.getJson("https://a.example/x")).resolves.toEqual([1]);
+    expect(seen).toHaveLength(2);
+    expect(sleeps).toEqual([]);
+    expect(http.stats.slowedHosts).toEqual([]);
+  });
+
   it("revalidates with the saved ETag and reuses the saved body on 304", async () => {
     const saved = new Map<string, { etag: string; body: string }>();
     const cache = { get: (u: string) => saved.get(u), set: (u: string, etag: string, body: string) => void saved.set(u, { etag, body }) };

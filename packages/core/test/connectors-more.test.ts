@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseConfig } from "../src/config";
 import { connectors } from "../src/connectors";
+import { jobvitePlaces } from "../src/connectors/jobvite";
 import { jsonAfter, relativePosted } from "../src/connectors/parse";
 import { runRadar } from "../src/run";
 import type { AtsType, CompanyRef } from "../src/schema";
@@ -420,6 +421,26 @@ describe("page connectors", () => {
       ["Analyst", "Chicago, Illinois"],
       ["Data Scientist", "Chicago, Illinois"],
     ]);
+  });
+
+  it("jobvite: a job page's places, between the meta line's separator spans", () => {
+    // As jobs.jobvite.com serves it (Dec 2026): department first, then each place.
+    const meta = (inner: string) => `<p class="jv-job-detail-meta">
+${inner}
+</p>`;
+    const sep = (q: string) => `<span class=${q}jv-inline-separator${q}></span>`;
+    const page = meta(`Dentist-Las Vegas${sep("'")}
+  Las Vegas,
+  Nevada
+  ${sep('"')}
+  Reno,
+  Nevada
+`);
+    expect(jobvitePlaces(page, "2 Locations")).toBe("Las Vegas, Nevada; Reno, Nevada");
+    // A department with a "|" in it, and no department at all.
+    expect(jobvitePlaces(meta(`00 | General${sep("'")} Everett, Washington ${sep('"')} Burbank, California`), "2 Locations")).toBe("Everett, Washington; Burbank, California");
+    expect(jobvitePlaces(meta(`Everett, Washington ${sep('"')} Burbank, California`), "2 Locations")).toBe("Everett, Washington; Burbank, California");
+    expect(jobvitePlaces("<p>nothing</p>", "2 Locations")).toBeUndefined();
   });
 
   it("jazzhr: the careers page list", async () => {
