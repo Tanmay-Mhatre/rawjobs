@@ -64,13 +64,27 @@ export const jobvite: Connector<JobviteJob> = {
   async describe(raw, ref, { http }) {
     const html = await http.getText(`${BASE}/${encodeURIComponent(ref.slug)}/job/${raw.id}`);
     const body = html.match(/class="jv-job-detail-description"[^>]*>([\s\S]*?)<div class="jv-job-detail-bottom-actions/)?.[1];
-    const meta = inlineText(html.match(/class="jv-job-detail-meta"[^>]*>([\s\S]*?)<\/p>/)?.[1]);
-    // The meta line reads "Department · Location" (several locations separated by commas).
-    const location =
-      meta
-        .split(/\s*[·|•]\s*/)
-        .slice(1)
-        .join(", ") || undefined;
-    return { description: htmlToText(body), location: /^\d+ locations?$/i.test(raw.location) ? location : undefined };
+    return { description: htmlToText(body), location: /^\d+ locations?$/i.test(raw.location) ? jobvitePlaces(html, raw.location) : undefined };
   },
 };
+
+/**
+ * The places on a job page, for a list row that only says "3 Locations". The meta line reads
+ * "Department<separator>Place<separator>Place…", the separators empty `jv-inline-separator` spans, so the
+ * last N parts are the places (with or without a department in front).
+ */
+export function jobvitePlaces(html: string, label: string): string | undefined {
+  const meta = html.match(/class="jv-job-detail-meta"[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  if (!meta) return undefined;
+  const parts = meta
+    .split(/<span[^>]*\bjv-inline-separator\b[^>]*>\s*<\/span>/i)
+    .map((p) =>
+      inlineText(p)
+        .replace(/\s*,\s*/g, ", ")
+        .replace(/,$/, ""),
+    )
+    .filter(Boolean);
+  const n = Number(label.match(/^(\d+) locations?$/i)?.[1] ?? 0);
+  // Fewer parts than places: the page lists only some, after the department.
+  return (parts.length >= n ? parts.slice(-n) : parts.slice(1)).join("; ") || undefined;
+}
