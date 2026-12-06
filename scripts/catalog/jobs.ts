@@ -295,6 +295,8 @@ type AtsStats = {
   woke?: number;
   /** Gone boards not read this run (restsGone). */
   goneRested?: number;
+  /** Of the failed boards, those already gone last run and gone again: expected, so not counted in the failed share. */
+  goneAgain?: number;
   /** Jobs on the boards read (or confirmed unchanged) this run: none means a broken connector. */
   readJobs?: number;
   /** Jobs read without a title, link or id (kept, but a sign of a changed API). */
@@ -535,7 +537,10 @@ async function crawl(out: string, group: string, generated: string, directoryFil
               streak = 0;
             } else {
               s.failed++;
-              if (isGone(err)) failing[key] = (failing[key] ?? 0) + 1;
+              if (isGone(err)) {
+                if (failing[key]) s.goneAgain = (s.goneAgain ?? 0) + 1;
+                failing[key] = (failing[key] ?? 0) + 1;
+              }
               const reason = failReason(err);
               const reasons = (s.reasons ??= {});
               reasons[reason] = (reasons[reason] ?? 0) + 1;
@@ -645,11 +650,16 @@ export function systemAlerts(ats: string, s: AtsStats): Alert[] {
   const why = s.reasons ? ` (${describeReasons(s.reasons)})` : "";
   // A paused system (PROBED) was refused before any board was read: nothing else to say about it.
   if (s.paused) return [{ ats, text: `${ats}: paused this run: the first boards were all refused${why}, so none was read` }];
-  const tried = s.fetched + s.notModified + s.failed;
+  // A board gone last run and gone again (read on its daily turn, restsGone) is no news: leave it out of the share,
+  // or a system with many dead boards (JOIN) would alert every run. A board newly gone still counts.
+  const again = s.goneAgain ?? 0;
+  const failed = s.failed - again;
+  const tried = s.fetched + s.notModified + failed;
   // A budgeted system stopping part-way is expected (its skipped boards go first next run): only none read is news.
   if (s.tripped && !(BUDGETED[ats] && s.fetched > 0))
     alerts.push({ ats, text: `${ats}: stopped after ${breakAfter(ats)} failed boards in a row (${s.failed} failed, ${s.skipped} skipped)${why}; a host may be blocking the runner` });
-  else if (tried >= ALERT_MIN && s.failed / tried > ALERT_FAILED) alerts.push({ ats, text: `${ats}: ${Math.round((100 * s.failed) / tried)}% of ${tried} boards failed${why}` });
+  else if (tried >= ALERT_MIN && failed / tried > ALERT_FAILED)
+    alerts.push({ ats, text: `${ats}: ${Math.round((100 * failed) / tried)}% of ${tried} boards failed${again ? ` (leaving out ${again} still gone since last run)` : ""}${why}` });
   const swing = sameSwing(s.same);
   if (swing) alerts.push({ ats, text: `${ats}: ${swing}` });
   const read = s.fetched + s.notModified;

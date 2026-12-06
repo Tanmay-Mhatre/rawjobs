@@ -327,7 +327,7 @@ jobs, where they are; no descriptions) on the `jobs` release of the directory re
   Every job shown is still checked live; the feed only decides which companies are worth a request.
   `rawjobs scan --full` skips the feed.
 - **Watching it:** the merge job opens (or comments on) one issue per hiring system that stops, is
-  paused by a bot challenge, has more than 30% of its boards fail, moves more than 20% in jobs, reads
+  paused by a bot challenge, has more than 30% of its boards fail (leaving out boards still gone since the last run), moves more than 20% in jobs, reads
   20 or more boards with not one job between them, has more than 20% of its postings malformed (no
   title, link or id), or finds more than 10% of the quiet boards it read on their turn changed (resting
   them would delay new jobs). It closes the issue after two healthy runs in a row, and opens one when a run fails. It also
