@@ -90,8 +90,9 @@ const WORKERS: Record<string, number> = {
   smartrecruiters: 8,
   paycom: 10,
   paylocity: 8,
-  // HTML pages answered slowly: at the default 4 boards in flight its 787 boards took 186 minutes (4 Dec 2026),
-  // ~0.4 requests a second against its 3/s pace, and alone kept "rest" running an hour after every other group.
+  // HTML pages answered slowly, so several boards in flight to keep up with the host's 1 s gap ("rest" isn't
+  // adaptive). Its ~3 h runs (Dec 2026) were not about lanes: one tenant's bot challenge slowed the whole host
+  // to 5 s a request (http.ts now leaves a challenge alone), and its place lookups never parsed, so repeated.
   jobvite: 8,
   workable: 6,
   dayforce: 6,

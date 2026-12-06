@@ -15,6 +15,12 @@ export function defaultUserAgent(): string {
 /** Headers that say who answered a 403 or 429: the server, a CDN, or a firewall in front of it. */
 const REFUSAL_HEADERS = /^(server|x-cache|retry-after|cf-ray|cf-mitigated|x-ratelimit-.*|x-amzn-waf-.*|x-amz-cf-pop)$/i;
 
+/**
+ * Cloudflare's bot challenge: a page (often one tenant's rule) turned this client away. Not a rate limit,
+ * so asking again or slowing the whole host down won't help: run.ts's failureOf files it as "blocked".
+ */
+const challenged = (res: Response) => res.headers.get("cf-mitigated") === "challenge";
+
 /** A 403's or 429's headers and the start of its body, on one line. The body read has its own short clock. */
 async function refusalDetail(res: Response, ctrl: AbortController, ms: number): Promise<string> {
   const headers = [...res.headers].filter(([k]) => REFUSAL_HEADERS.test(k)).map(([k, v]) => `${k}: ${v}`);
@@ -571,7 +577,7 @@ export class HttpClient {
           signal: ctrl.signal,
         });
         clearTimeout(timer);
-        if (pace) this.paced(pace, res.status, Date.now() - sent);
+        if (pace && !challenged(res)) this.paced(pace, res.status, Date.now() - sent);
         waited = this.opts.readTimeoutMs;
         timer = expire(waited);
         // The body has its own clock, read here so a stalled body is retried like a stalled answer. It
@@ -621,6 +627,8 @@ export class HttpClient {
       lastError = new HttpError(`HTTP ${res.status} (${url})`, url, res.status);
       // Paylocity says "slow down" with a 403: retried like a 429 when pacing.
       const pushback = res.status === 429 || (pace?.spec.key === "paylocity" && res.status === 403);
+      // One board's challenge (a Jobvite tenant, 5 Dec 2026) used to slow every board on the host to 5 s a request.
+      if (pushback && challenged(res)) throw new HttpError(lastError.message, url, res.status, await refusalDetail(res, ctrl, 5_000));
       if (!pushback && res.status < 500) {
         if (res.status === 403) throw new HttpError(lastError.message, url, 403, await refusalDetail(res, ctrl, 5_000));
         // 4xx won't fix itself; free the connection now rather than when it's collected.
