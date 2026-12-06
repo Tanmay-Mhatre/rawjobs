@@ -232,6 +232,15 @@ describe("systemAlerts", () => {
     expect(systemAlerts("lever", base)).toEqual([]);
   });
 
+  it("leaves boards still gone since last run out of the failed share", () => {
+    // JOIN on 6 Dec: dead boards read on their daily turn made 70% "failed" every run.
+    const join = { ...base, fetched: 1500, failed: 3600, goneAgain: 3500, reasons: { 'JOIN company "…" not found': 3600 } };
+    expect(systemAlerts("join", join)).toEqual([]);
+    expect(systemAlerts("join", { ...join, goneAgain: 0 })[0]?.text).toBe('join: 71% of 5100 boards failed (JOIN company "…" not found ×3600)');
+    // Boards newly gone still count.
+    expect(systemAlerts("join", { ...join, goneAgain: 1000 })[0]?.text).toBe('join: 63% of 4100 boards failed (leaving out 1000 still gone since last run) (JOIN company "…" not found ×3600)');
+  });
+
   it("flags boards read with not one job between them", () => {
     expect(systemAlerts("lever", { ...base, readJobs: 0 })[0]?.text).toBe("lever: 100 boards read, not one job between them; the connector may be broken");
     expect(systemAlerts("lever", { ...base, fetched: 19, readJobs: 0 })).toEqual([]);
