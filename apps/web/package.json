@@ -12,7 +12,7 @@
   "dependencies": {
     "@rawjobs/core": "workspace:*",
     "@rawjobs/server": "workspace:*",
-    "lucide-react": "^1.78.0",
+    "lucide-react": "^1.84.0",
     "mammoth": "^1.13.0",
     "minisearch": "^7.2.0",
     "pdfjs-dist": "^6.5.438",
