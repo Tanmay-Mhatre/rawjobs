@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-07
 
 Shared context for the marketing skills (copywriting, copy-editing, product-marketing and others).
@@ -49,13 +49,15 @@ pages by hand doesn't happen.
 **Emotional tension:** "Sent 50 applications and heard back from 2?" (site hook; rhetorical, not a statistic).
 
 ## Competitive Landscape
-**Direct:** Careers-page search websites: they search careers pages too, but your search runs on their
-site and they rank jobs their own way.
-**Secondary:** Big job sites (LinkedIn, Indeed): jobs posted on them or copied from elsewhere, ranked
-their own way.
+**Direct:** HiringCafe (web): reads companies' careers pages too, but your search lives on its servers.
+career-ops (open source, AI CLI): checks postings, but needs an AI command-line tool and you run each scan.
+**Secondary:** LinkedIn and Indeed (jobs posted there or copied from elsewhere, ranked their own way);
+Jobright and Simplify (AI matching, autofill, paid tiers, your data on their servers).
 **Indirect:** Checking careers pages by hand, or recruiters and agencies.
-Public copy names only LinkedIn and Indeed, and the footer says RawJobs is not affiliated with LinkedIn
-or any job site. Don't name other competitors in public copy without the owner's OK.
+The homepage compare table ("How it's different") names LinkedIn, HiringCafe, Jobright, Simplify and
+career-ops, including where they win (no install, phone apps). It says it was checked on each
+product's own site in November 2026; re-check before reusing any of its claims. The footer says RawJobs
+is not affiliated with any job site named. Don't name new competitors in public copy without the owner's OK.
 
 ## Differentiation
 **Key differentiators:**
@@ -149,4 +151,5 @@ GitHub stars are shown only once there are at least 50.
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v2 (2026-12-07): Competitive Landscape now matches the homepage compare table (five named tools, not two).
 - v1 (2026-12-07): Initial context, drafted from README, site, PRIVACY.md and design/README.md.
